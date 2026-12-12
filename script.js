@@ -1,10 +1,63 @@
 /* -------------------------------------------------------------
  * script.js
- * Interactive scripts for Arastu Thakur's Architectural Portfolio
- * Includes: Typewriter, Counters, Project, Pub & Cert Filters
+ * Interactive scripts for Arastu Thakur's Data Science Portfolio
+ * Includes: Typewriter, Counters, Project, Pub & Cert Filters,
+ *           and Precision Data Reticle Cursor
  * ------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('js-anim');
+
+  // --- SCROLL PROGRESS BAR ---
+  const scrollProgress = document.getElementById('scroll-progress');
+  if (scrollProgress) {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
+  // --- HERO DATA SCIENCE STUDIO TABS & RE-RUN ---
+  const studioTabs = document.querySelectorAll('[data-studio-tab]');
+  const studioPanels = document.querySelectorAll('[data-studio-panel]');
+  const studioRerunBtn = document.getElementById('studio-rerun-btn');
+  const studioLogOutput = document.getElementById('studio-log-output');
+
+  if (studioTabs.length && studioPanels.length) {
+    const activateStudioTab = (tabName) => {
+      studioTabs.forEach(t => {
+        const isTarget = t.getAttribute('data-studio-tab') === tabName;
+        t.classList.toggle('active', isTarget);
+        t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+      studioPanels.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-studio-panel') === tabName);
+      });
+    };
+
+    studioTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activateStudioTab(tab.getAttribute('data-studio-tab'));
+      });
+    });
+
+    if (studioRerunBtn && studioLogOutput) {
+      studioRerunBtn.addEventListener('click', () => {
+        activateStudioTab('pipeline');
+        studioLogOutput.textContent = '>> Running DefectEncoder evaluation on intel_val_matrix...';
+        studioLogOutput.style.animation = 'none';
+        void studioLogOutput.offsetWidth;
+        studioLogOutput.style.animation = '';
+        setTimeout(() => {
+          studioLogOutput.textContent = '>> Val Accuracy: 94.0% | Cycle Time: -30% [PROD]';
+        }, 520);
+      });
+    }
+  }
 
   // --- MOBILE NAV TOGGLE ---
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -30,9 +83,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- TYPEWRITER EFFECT ---
   const typewriterText = document.getElementById('typewriter-text');
   const phrases = [
-    'AI/ML Engineer at Intel',
-    'Generative AI & LLM Systems',
-    'Production MLOps & Automation',
+    'Data Scientist at Intel',
+    'Applied ML & Statistical Modeling',
+    'Generative AI, RAG & Agentic Systems',
     '15 Publications | 550+ Citations'
   ];
   let phraseIdx = 0;
@@ -223,12 +276,28 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    // 2. Render Right Column (Single Certificate Verification Link)
+    // 2. Render Right Column (Verified Certificate Replica & Direct Verification)
     certCoursesList.innerHTML = `
-      <div class="ledger-course-card" style="display: flex; justify-content: center; align-items: center; min-height: 120px;">
-        <a href="${data.certificateUrl}" target="_blank" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.5rem; font-size: 0.72rem; gap: 0.3rem; border-radius: 3px;">
-          Verify Certificate
-          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      <div class="certificate-replica-frame" style="margin-top: 0;">
+        <div class="replica-watermark">${data.issuer}</div>
+        <div class="replica-org-logo">${data.issuer} &bull; Coursera</div>
+        <div class="replica-cert-lbl">Verified Specialization Certificate</div>
+        <div class="replica-name">Arastu Thakur</div>
+        <div class="replica-spec">${data.title}</div>
+        <div class="replica-footer">
+          <span>Completed: ${data.completedDate}</span>
+          <span class="replica-seal">OK</span>
+          <span>${data.courseCount}</span>
+        </div>
+      </div>
+      <div class="ledger-course-card" style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 0.75rem;">
+        <div class="course-info">
+          <span class="course-title">Official Credential Ledger</span>
+          <span class="course-instructor">Issued ${data.completedDate} &bull; ${data.courseCount}</span>
+        </div>
+        <a href="${data.certificateUrl}" target="_blank" class="btn btn-primary btn-sm" style="border-radius: 6px; white-space: nowrap;">
+          Verify Online
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
       </div>
     `;
@@ -457,279 +526,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- DYNAMIC INTERACTIVE WOLF CURSOR FOLLOWER ---
+  // --- PRECISION DATA RETICLE CURSOR ---
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (isFinePointer && !prefersReducedMotion) {
     const cursorDot = document.createElement('div');
-    cursorDot.className = 'wolf-cursor-target cursor-hidden';
+    cursorDot.className = 'ds-cursor-dot cursor-hidden';
+    cursorDot.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cursorDot);
 
-    const wolf = document.createElement('div');
-    wolf.className = 'wolf-follower cursor-hidden state-idle';
-    wolf.setAttribute('aria-hidden', 'true');
-    wolf.innerHTML = `
-      <svg viewBox="0 0 140 95">
-        <defs>
-          <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="35%" stop-color="#ff3344"/>
-            <stop offset="100%" stop-color="#880011"/>
-          </radialGradient>
-          <linearGradient id="furGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2a3547"/>
-            <stop offset="50%" stop-color="#141a24"/>
-            <stop offset="100%" stop-color="#090c12"/>
-          </linearGradient>
-          <linearGradient id="maneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#3d4960"/>
-            <stop offset="100%" stop-color="#151b25"/>
-          </linearGradient>
-        </defs>
-
-        <!-- SAVAGE ROAR SHOCKWAVE -->
-        <g class="howl-pulse-ring" style="opacity: 0; transform-origin: 118px 22px;">
-          <circle cx="0" cy="0" r="10" fill="none" stroke="#ff2a4b" stroke-width="2.5" stroke-dasharray="4,3"/>
-          <circle cx="0" cy="0" r="18" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="2,4" opacity="0.8"/>
-          <circle cx="0" cy="0" r="28" fill="none" stroke="#ff3344" stroke-width="1" opacity="0.5"/>
-        </g>
-
-        <!-- POSE 1: STANDING & CHARGING -->
-        <g class="wolf-pose-standing">
-          <!-- Far Hind Leg -->
-          <g class="leg-br">
-            <path fill="#0d1117" d="M38,44 Q28,54 24,66 Q26,72 20,80 L28,80 Q32,73 35,63 Q41,53 45,46 Z"/>
-            <polygon fill="#ffffff" points="20,80 16,81 22,78"/>
-            <polygon fill="#ffffff" points="24,80 22,82 26,78"/>
-          </g>
-
-          <!-- Far Foreleg -->
-          <g class="leg-fr">
-            <path fill="#0d1117" d="M78,46 Q74,58 72,68 Q70,74 66,80 L74,80 Q78,73 80,65 Q83,55 84,46 Z"/>
-            <polygon fill="#ffffff" points="66,80 62,81 68,78"/>
-            <polygon fill="#ffffff" points="70,80 68,82 72,78"/>
-          </g>
-
-          <!-- Bristling Spiky Battle Tail -->
-          <g class="wolf-tail">
-            <path fill="url(#furGrad)" d="M32,42 Q20,44 12,52 L7,50 L10,57 L4,58 L8,65 L2,68 Q6,73 14,68 L17,73 Q24,66 30,55 Q34,48 35,44 Z"/>
-            <path fill="#3b485e" d="M14,64 L8,67 Q12,71 18,67 L21,70 Q25,64 28,57 Z" opacity="0.6"/>
-          </g>
-
-          <!-- Torso with Raised Hackles & Savage Head -->
-          <g class="wolf-body-group">
-            <!-- Spiky Hackles along spine -->
-            <path fill="url(#maneGrad)" d="M32,42 L36,36 L39,40 L44,32 L48,37 L55,28 L60,34 L68,25 L74,32 L82,23 L87,29 Q78,45 68,52 Q54,54 42,50 Q35,49 32,42 Z"/>
-            <path fill="#0a0d13" d="M44,49 Q56,53 68,50 Q64,44 54,43 Q46,43 44,49 Z"/>
-
-            <!-- Powerful Chest & Scruff -->
-            <path fill="#2a3547" d="M72,30 Q82,24 92,28 Q88,38 90,44 Q85,48 80,54 Q72,53 68,50 Q76,42 72,30 Z"/>
-            <!-- Jagged White Throat Fur -->
-            <path fill="#e6edf3" d="M84,38 L92,44 L86,47 L94,52 L83,53 L81,46 Z" opacity="0.9"/>
-            <!-- Blood-red Rage Marks -->
-            <path fill="#ff3344" d="M75,34 L82,31 L78,38 L85,36 L79,42 Z" opacity="0.45"/>
-
-            <!-- SAVAGE SNARLING HEAD -->
-            <g class="wolf-head">
-              <!-- Pinned Far Ear -->
-              <polygon fill="#0d1117" points="80,24 74,9 86,18"/>
-              <polygon fill="#ff3344" points="77,19 75,12 82,17" opacity="0.5"/>
-
-              <!-- Skull Base & Brow Ridge -->
-              <path fill="url(#furGrad)" d="M82,26 Q86,18 94,17 Q102,16 112,23 L118,25 Q114,29 108,31 L102,32 Q95,35 88,34 Q82,35 82,26 Z"/>
-
-              <!-- Pinned Near Ear with aggressive fur spikes -->
-              <polygon fill="#3b485e" points="86,22 83,5 95,16"/>
-              <polygon fill="#ff3344" points="86,18 84,8 91,15" opacity="0.6"/>
-              <polygon fill="#141a24" points="89,20 85,7 87,17"/>
-
-              <!-- Snarl Creases / Wrinkles across muzzle bridge -->
-              <path stroke="#ff3344" stroke-width="1.3" stroke-linecap="round" fill="none" d="M106,23 Q108,20 111,22 M103,24 Q105,21 107,23"/>
-
-              <!-- Upper Snarl Jaw -->
-              <path fill="#1f2735" d="M104,22 L116,25 L124,28 L122,32 L114,31 L108,32 Z"/>
-              <!-- Black Nose with flared nostril -->
-              <path fill="#05070a" d="M122,27 L125,29 L123,31 L120,30 Z"/>
-              <circle cx="122.5" cy="29.5" r="0.8" fill="#ff3344"/>
-
-              <!-- Vicious Crimson Open Mouth Cavity -->
-              <path fill="#660a12" d="M108,31 L120,32 L118,37 L109,38 L105,33 Z"/>
-              <path fill="#b31b2c" d="M109,37 Q114,35 116,36 Q113,38 109,38 Z"/>
-
-              <!-- DEADLY WHITE CANINES & TEETH -->
-              <!-- Huge Upper Fang -->
-              <polygon fill="#ffffff" points="117,31 120,31 118,40 116,35"/>
-              <polygon fill="#ffffff" points="113,31 115,31 114,35"/>
-              <polygon fill="#ffffff" points="109,32 111,32 110,35"/>
-              <!-- Huge Lower Fang pointing up -->
-              <polygon fill="#ffffff" points="115,39 117,39 116,32 114,37"/>
-              <polygon fill="#ffffff" points="111,38 113,38 112,35"/>
-
-              <!-- Lower Jaw bared in rage -->
-              <path fill="#141a24" d="M105,33 L109,38 L119,38 L118,41 L108,42 Q102,40 100,35 Z"/>
-
-              <!-- Jagged Cheek Fur Spikes -->
-              <path fill="#e6edf3" d="M88,28 L94,36 L87,35 L95,42 L88,41 L93,46 L85,42 Z"/>
-
-              <!-- BLAZING PREDATOR EYE -->
-              <polygon fill="#05070a" points="98,18 108,21 106,23 97,20"/>
-              <ellipse cx="102" cy="22" rx="3.5" ry="1.6" transform="rotate(-15 102 22)" fill="url(#eyeGlow)" filter="drop-shadow(0 0 5px #ff2233)"/>
-              <line x1="102" y1="20.5" x2="102" y2="23.5" stroke="#000000" stroke-width="1.2" stroke-linecap="round"/>
-            </g>
-          </g>
-
-          <!-- Near Hind Leg with Sharp Claws -->
-          <g class="leg-bl">
-            <path fill="url(#furGrad)" d="M42,42 Q32,50 30,62 Q31,71 27,80 L36,80 Q40,72 42,62 Q47,52 50,44 Z"/>
-            <polygon fill="#ffffff" points="27,80 22,81 29,78"/>
-            <polygon fill="#ffffff" points="31,80 28,82 33,78"/>
-            <polygon fill="#ffffff" points="35,80 34,82 37,78"/>
-          </g>
-
-          <!-- Near Foreleg with Claws out -->
-          <g class="leg-fl">
-            <path fill="url(#furGrad)" d="M82,46 Q80,56 80,66 Q79,72 76,80 L85,80 Q87,72 87,64 Q89,54 87,46 Z"/>
-            <polygon fill="#ffffff" points="76,80 71,81 78,78"/>
-            <polygon fill="#ffffff" points="80,80 77,82 82,78"/>
-            <polygon fill="#ffffff" points="84,80 83,82 86,78"/>
-          </g>
-        </g>
-
-        <!-- POSE 2: SITTING (Dominant Predator Rest) -->
-        <g class="wolf-pose-sitting">
-          <!-- Tail curled along ground with spiky tufts -->
-          <path fill="url(#furGrad)" d="M38,70 Q48,76 65,78 Q85,78 92,75 L95,72 L88,72 Q78,74 65,73 Q50,71 40,64 Z"/>
-          <path fill="#e6edf3" d="M82,76 L92,75 L86,72 Z" opacity="0.85"/>
-          <!-- Folded Haunches -->
-          <path fill="#0d1117" d="M32,54 Q25,64 28,78 L42,78 Q45,70 48,62 Z"/>
-          <path fill="url(#furGrad)" d="M38,52 Q28,62 30,78 L45,78 Q48,68 53,60 Q55,52 45,50 Z"/>
-          <!-- Claws on back paw -->
-          <polygon fill="#ffffff" points="30,78 26,79 32,76"/>
-          <polygon fill="#ffffff" points="34,78 31,80 36,76"/>
-          <!-- Slanted upright chest with raised hackles -->
-          <path fill="url(#maneGrad)" d="M42,52 L46,44 L50,49 L58,40 L65,47 L74,38 L84,44 Q83,56 76,68 Q62,70 44,66 Z"/>
-          <!-- Upright front legs with claws -->
-          <path fill="#0d1117" d="M74,48 L72,78 L79,78 L82,52 Z"/>
-          <polygon fill="#ffffff" points="72,78 68,79 74,76"/>
-          <path fill="url(#furGrad)" d="M80,46 L79,78 L87,78 L88,50 Z"/>
-          <polygon fill="#ffffff" points="79,78 75,79 81,76"/>
-          <polygon fill="#ffffff" points="83,78 80,80 85,76"/>
-          <!-- Jagged white chest ruff -->
-          <path fill="#e6edf3" d="M80,40 L88,48 L82,52 L91,58 L80,59 Z"/>
-          <!-- Sitting Head (Held high, baring fangs fiercely) -->
-          <g class="wolf-head-sit">
-            <polygon fill="#0d1117" points="80,20 74,5 86,14"/>
-            <path fill="url(#furGrad)" d="M82,22 Q86,14 94,13 Q102,12 112,19 L118,21 Q114,25 108,27 L102,28 Q95,31 88,30 Q82,31 82,22 Z"/>
-            <polygon fill="#3b485e" points="86,18 83,1 95,12"/>
-            <polygon fill="#ff3344" points="86,14 84,4 91,11" opacity="0.6"/>
-            <!-- Snarl creases -->
-            <path stroke="#ff3344" stroke-width="1.3" stroke-linecap="round" fill="none" d="M106,19 Q108,16 111,18 M103,20 Q105,17 107,19"/>
-            <!-- Snarl Jaws with fangs -->
-            <path fill="#1f2735" d="M104,18 L116,21 L124,24 L122,28 L114,27 L108,28 Z"/>
-            <path fill="#05070a" d="M122,23 L125,25 L123,27 L120,26 Z"/>
-            <path fill="#660a12" d="M108,27 L120,28 L118,33 L109,34 L105,29 Z"/>
-            <polygon fill="#ffffff" points="117,27 120,27 118,36 116,31"/>
-            <polygon fill="#ffffff" points="115,35 117,35 116,28 114,33"/>
-            <path fill="#141a24" d="M105,29 L109,34 L119,34 L118,37 L108,38 Q102,36 100,31 Z"/>
-            <!-- Cheek tufts & eye -->
-            <path fill="#e6edf3" d="M88,24 L94,32 L87,31 L95,38 L88,37 Z"/>
-            <polygon fill="#05070a" points="98,14 108,17 106,19 97,16"/>
-            <ellipse cx="102" cy="18" rx="3.5" ry="1.6" transform="rotate(-15 102 18)" fill="url(#eyeGlow)" filter="drop-shadow(0 0 5px #ff2233)"/>
-            <line x1="102" y1="16.5" x2="102" y2="19.5" stroke="#000000" stroke-width="1.2" stroke-linecap="round"/>
-          </g>
-        </g>
-      </svg>
-    `;
-    document.body.appendChild(wolf);
+    const cursorRing = document.createElement('div');
+    cursorRing.className = 'ds-cursor-ring cursor-hidden';
+    cursorRing.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursorRing);
 
     let mouseX = -100;
     let mouseY = -100;
-    let wolfX = -100;
-    let wolfY = -100;
+    let ringX = -100;
+    let ringY = -100;
     let initialized = false;
-    let facingRight = true;
-    let currentState = 'idle';
-    let idleTicks = 0;
-    let stepDistance = 0;
-    let isHowling = false;
-    let activePawprints = 0;
-    const MAX_PAWPRINTS = 10;
+    let activePulses = 0;
+    const MAX_PULSES = 6;
 
-    // Savage Wolf Paw Print with 4 sharp claw talons
-    const pawSvg = `
-      <svg viewBox="0 0 24 24" fill="#ff2a4b">
-        <!-- Claws -->
-        <polygon points="5,6 3,2 6,5"/>
-        <polygon points="9,3 8.5,0 10.5,3"/>
-        <polygon points="14,3 14.5,0 12.5,3"/>
-        <polygon points="18,6 20,2 17,5"/>
-        <!-- Digital Pads -->
-        <ellipse cx="6" cy="9" rx="1.8" ry="2.6" transform="rotate(-20 6 9)"/>
-        <ellipse cx="10" cy="6.5" rx="1.8" ry="2.7" transform="rotate(-6 10 6.5)"/>
-        <ellipse cx="14" cy="6.5" rx="1.8" ry="2.7" transform="rotate(6 14 6.5)"/>
-        <ellipse cx="18" cy="9" rx="1.8" ry="2.6" transform="rotate(20 18 9)"/>
-        <!-- Main Plantar Pad -->
-        <path d="M12,11.5 C9,11.5 7.5,14 8.5,16.8 C9.2,19 11,20 12,20 C13,20 14.8,19 15.5,16.8 C16.5,14 15,11.5 12,11.5 Z"/>
-      </svg>
-    `;
-
-    const spawnPawprint = (x, y, angle) => {
-      if (activePawprints >= MAX_PAWPRINTS) return;
-      activePawprints++;
-      const paw = document.createElement('div');
-      paw.className = 'wolf-pawprint';
-      paw.innerHTML = pawSvg;
-      paw.style.left = `${x}px`;
-      paw.style.top = `${y}px`;
-      paw.style.transform = `translate(-50%, -50%) rotate(${angle}rad)`;
-      document.body.appendChild(paw);
+    const spawnNodePulse = (x, y) => {
+      if (activePulses >= MAX_PULSES) return;
+      activePulses++;
+      const pulse = document.createElement('div');
+      pulse.className = 'ds-click-pulse';
+      pulse.setAttribute('aria-hidden', 'true');
+      pulse.style.left = `${x}px`;
+      pulse.style.top = `${y}px`;
+      document.body.appendChild(pulse);
       setTimeout(() => {
-        paw.remove();
-        activePawprints = Math.max(0, activePawprints - 1);
-      }, 1200);
+        pulse.remove();
+        activePulses = Math.max(0, activePulses - 1);
+      }, 550);
     };
 
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (!initialized) {
-        wolfX = mouseX - 50;
-        wolfY = mouseY + 30;
+        ringX = mouseX;
+        ringY = mouseY;
         initialized = true;
       }
       cursorDot.classList.remove('cursor-hidden');
-      wolf.classList.remove('cursor-hidden');
+      cursorRing.classList.remove('cursor-hidden');
     });
 
     document.addEventListener('mouseleave', () => {
       cursorDot.classList.add('cursor-hidden');
-      wolf.classList.add('cursor-hidden');
+      cursorRing.classList.add('cursor-hidden');
     });
 
     document.addEventListener('mouseenter', () => {
       cursorDot.classList.remove('cursor-hidden');
-      wolf.classList.remove('cursor-hidden');
+      cursorRing.classList.remove('cursor-hidden');
     });
 
-    document.addEventListener('mousedown', () => {
+    document.addEventListener('mousedown', (e) => {
       document.body.classList.add('cursor-active');
-      isHowling = true;
-      wolf.classList.add('state-howl');
-      setTimeout(() => {
-        isHowling = false;
-        wolf.classList.remove('state-howl');
-      }, 750);
+      spawnNodePulse(e.clientX, e.clientY);
     });
 
     document.addEventListener('mouseup', () => {
       document.body.classList.remove('cursor-active');
     });
 
-    // Delegate hover states dynamically on interactive elements
     document.addEventListener('mouseover', (e) => {
       const interactive = e.target.closest('a, button, .btn, .social-icon, .filter-btn, .project-filter-btn, .cert-tab-btn, .project-card, .pub-card, .copy-pill-btn, .metric-card, .resume-option-card, [role="button"]');
-      const textInput = e.target.closest('input, textarea');
+      const textInput = e.target.closest('input, textarea, select');
 
       if (textInput) {
         document.body.classList.add('cursor-text');
@@ -742,88 +610,209 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Render loop using requestAnimationFrame
-    const renderWolf = () => {
+    const renderCursor = () => {
       if (initialized) {
-        // Position precision cursor dot
         cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-
-        // Calculate following target position (behind/beside the cursor)
-        const targetOffsetX = facingRight ? -58 : 58;
-        const targetOffsetY = 28;
-        const targetX = mouseX + targetOffsetX;
-        const targetY = mouseY + targetOffsetY;
-
-        const dx = targetX - wolfX;
-        const dy = targetY - wolfY;
-        const dist = Math.hypot(dx, dy);
-
-        // Smooth responsive follow speed based on distance
-        const followSpeed = dist > 260 ? 0.14 : (dist > 90 ? 0.09 : 0.06);
-        const vx = dx * followSpeed;
-        const vy = dy * followSpeed;
-        const speed = Math.hypot(vx, vy);
-
-        wolfX += vx;
-        wolfY += vy;
-
-        // Facing direction with deadzone to avoid jitter
-        if (dx > 8 && !facingRight) {
-          facingRight = true;
-        } else if (dx < -8 && facingRight) {
-          facingRight = false;
-        }
-
-        // State Machine: running, walking, idle, sitting, howling
-        if (!isHowling) {
-          if (speed > 4.5) {
-            currentState = 'running';
-            idleTicks = 0;
-            stepDistance += speed;
-            if (stepDistance > 38) {
-              stepDistance = 0;
-              spawnPawprint(
-                wolfX + (facingRight ? -16 : 16),
-                wolfY + 28,
-                Math.atan2(vy, vx) + (facingRight ? 0 : Math.PI)
-              );
-            }
-          } else if (speed > 0.8) {
-            currentState = 'walking';
-            idleTicks = 0;
-            stepDistance += speed;
-            if (stepDistance > 50) {
-              stepDistance = 0;
-              spawnPawprint(
-                wolfX + (facingRight ? -12 : 12),
-                wolfY + 28,
-                Math.atan2(vy, vx) + (facingRight ? 0 : Math.PI)
-              );
-            }
-          } else {
-            idleTicks++;
-            if (idleTicks > 190) { // ~3.2s of inactivity
-              currentState = 'sitting';
-            } else {
-              currentState = 'idle';
-            }
-          }
-
-          // Apply state classes
-          wolf.className = `wolf-follower state-${currentState} ${isHowling ? 'state-howl' : ''}`;
-        }
-
-        // Slight tilt based on vertical movement
-        const tilt = Math.max(-14, Math.min(14, vy * 1.5)) * (facingRight ? 1 : -1);
-        const flip = facingRight ? 1 : -1;
-
-        wolf.style.transform = `translate3d(${wolfX}px, ${wolfY}px, 0) translate(-50%, -50%) scaleX(${flip}) rotate(${tilt}deg)`;
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       }
-
-      requestAnimationFrame(renderWolf);
+      requestAnimationFrame(renderCursor);
     };
 
-    requestAnimationFrame(renderWolf);
+    requestAnimationFrame(renderCursor);
+  }
+
+  // --- PUBLICATIONS CITATION BREAKDOWN BAR ---
+  const scholarChartEl = document.getElementById('scholar-chart');
+  if (scholarChartEl && pubCards.length) {
+    const totals = { medical: 0, llm: 0, security: 0 };
+    const counts = { medical: 0, llm: 0, security: 0 };
+    pubCards.forEach(card => {
+      const cat = card.getAttribute('data-category');
+      const cites = parseInt(card.getAttribute('data-citations'), 10) || 0;
+      if (cat in totals) {
+        totals[cat] += cites;
+        counts[cat] += 1;
+      }
+    });
+    const grandTotal = totals.medical + totals.llm + totals.security;
+    if (grandTotal > 0) {
+      const pct = (val) => ((val / grandTotal) * 100).toFixed(1);
+      scholarChartEl.innerHTML = `
+        <div class="scholar-domain-title">
+          <span>Citation Distribution by Research Domain</span>
+          <span>${pubCards.length} Indexed Entries</span>
+        </div>
+        <div class="scholar-stacked-bar" role="img" aria-label="Citations distribution across Medical AI, LLMs, and Security/Systems">
+          <div class="scholar-seg medical" style="width: ${pct(totals.medical)}%" title="Medical AI: ${totals.medical} citations"></div>
+          <div class="scholar-seg llm" style="width: ${pct(totals.llm)}%" title="LLMs & GenAI: ${totals.llm} citations"></div>
+          <div class="scholar-seg security" style="width: ${pct(totals.security)}%" title="Security & Systems: ${totals.security} citations"></div>
+        </div>
+        <div class="scholar-legend">
+          <span class="scholar-legend-item"><span class="legend-dot medical"></span>Medical AI (${counts.medical} papers &bull; ${totals.medical} cites)</span>
+          <span class="scholar-legend-item"><span class="legend-dot llm"></span>LLMs &amp; GenAI (${counts.llm} paper &bull; ${totals.llm} cites)</span>
+          <span class="scholar-legend-item"><span class="legend-dot security"></span>Security &amp; Edge AI (${counts.security} papers &bull; ${totals.security} cites)</span>
+        </div>
+      `;
+    }
+  }
+
+  // --- SCROLL-TRIGGERED SKILL BARS & REVEAL ANIMATIONS ---
+  const skillFills = document.querySelectorAll('.skill-bar-fill');
+  if (skillFills.length) {
+    skillFills.forEach(bar => {
+      const target = bar.style.width || '0%';
+      bar.setAttribute('data-target-width', target);
+      bar.style.width = '0%';
+    });
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) {
+      const skillObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            skillFills.forEach((bar, idx) => {
+              setTimeout(() => {
+                bar.style.width = bar.getAttribute('data-target-width');
+              }, idx * 45);
+            });
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      skillObs.observe(skillsSection);
+    }
+  }
+
+  const revealTargets = document.querySelectorAll(
+    '.metric-card, .about-bio, .about-academic, .timeline-item, .project-card, .skills-card, .resume-hub-card, .contact-info-panel, .contact-form-panel'
+  );
+  if (revealTargets.length && !prefersReducedMotion) {
+    revealTargets.forEach(el => el.classList.add('reveal-item'));
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach(el => revealObs.observe(el));
+  }
+
+  // --- CARD SPOTLIGHT TRACKING ---
+  if (isFinePointer && !prefersReducedMotion) {
+    document.addEventListener('mousemove', (e) => {
+      const card = e.target.closest('.glass');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  }
+
+  // --- NEURAL DATA MESH BACKGROUND CANVAS ---
+  const neuralCanvas = document.getElementById('neural-bg');
+  if (neuralCanvas && !prefersReducedMotion) {
+    const ctx = neuralCanvas.getContext('2d');
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: -9999, y: -9999 };
+      let nodes = [];
+
+      const initNodes = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        neuralCanvas.width = width * dpr;
+        neuralCanvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 768 ? 22 : 44;
+        nodes = Array.from({ length: count }, (_, idx) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: (idx % 3 === 0) ? 2.1 : 1.4,
+          hue: idx % 2 === 0 ? '121, 192, 255' : '210, 166, 255'
+        }));
+      };
+
+      initNodes();
+      window.addEventListener('resize', initNodes, { passive: true });
+
+      if (isFinePointer) {
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => {
+          pointer.x = -9999;
+          pointer.y = -9999;
+        });
+      }
+
+      const drawMesh = () => {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+          const maxDist = width < 768 ? 115 : 145;
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            const pdx = pointer.x - n.x;
+            const pdy = pointer.y - n.y;
+            const pdist = Math.hypot(pdx, pdy);
+            if (pdist < 160 && pdist > 0) {
+              n.x -= (pdx / pdist) * 0.25;
+              n.y -= (pdy / pdist) * 0.25;
+            }
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const dx = n.x - m.x;
+              const dy = n.y - m.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < maxDist) {
+                const alpha = (1 - dist / maxDist) * 0.18;
+                ctx.strokeStyle = `rgba(121, 192, 255, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+
+            if (pdist < 180) {
+              const pAlpha = (1 - pdist / 180) * 0.35;
+              ctx.strokeStyle = `rgba(210, 166, 255, ${pAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = `rgba(${n.hue}, 0.55)`;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(drawMesh);
+      };
+
+      requestAnimationFrame(drawMesh);
+    }
   }
 
 });

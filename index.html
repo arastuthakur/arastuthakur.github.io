@@ -63,10 +63,10 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styling -->
-  <link rel="stylesheet" href="./style.css?v=2.4.0">
+  <link rel="stylesheet" href="./style.css?v=3.0.0">
 
   <!-- JSON-LD Structured Data for SEO, AEO, and GEO -->
   <script type="application/ld+json">
@@ -149,6 +149,9 @@
   </script>
 </head>
 <body>
+  <!-- Scroll Progress Indicator & Interactive Neural Data Mesh -->
+  <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
 
   <!-- Navigation Bar -->
   <header>
@@ -180,7 +183,7 @@
     <section id="home" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-tagline glass"><span> Intel Data Scientist &bull; Generative AI & Automation</span></div>
+          <div class="hero-tagline glass"><span class="status-pulse" aria-hidden="true"></span><span>Data Scientist @ Intel &bull; Applied ML, GenAI &amp; Analytics</span></div>
           <div class="hero-header-row">
             <div class="hero-avatar glass">
               <img src="profile.jpg" alt="Arastu Thakur" title="Arastu Thakur">
@@ -193,7 +196,7 @@
             </div>
           </div>
           <p class="hero-desc">
-            AI/ML Engineer with 2+ years of industry experience at Intel building production machine learning systems, Generative AI applications, validation automation, and data-driven engineering workflows. Gold Medalist with 15 publications and 550+ citations.
+            Data Scientist and AI/ML Engineer with 2+ years of industry experience at Intel building production machine learning models, statistical &amp; SQL analytics pipelines, Generative AI workflows, and automated validation systems. Gold Medalist with 15 publications and 550+ citations.
           </p>
           <div class="hero-buttons">
             <button class="btn btn-primary" id="open-resume-modal-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
@@ -242,30 +245,133 @@
           </div>
         </div>
 
-        <!-- Code Snippet Workspace Mock -->
+        <!-- Interactive Data Science Studio -->
         <div class="hero-visual">
-          <div class="terminal-widget glass">
-            <div class="terminal-header">
+          <div class="terminal-widget glass" id="hero-studio">
+            <div class="terminal-header studio-header">
               <div class="terminal-dots">
                 <span class="dot red"></span>
                 <span class="dot yellow"></span>
                 <span class="dot green"></span>
               </div>
-              <div class="terminal-title">validation_pipeline.py — Edit</div>
+              <div class="studio-tabs" role="tablist" aria-label="Data Science Studio Views">
+                <button type="button" class="studio-tab active" data-studio-tab="pipeline" role="tab" aria-selected="true">pipeline.py</button>
+                <button type="button" class="studio-tab" data-studio-tab="metrics" role="tab" aria-selected="false">eval_curve.svg</button>
+                <button type="button" class="studio-tab" data-studio-tab="clusters" role="tab" aria-selected="false">rag_space.umap</button>
+              </div>
+              <button type="button" class="rerun-btn" id="studio-rerun-btn" title="Re-run evaluation">
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Run
+              </button>
             </div>
-            <div class="terminal-body" id="terminal-output">
-              <pre><code class="language-python"><span class="code-kw">import</span> intel_ops <span class="code-kw">as</span> ops
-<span class="code-kw">from</span> dl_models <span class="code-kw">import</span> <span class="code-fn">DefectEncoder</span>
 
-<span class="code-comment"># Initialize production validation models</span>
-model = <span class="code-fn">DefectEncoder</span>(target_accuracy=<span class="code-num">0.94</span>)
-pipeline = ops.<span class="code-fn">SimilarityPipeline</span>(metric=<span class="code-str">"cosine"</span>)
+            <!-- Panel 1: Production Pipeline Code -->
+            <div class="terminal-body studio-panel active" data-studio-panel="pipeline" id="terminal-output">
+              <pre><code class="language-python"><span class="code-kw">import</span> mlflow
+<span class="code-kw">from</span> sklearn.metrics.pairwise <span class="code-kw">import</span> cosine_similarity
+<span class="code-kw">from</span> intel_ds.models <span class="code-kw">import</span> <span class="code-fn">DefectEncoder</span>
 
-<span class="code-comment"># Optimize cycle times using Cosine Similarity mappings</span>
-results = pipeline.<span class="code-fn">run</span>(model)
-<span class="code-fn">print</span>(f<span class="code-str">"Validation Cycle Reduction: -{results.reduction_rate}%"</span>)
+<span class="code-comment"># Production defect-reduction &amp; semantic retrieval pipeline</span>
+encoder = <span class="code-fn">DefectEncoder</span>(embedding_dim=<span class="code-num">768</span>)
+metrics = encoder.<span class="code-fn">evaluate</span>(dataset=<span class="code-str">"intel_val_matrix"</span>)
+delta = <span class="code-fn">cosine_similarity</span>(diff_vec, test_embeddings)
 
-<span class="code-output">&gt;&gt; Validation Cycle Reduction: -30% [SUCCESS]</span></code></pre>
+mlflow.<span class="code-fn">log_metrics</span>({<span class="code-str">"val_acc"</span>: <span class="code-num">0.94</span>, <span class="code-str">"cycle_delta"</span>: -<span class="code-num">0.30</span>})
+<span class="code-output" id="studio-log-output">&gt;&gt; Val Accuracy: 94.0% | Cycle Time: -30% [PROD]</span></code></pre>
+            </div>
+
+            <!-- Panel 2: Validation Convergence & Citation Trajectory Chart -->
+            <div class="terminal-body studio-panel" data-studio-panel="metrics">
+              <div class="studio-chart-head">
+                <span>DefectEncoder Validation Convergence</span>
+                <span class="chart-badge">Target: 94.0%</span>
+              </div>
+              <svg class="studio-svg" viewBox="0 0 380 155" role="img" aria-label="Validation accuracy convergence curve reaching 94 percent">
+                <defs>
+                  <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#79c0ff" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="curveStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#79c0ff"/>
+                    <stop offset="60%" stop-color="#d2a6ff"/>
+                    <stop offset="100%" stop-color="#56d364"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid Lines -->
+                <line x1="36" y1="22" x2="362" y2="22" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3"/>
+                <line x1="36" y1="58" x2="362" y2="58" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3"/>
+                <line x1="36" y1="94" x2="362" y2="94" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3"/>
+                <line x1="36" y1="130" x2="362" y2="130" stroke="rgba(255,255,255,0.12)"/>
+                <text x="6" y="26" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">95%</text>
+                <text x="6" y="62" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">85%</text>
+                <text x="6" y="98" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">75%</text>
+                <text x="6" y="133" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">65%</text>
+                <!-- Area & Curve -->
+                <path d="M44,118 C95,102 125,74 175,54 C225,35 275,28 352,25 L352,130 L44,130 Z" fill="url(#curveFill)"/>
+                <path class="animated-curve" d="M44,118 C95,102 125,74 175,54 C225,35 275,28 352,25" fill="none" stroke="url(#curveStroke)" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Data Nodes -->
+                <circle cx="44" cy="118" r="3.5" fill="#79c0ff"/>
+                <circle cx="135" cy="73" r="3.5" fill="#a5d6ff"/>
+                <circle cx="235" cy="36" r="3.5" fill="#d2a6ff"/>
+                <circle cx="352" cy="25" r="5" fill="#56d364" stroke="#0b0e14" stroke-width="2"/>
+                <rect x="292" y="4" width="66" height="16" rx="4" fill="rgba(86,211,100,0.14)" stroke="rgba(86,211,100,0.4)"/>
+                <text x="325" y="15" text-anchor="middle" fill="#56d364" font-size="9" font-family="JetBrains Mono, monospace" font-weight="600">94.0% Val</text>
+                <!-- X-axis labels -->
+                <text x="44" y="146" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">Baseline</text>
+                <text x="160" y="146" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">Encoder v1</text>
+                <text x="315" y="146" fill="#56d364" font-size="9" font-family="JetBrains Mono, monospace">Prod v2</text>
+              </svg>
+            </div>
+
+            <!-- Panel 3: RAG Semantic Embedding Space -->
+            <div class="terminal-body studio-panel" data-studio-panel="clusters">
+              <div class="studio-chart-head">
+                <span>Cosine Mapping: Code Diffs &rarr; Test Suites</span>
+                <span class="chart-badge purple">Cycle &Delta;: -30%</span>
+              </div>
+              <svg class="studio-svg" viewBox="0 0 380 155" role="img" aria-label="2D latent embedding cluster visualization mapping code changes to validation test suites">
+                <!-- Cluster Halos -->
+                <ellipse cx="105" cy="68" rx="68" ry="42" fill="rgba(121,192,255,0.06)" stroke="rgba(121,192,255,0.2)" stroke-dasharray="4,3"/>
+                <ellipse cx="272" cy="84" rx="74" ry="44" fill="rgba(210,166,255,0.06)" stroke="rgba(210,166,255,0.22)" stroke-dasharray="4,3"/>
+                <!-- Cosine Similarity Bridge Edges -->
+                <line x1="112" y1="54" x2="254" y2="70" stroke="#56d364" stroke-width="1.4" stroke-opacity="0.7" stroke-dasharray="4,3"/>
+                <line x1="94" y1="80" x2="278" y2="96" stroke="#79c0ff" stroke-width="1.2" stroke-opacity="0.55"/>
+                <line x1="132" y1="68" x2="248" y2="86" stroke="#d2a6ff" stroke-width="1.2" stroke-opacity="0.6"/>
+                <!-- Code Diff Vector Nodes -->
+                <circle cx="80" cy="56" r="4" fill="#79c0ff" opacity="0.75"/>
+                <circle cx="112" cy="54" r="5" fill="#79c0ff"/>
+                <circle cx="94" cy="80" r="4.5" fill="#a5d6ff"/>
+                <circle cx="132" cy="68" r="4.5" fill="#79c0ff"/>
+                <circle cx="74" cy="84" r="3.5" fill="#79c0ff" opacity="0.65"/>
+                <!-- Test Case Nodes -->
+                <circle cx="254" cy="70" r="5" fill="#d2a6ff"/>
+                <circle cx="248" cy="86" r="4.5" fill="#d2a6ff"/>
+                <circle cx="278" cy="96" r="5" fill="#56d364"/>
+                <circle cx="305" cy="72" r="4" fill="#d2a6ff" opacity="0.75"/>
+                <circle cx="292" cy="108" r="3.5" fill="#d2a6ff" opacity="0.65"/>
+                <!-- Labels -->
+                <text x="105" y="20" text-anchor="middle" fill="#79c0ff" font-size="9.5" font-family="JetBrains Mono, monospace">Code Diff Vectors</text>
+                <text x="272" y="34" text-anchor="middle" fill="#d2a6ff" font-size="9.5" font-family="JetBrains Mono, monospace">Validation Suites</text>
+                <rect x="148" y="42" width="84" height="16" rx="4" fill="rgba(14,17,24,0.9)" stroke="rgba(86,211,100,0.35)"/>
+                <text x="190" y="53" text-anchor="middle" fill="#56d364" font-size="8.5" font-family="JetBrains Mono, monospace">cos_sim &ge; 0.91</text>
+                <text x="190" y="146" text-anchor="middle" fill="#787882" font-size="9" font-family="JetBrains Mono, monospace">LangChain RAG + Vector DB &bull; -20% Infra Load</text>
+              </svg>
+            </div>
+
+            <div class="terminal-telemetry">
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Val Accuracy</span>
+                <span class="telemetry-value positive">94.0%</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Cycle Delta</span>
+                <span class="telemetry-value accent">-30.0%</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">SQL Queries</span>
+                <span class="telemetry-value">1,000+/day</span>
+              </div>
             </div>
           </div>
         </div>
@@ -358,11 +464,11 @@ results = pipeline.<span class="code-fn">run</span>(model)
     <!-- METRICS & ABOUT SECTION -->
     <section id="about" class="about-section scroll-offset">
       <div class="container">
-        <h2 class="section-title text-center">Engineered For Impact</h2>
+        <h2 class="section-title text-center">Impact &amp; Research Metrics</h2>
         
         <!-- Metrics Grid -->
         <div class="metrics-grid">
-          <div class="metric-card glass">
+          <div class="metric-card glass accent-green">
             <div class="metric-num-wrapper">
               <span class="metric-number" data-target="94">0</span><span class="metric-suffix">%</span>
             </div>
@@ -370,7 +476,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
             <p class="metric-sub">On DL-based defect reduction solutions at Intel.</p>
           </div>
 
-          <div class="metric-card glass">
+          <div class="metric-card glass accent-cyan">
             <div class="metric-num-wrapper">
               <span class="metric-number" data-target="30">0</span><span class="metric-suffix">%</span>
             </div>
@@ -378,7 +484,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
             <p class="metric-sub">Achieved by LLM retrieval &amp; cosine mappings.</p>
           </div>
 
-          <div class="metric-card glass">
+          <div class="metric-card glass accent-purple">
             <div class="metric-num-wrapper">
               <span class="metric-number" data-target="15">0</span><span class="metric-suffix"></span>
             </div>
@@ -386,7 +492,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
             <p class="metric-sub">SCIE journals, IEEE Transactions, and international venues.</p>
           </div>
 
-          <div class="metric-card glass">
+          <div class="metric-card glass accent-yellow">
             <div class="metric-num-wrapper">
               <span class="metric-number" data-target="550">0</span><span class="metric-suffix">+</span>
             </div>
@@ -397,15 +503,15 @@ results = pipeline.<span class="code-fn">run</span>(model)
 
         <div class="about-content-grid">
           <div class="about-bio glass">
-            <h3>Bio-Initialization</h3>
+            <h3>Data Science &amp; Research Profile</h3>
             <p>
-              I am an AI/ML Engineer with 2+ years of industry experience at Intel building production machine learning systems, Generative AI applications, automation solutions, and data-driven engineering workflows. Currently working as a <strong>Data Scientist at Intel</strong>, I develop AI-driven automation systems, production ML workflows, and scalable big data analytics that serve daily engineering operations.
+              I am a <strong>Data Scientist at Intel Corporation</strong> with 2+ years of industry experience designing production machine learning systems, large-scale SQL analytics pipelines, Generative AI applications, and automated validation workflows that serve daily engineering operations.
             </p>
             <p>
-              On the research front, I have published over 15 papers focused on medical imaging AI (brain tumor segmentation, breast cancer diagnostics, oral cancer detection) and sustainable AI with 550+ citations (highest impact factor: 10.9). I hold a B.Tech in Computer Science from Jain University, graduating as a <strong>Gold Medalist with a 9.757 GPA</strong>.
+              On the research front, I have co-authored over 15 peer-reviewed papers focused on medical imaging AI (brain tumor segmentation, breast cancer diagnostics, oral cancer detection) and sustainable computing with 550+ citations (highest impact factor: 10.9). I hold a B.Tech in Computer Science from Jain University, graduating as a <strong>Gold Medalist with a 9.757 GPA</strong>.
             </p>
             <p>
-              My goal is to continue building software that makes AI workflows safer, faster, and highly autonomous in production environments.
+              My focus sits at the intersection of statistical rigor, deep learning, and reliable MLOps—turning complex telemetry and unstructured corpora into measurable production gains.
             </p>
           </div>
 
@@ -508,16 +614,16 @@ results = pipeline.<span class="code-fn">run</span>(model)
     <!-- PROJECTS SECTION -->
     <section id="projects" class="projects-section scroll-offset">
       <div class="container">
-        <h2 class="section-title text-center">Highlighted Repositories</h2>
-        <p class="section-desc text-center">Curated list of public open-source implementations on my GitHub.</p>
+        <h2 class="section-title text-center">Featured Data Science &amp; AI Projects</h2>
+        <p class="section-desc text-center">Selected production systems, applied ML models, and open-source implementations.</p>
         
         <!-- Projects Filter Tabs -->
         <div class="project-filter-container glass">
           <div class="filter-tabs">
-            <button class="project-filter-btn active" data-proj-filter="all">All Systems</button>
-            <button class="project-filter-btn" data-proj-filter="ai">AI & Agents</button>
-            <button class="project-filter-btn" data-proj-filter="quant">Quantitative & Finance</button>
-            <button class="project-filter-btn" data-proj-filter="core">Systems & Core</button>
+            <button class="project-filter-btn active" data-proj-filter="all">All Projects</button>
+            <button class="project-filter-btn" data-proj-filter="ai">ML, GenAI &amp; Agents</button>
+            <button class="project-filter-btn" data-proj-filter="quant">Analytics &amp; Quant</button>
+            <button class="project-filter-btn" data-proj-filter="core">Systems &amp; Core</button>
           </div>
         </div>
 
@@ -924,6 +1030,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
                 <span class="stat-lbl">i10-index</span>
               </div>
             </div>
+            <div class="scholar-chart-container" id="scholar-chart"></div>
           </div>
         </div>
 
@@ -1060,7 +1167,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
               <span class="pub-year">2025</span>
             </div>
             <h3 class="pub-title">Enhanced layer extraction for efficient plant disease classification using Efficientnet B1</h3>
-            <p class="pub-authors">Arastu Thakur, Arastu Thakur, V Vivek, Dr. Mahesh T. R., KM Krishna</p>
+            <p class="pub-authors">Arastu Thakur, V Vivek, Dr. Mahesh T. R., KM Krishna</p>
             <p class="pub-details">Extracting intermediate layer calculations to compress neural evaluation costs on resource-constrained agricultural edge devices.</p>
             <div class="pub-links">
               <span class="tag">Edge Computing</span>
@@ -1231,8 +1338,8 @@ results = pipeline.<span class="code-fn">run</span>(model)
     <section class="linkedin-embed-section scroll-offset">
       <div class="container flex-center">
         <div class="linkedin-widget-wrapper">
-          <h2 class="section-title text-center">LinkedIn Node</h2>
-          <p class="section-desc text-center">Establish connection or explore mutual collaborations directly on LinkedIn.</p>
+          <h2 class="section-title text-center">Professional Network</h2>
+          <p class="section-desc text-center">Connect or explore research and industry collaborations on LinkedIn.</p>
           
           <!-- Custom High-Fidelity Interactive LinkedIn Widget -->
           <div class="linkedin-profile-card glass">
@@ -1249,7 +1356,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
               </div>
               <div class="li-details">
                 <h3 class="li-name">Arastu Thakur <span class="li-badge">1st</span></h3>
-                <p class="li-headline">AI/ML Engineer at Intel | Generative AI, MLOps &amp; Automation | 15 Publications, 550+ Citations | Gold Medalist</p>
+                <p class="li-headline">Data Scientist at Intel | Applied ML, Generative AI &amp; MLOps | 15 Publications, 550+ Citations | Gold Medalist</p>
                 <p class="li-info"><span class="text-muted">Bengaluru, Karnataka, India • </span><a href="https://www.linkedin.com/in/arastuthakur/" target="_blank" class="li-contact-link">Contact info</a></p>
                 
                 <div class="li-experience-preview">
@@ -1281,79 +1388,53 @@ results = pipeline.<span class="code-fn">run</span>(model)
     <!-- SKILLS SECTION -->
     <section id="skills" class="skills-section scroll-offset">
       <div class="container">
-        <h2 class="section-title text-center">Technical Matrix</h2>
+        <h2 class="section-title text-center">Data Science &amp; Engineering Stack</h2>
         
         <div class="skills-container-grid">
           
           <!-- Category 1 -->
           <div class="skills-card glass">
-            <h3>Programming Languages</h3>
+            <h3>Data Science &amp; Statistical Analytics</h3>
             <div class="skill-item">
               <div class="skill-info">
-                <span>Python</span>
+                <span>Python (Pandas, NumPy, SciPy)</span>
                 <span>95%</span>
               </div>
               <div class="skill-bar-bg"><div class="skill-bar-fill progress-cyan" style="width: 95%"></div></div>
             </div>
             <div class="skill-item">
               <div class="skill-info">
-                <span>C++</span>
-                <span>85%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-cyan" style="width: 85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>SQL (Big Data Analytics)</span>
+                <span>SQL &amp; Big Data Analytics</span>
                 <span>90%</span>
               </div>
               <div class="skill-bar-bg"><div class="skill-bar-fill progress-cyan" style="width: 90%"></div></div>
             </div>
             <div class="skill-item">
               <div class="skill-info">
-                <span>Bash / Linux Scripting</span>
-                <span>80%</span>
+                <span>EDA, Feature Engineering &amp; Modeling</span>
+                <span>90%</span>
               </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-cyan" style="width: 80%"></div></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-cyan" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>Data Visualization (Plotly, Matplotlib, Streamlit)</span>
+                <span>88%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-cyan" style="width: 88%"></div></div>
             </div>
           </div>
 
           <!-- Category 2 -->
           <div class="skills-card glass">
-            <h3>DevOps & Infrastructure</h3>
+            <h3>Machine Learning &amp; Deep Learning</h3>
             <div class="skill-item">
               <div class="skill-info">
-                <span>Docker & Containerization</span>
-                <span>90%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 90%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>Kubernetes</span>
-                <span>75%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 75%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>Git, GitLab CLI & CI/CD Pipelines</span>
+                <span>Scikit-learn, XGBoost &amp; LightGBM</span>
                 <span>95%</span>
               </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 95%"></div></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-green" style="width: 95%"></div></div>
             </div>
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>MLflow & MLOps Infrastructure</span>
-                <span>80%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 80%"></div></div>
-            </div>
-          </div>
-
-          <!-- Category 3 -->
-          <div class="skills-card glass">
-            <h3>ML Frameworks</h3>
             <div class="skill-item">
               <div class="skill-info">
                 <span>PyTorch</span>
@@ -1370,50 +1451,76 @@ results = pipeline.<span class="code-fn">run</span>(model)
             </div>
             <div class="skill-item">
               <div class="skill-info">
-                <span>Transformers (HuggingFace)</span>
-                <span>85%</span>
+                <span>Computer Vision &amp; Neural Architectures</span>
+                <span>88%</span>
               </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-green" style="width: 85%"></div></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-green" style="width: 88%"></div></div>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="skills-card glass">
+            <h3>Generative AI &amp; LLM Systems</h3>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>LangChain &amp; LangGraph (Agentic AI)</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 90%"></div></div>
             </div>
             <div class="skill-item">
               <div class="skill-info">
-                <span>Scikit-learn, XGBoost, LightGBM</span>
-                <span>95%</span>
+                <span>RAG, Vector DBs &amp; Semantic Search</span>
+                <span>88%</span>
               </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-green" style="width: 95%"></div></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 88%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>Hugging Face Transformers &amp; QLoRA</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>Prompt Engineering &amp; Model Evaluation</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 85%"></div></div>
             </div>
           </div>
 
           <!-- Category 4 -->
           <div class="skills-card glass">
-            <h3>Generative AI & Software</h3>
+            <h3>MLOps, Systems &amp; Engineering</h3>
             <div class="skill-item">
               <div class="skill-info">
-                <span>LangChain & LangGraph (Agents)</span>
+                <span>Docker &amp; Containerization</span>
                 <span>90%</span>
               </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 90%"></div></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 90%"></div></div>
             </div>
             <div class="skill-item">
               <div class="skill-info">
-                <span>LLMs, QLoRA Fine-tuning</span>
-                <span>85%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>Vector Databases & Semantic Search</span>
-                <span>85%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>OOP, REST APIs & Modular Systems</span>
+                <span>Git, GitLab CI/CD &amp; Kubernetes</span>
                 <span>90%</span>
               </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill progress-yellow" style="width: 90%"></div></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>C++, OOP &amp; REST APIs</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>MLflow &amp; Production ML Pipelines</span>
+                <span>82%</span>
+              </div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill progress-purple" style="width: 82%"></div></div>
             </div>
           </div>
 
@@ -1424,20 +1531,20 @@ results = pipeline.<span class="code-fn">run</span>(model)
     <!-- CONTACT SECTION -->
     <section id="contact" class="contact-section scroll-offset">
       <div class="container">
-        <h2 class="section-title text-center">Initiate Pipeline Connection</h2>
-        <p class="section-desc text-center">Have a question or looking to build advanced systems together? Send a transmission.</p>
+        <h2 class="section-title text-center">Get in Touch</h2>
+        <p class="section-desc text-center">Interested in Data Science, Applied ML, or research collaborations? Let's connect.</p>
 
         <div class="contact-grid">
           <!-- Info Details -->
           <div class="contact-info-panel glass">
-            <h3>Connection Coordinates</h3>
+            <h3>Contact Details</h3>
             
             <div class="info-link-row">
               <div class="info-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </div>
               <div>
-                <p class="info-label">Email Transmissions</p>
+                <p class="info-label">Email</p>
                 <div style="display: flex; align-items: center; flex-wrap: wrap;">
                   <a href="mailto:arustuthakur@gmail.com" class="info-value">arustuthakur@gmail.com</a>
                   <button type="button" class="copy-pill-btn" data-copy="arustuthakur@gmail.com" data-label="Email" title="Copy email address">
@@ -1453,7 +1560,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </div>
               <div>
-                <p class="info-label">Direct Telecom</p>
+                <p class="info-label">Phone</p>
                 <div style="display: flex; align-items: center; flex-wrap: wrap;">
                   <a href="tel:+919473121221" class="info-value">+91-9473121221</a>
                   <button type="button" class="copy-pill-btn" data-copy="+919473121221" data-label="Phone number" title="Copy phone number">
@@ -1469,21 +1576,21 @@ results = pipeline.<span class="code-fn">run</span>(model)
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               </div>
               <div>
-                <p class="info-label">Primary Node Location</p>
+                <p class="info-label">Location</p>
                 <p class="info-value text-white">Bengaluru, Karnataka, India</p>
               </div>
             </div>
             
             <div class="about-terminal-mini">
-              <p class="mini-prompt">&gt; ping -c 1 bengaluru.intel.net</p>
-              <p class="mini-response">64 bytes from blr: icmp_seq=1 ttl=64 time=0.12 ms</p>
-              <p class="mini-response text-green">Connection state: OPTIMAL</p>
+              <p class="mini-prompt">$ python -c &quot;import profile; print(profile.availability)&quot;</p>
+              <p class="mini-response">Role: Data Scientist @ Intel Corporation</p>
+              <p class="mini-response text-green">Status: Open to Applied ML &amp; Research Collaborations</p>
             </div>
           </div>
 
           <!-- Contact Form -->
           <div class="contact-form-panel glass">
-            <h3>Send Secure Message</h3>
+            <h3>Send a Message</h3>
             
             <!-- Simple action to support standard form submissions (can be hooked to Formspree or static handler) -->
             <form action="https://formspree.io/f/xojgdwdl" method="POST" id="contact-form">
@@ -1491,7 +1598,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
               <div class="form-row">
                 <div class="form-group">
                   <label for="name">Name</label>
-                  <input type="text" id="name" name="name" required placeholder="User Name">
+                  <input type="text" id="name" name="name" required placeholder="Your Name">
                 </div>
                 <div class="form-group">
                   <label for="email">Email</label>
@@ -1500,15 +1607,15 @@ results = pipeline.<span class="code-fn">run</span>(model)
               </div>
               <div class="form-group">
                 <label for="subject">Subject</label>
-                <input type="text" id="subject" name="subject" required placeholder="Pipeline collaboration / Opportunity">
+                <input type="text" id="subject" name="subject" required placeholder="Data Science collaboration / Opportunity">
               </div>
               <div class="form-group">
-                <label for="message">Message Body</label>
+                <label for="message">Message</label>
                 <textarea id="message" name="message" rows="5" required placeholder="Write details here..."></textarea>
               </div>
               
               <button type="submit" class="btn btn-primary w-full">
-                Transmit Packet
+                Send Message
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
               </button>
             </form>
@@ -1521,7 +1628,7 @@ results = pipeline.<span class="code-fn">run</span>(model)
   <!-- FOOTER -->
   <footer>
     <div class="container footer-container">
-      <p class="footer-copy">&copy; 2026 Arastu Thakur. </p>
+      <p class="footer-copy">&copy; 2026 Arastu Thakur &bull; Data Scientist &amp; AI/ML Researcher</p>
       <div class="footer-links">
         <a href="https://github.com/arastuthakur" target="_blank">GitHub</a>
         <a href="https://www.linkedin.com/in/arastuthakur/" target="_blank">LinkedIn</a>
@@ -1614,6 +1721,6 @@ results = pipeline.<span class="code-fn">run</span>(model)
   </div>
 
   <!-- Scripts -->
-  <script src="./script.js?v=2.4.0"></script>
+  <script src="./script.js?v=3.0.0"></script>
 </body>
 </html>

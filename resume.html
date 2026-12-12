@@ -477,234 +477,104 @@
       }
     }
 
-    /* Raging Alpha Wolf Cursor Companion System */
+    /* Precision Data Reticle Cursor System */
     @media (hover: hover) and (pointer: fine) {
-      .wolf-follower {
+      .ds-cursor-dot {
         position: fixed;
         top: 0;
         left: 0;
-        width: 108px;
-        height: 74px;
-        pointer-events: none;
-        z-index: 99998;
-        transform: translate(-50%, -50%);
-        will-change: transform;
-        opacity: 1;
-        transition: opacity 0.35s ease;
-      }
-
-      .wolf-follower svg {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 16px rgba(255, 42, 68, 0.45));
-      }
-
-      .wolf-pose-sitting { display: none; }
-      .wolf-pose-standing { display: block; }
-
-      .wolf-follower.state-sitting .wolf-pose-standing { display: none; }
-      .wolf-follower.state-sitting .wolf-pose-sitting { display: block; }
-
-      .wolf-follower.state-running .wolf-body-group {
-        animation: rageSprintBody 0.28s infinite ease-in-out alternate;
-      }
-      .wolf-follower.state-running .leg-fl {
-        animation: rageSprintLegFL 0.28s infinite ease-in-out;
-        transform-origin: 82px 46px;
-      }
-      .wolf-follower.state-running .leg-fr {
-        animation: rageSprintLegFR 0.28s infinite ease-in-out;
-        transform-origin: 78px 46px;
-      }
-      .wolf-follower.state-running .leg-bl {
-        animation: rageSprintLegBL 0.28s infinite ease-in-out;
-        transform-origin: 42px 42px;
-      }
-      .wolf-follower.state-running .leg-br {
-        animation: rageSprintLegBR 0.28s infinite ease-in-out;
-        transform-origin: 38px 44px;
-      }
-      .wolf-follower.state-running .wolf-tail {
-        animation: rageSprintTail 0.28s infinite ease-in-out alternate;
-        transform-origin: 32px 42px;
-      }
-      .wolf-follower.state-running .wolf-head {
-        animation: rageSprintHead 0.28s infinite ease-in-out alternate;
-        transform-origin: 82px 30px;
-      }
-
-      @keyframes rageSprintBody {
-        0% { transform: translateY(0px) rotate(-3deg); }
-        100% { transform: translateY(-5px) rotate(3deg); }
-      }
-      @keyframes rageSprintLegFL {
-        0% { transform: rotate(45deg); }
-        50% { transform: rotate(-38deg); }
-        100% { transform: rotate(45deg); }
-      }
-      @keyframes rageSprintLegFR {
-        0% { transform: rotate(-38deg); }
-        50% { transform: rotate(45deg); }
-        100% { transform: rotate(-38deg); }
-      }
-      @keyframes rageSprintLegBL {
-        0% { transform: rotate(-45deg); }
-        50% { transform: rotate(38deg); }
-        100% { transform: rotate(-45deg); }
-      }
-      @keyframes rageSprintLegBR {
-        0% { transform: rotate(38deg); }
-        50% { transform: rotate(-45deg); }
-        100% { transform: rotate(38deg); }
-      }
-      @keyframes rageSprintTail {
-        0% { transform: rotate(-18deg) scaleY(1.1); }
-        100% { transform: rotate(22deg) scaleY(0.9); }
-      }
-      @keyframes rageSprintHead {
-        0% { transform: translateY(-2px) rotate(-6deg); }
-        100% { transform: translateY(2px) rotate(4deg); }
-      }
-
-      .wolf-follower.state-walking .wolf-body-group {
-        animation: rageProwlBody 0.55s infinite ease-in-out alternate;
-      }
-      .wolf-follower.state-walking .leg-fl {
-        animation: rageSprintLegFL 0.55s infinite ease-in-out;
-        transform-origin: 82px 46px;
-      }
-      .wolf-follower.state-walking .leg-fr {
-        animation: rageSprintLegFR 0.55s infinite ease-in-out;
-        transform-origin: 78px 46px;
-      }
-      .wolf-follower.state-walking .leg-bl {
-        animation: rageSprintLegBL 0.55s infinite ease-in-out;
-        transform-origin: 42px 42px;
-      }
-      .wolf-follower.state-walking .leg-br {
-        animation: rageSprintLegBR 0.55s infinite ease-in-out;
-        transform-origin: 38px 44px;
-      }
-      .wolf-follower.state-walking .wolf-tail {
-        animation: rageSprintTail 0.55s infinite ease-in-out alternate;
-        transform-origin: 32px 42px;
-      }
-      @keyframes rageProwlBody {
-        0% { transform: translateY(0px) rotate(-1deg); }
-        100% { transform: translateY(-2px) rotate(1deg); }
-      }
-
-      .wolf-follower.state-idle .wolf-body-group {
-        animation: rageIdleBreathe 2s infinite ease-in-out;
-      }
-      .wolf-follower.state-idle .wolf-tail {
-        animation: rageIdleTail 1.8s infinite ease-in-out;
-        transform-origin: 32px 42px;
-      }
-      .wolf-follower.state-idle .wolf-head {
-        animation: rageIdleHead 3s infinite ease-in-out;
-        transform-origin: 82px 30px;
-      }
-      @keyframes rageIdleBreathe {
-        0%, 100% { transform: translateY(0) scaleY(1); }
-        50% { transform: translateY(-2px) scaleY(1.03); }
-      }
-      @keyframes rageIdleTail {
-        0%, 100% { transform: rotate(0deg); }
-        50% { transform: rotate(-12deg); }
-      }
-      @keyframes rageIdleHead {
-        0%, 100% { transform: rotate(0deg); }
-        35% { transform: rotate(3deg); }
-        75% { transform: rotate(-2deg); }
-      }
-
-      .wolf-follower.state-sitting .wolf-pose-sitting {
-        animation: rageSitBreathe 2.8s infinite ease-in-out;
-      }
-      @keyframes rageSitBreathe {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-1.5px); }
-      }
-
-      .wolf-follower.state-howl .wolf-head {
-        transform: rotate(-35deg) translate(5px, -10px) !important;
-        transform-origin: 82px 30px;
-        transition: transform 0.18s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-      }
-      .wolf-follower.state-howl .howl-pulse-ring {
-        opacity: 1 !important;
-        animation: rageRoarShockwave 0.7s ease-out forwards;
-      }
-      @keyframes rageRoarShockwave {
-        0% { transform: translate(118px, 22px) scale(0.2); opacity: 1; }
-        50% { opacity: 0.8; }
-        100% { transform: translate(145px, 5px) scale(2.8); opacity: 0; }
-      }
-
-      .wolf-pawprint {
-        position: fixed;
-        width: 16px;
-        height: 16px;
-        pointer-events: none;
-        z-index: 99990;
-        transform: translate(-50%, -50%);
-        opacity: 0.52;
-        animation: pawprintFade 1.2s ease-out forwards;
-      }
-      @keyframes pawprintFade {
-        0% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
-        70% { opacity: 0.3; }
-        100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
-      }
-
-      .wolf-cursor-target {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 7px;
-        height: 7px;
-        background-color: #ff2a4b;
+        width: 6px;
+        height: 6px;
+        background-color: var(--accent-blue);
         border-radius: 50%;
         pointer-events: none;
         z-index: 100000;
         transform: translate(-50%, -50%);
-        box-shadow: 0 0 10px #ff2a4b, 0 0 20px rgba(255, 42, 75, 0.6);
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 0 8px rgba(121, 192, 255, 0.75);
+        transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                    background-color 0.16s ease,
+                    opacity 0.2s ease,
+                    width 0.16s ease,
+                    height 0.16s ease,
+                    border-radius 0.16s ease;
       }
 
-      body.cursor-hover .wolf-cursor-target {
-        transform: translate(-50%, -50%) scale(1.6);
-        background-color: #ffa657;
-        box-shadow: 0 0 14px #ffa657, 0 0 24px rgba(255, 166, 87, 0.5);
+      .ds-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 26px;
+        height: 26px;
+        border: 1px solid rgba(121, 192, 255, 0.35);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99998;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                    height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.2s ease,
+                    background-color 0.2s ease,
+                    opacity 0.2s ease;
       }
 
-      body.cursor-text .wolf-cursor-target {
-        width: 3px;
-        height: 18px;
-        border-radius: 2px;
-        background-color: #79c0ff;
-        box-shadow: 0 0 10px rgba(121, 192, 255, 0.6);
+      body.cursor-hover .ds-cursor-dot {
+        transform: translate(-50%, -50%) scale(1.35);
+        background-color: var(--accent-purple);
       }
 
-      body.cursor-active .wolf-cursor-target {
-        transform: translate(-50%, -50%) scale(0.7);
+      body.cursor-hover .ds-cursor-ring {
+        width: 34px;
+        height: 34px;
+        border-color: rgba(210, 166, 255, 0.6);
+        background-color: rgba(210, 166, 255, 0.05);
+      }
+
+      body.cursor-text .ds-cursor-dot {
+        width: 2px;
+        height: 16px;
+        border-radius: 1px;
+        background-color: var(--accent-blue);
+      }
+
+      body.cursor-text .ds-cursor-ring {
+        opacity: 0;
+      }
+
+      body.cursor-active .ds-cursor-dot {
+        transform: translate(-50%, -50%) scale(0.75);
         background-color: #ffffff;
-        box-shadow: 0 0 15px #ffffff;
+      }
+
+      body.cursor-active .ds-cursor-ring {
+        width: 20px;
+        height: 20px;
+        border-color: rgba(255, 255, 255, 0.75);
+      }
+
+      .ds-click-pulse {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border: 1px solid rgba(121, 192, 255, 0.65);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99990;
+        transform: translate(-50%, -50%);
+        animation: dsNodePulse 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes dsNodePulse {
+        0% { width: 8px; height: 8px; opacity: 0.75; }
+        100% { width: 38px; height: 38px; opacity: 0; }
       }
 
       .cursor-hidden {
         opacity: 0 !important;
       }
-
-      .custom-cursor-dot, .custom-cursor-ring {
-        display: none !important;
-      }
     }
 
-    @media (prefers-reduced-motion: reduce) or (pointer: coarse) or (hover: none) {
-      .wolf-follower, .wolf-cursor-target, .wolf-pawprint, .custom-cursor-dot, .custom-cursor-ring {
+    @media (prefers-reduced-motion: reduce), (pointer: coarse), (hover: none), print {
+      .ds-cursor-dot, .ds-cursor-ring, .ds-click-pulse {
         display: none !important;
       }
     }
@@ -752,7 +622,7 @@
       <div class="header-top">
         <div class="name-title">
           <h1>ARASTU THAKUR</h1>
-          <h2>AI/ML Engineer &bull; Generative AI &bull; Software Engineering &bull; Automation</h2>
+          <h2>Data Scientist &bull; AI/ML Engineer &bull; Generative AI &bull; MLOps</h2>
         </div>
         <img src="profile.jpg" alt="Arastu Thakur" class="profile-photo">
       </div>
