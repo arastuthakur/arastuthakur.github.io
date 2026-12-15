@@ -48,12 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (studioRerunBtn && studioLogOutput) {
       studioRerunBtn.addEventListener('click', () => {
         activateStudioTab('pipeline');
-        studioLogOutput.textContent = '>> Running DefectEncoder evaluation on intel_val_matrix...';
+        studioLogOutput.textContent = '>> Running DefectViT & VAEAnomaly benchmark on intel_defect_prod...';
         studioLogOutput.style.animation = 'none';
         void studioLogOutput.offsetWidth;
         studioLogOutput.style.animation = '';
         setTimeout(() => {
-          studioLogOutput.textContent = '>> Val Accuracy: 94.0% | Cycle Time: -30% [PROD]';
+          studioLogOutput.textContent = '>> Acc: 96.0% (~94% val) | Inference: 172m → 6m [PROD]';
         }, 520);
       });
     }
@@ -83,10 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- TYPEWRITER EFFECT ---
   const typewriterText = document.getElementById('typewriter-text');
   const phrases = [
-    'Data Scientist at Intel',
-    'Applied ML & Statistical Modeling',
-    'Generative AI, RAG & Agentic Systems',
-    '15 Publications | 550+ Citations'
+    'Data Scientist & AI/ML Engineer at Intel',
+    '15+ Production DL Models (VAEs & ViTs)',
+    'Apache Airflow ETL & MLOps Pipelines',
+    '15 Publications | 750+ Citations'
   ];
   let phraseIdx = 0;
   let charIdx = 0;
