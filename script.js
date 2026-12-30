@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------
  * script.js
  * Interactive scripts for Arastu Thakur's Data Science Portfolio
- * Includes: Typewriter, Counters, Project, Pub & Cert Filters,
+ * Includes: Counters, Project, Publication & Certificate Filters,
  *           and Precision Data Reticle Cursor
  * ------------------------------------------------------------- */
 
@@ -136,49 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const typewriterText = document.getElementById('typewriter-text');
-  if (typewriterText) {
-    const phrases = [
-      typewriterText.textContent,
-      'Wafer Inspection with DINOv3',
-      'Apache Airflow ETL & MLOps Pipelines',
-      '781 Citations on Google Scholar'
-    ];
-    let phraseIndex = 0;
-    let characterIndex = phrases[0].length;
-    let deleting = true;
-    let typeTimer;
-
-    function type() {
-      const phrase = phrases[phraseIndex];
-      characterIndex += deleting ? -1 : 1;
-      typewriterText.textContent = phrase.slice(0, characterIndex);
-      let delay = deleting ? 36 : 68;
-
-      if (!deleting && characterIndex === phrase.length) {
-        deleting = true;
-        delay = 2400;
-      } else if (deleting && characterIndex === 0) {
-        deleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        delay = 220;
-      }
-      typeTimer = setTimeout(type, delay);
-    }
-
-    function updateTypewriter() {
-      clearTimeout(typeTimer);
-      phraseIndex = 0;
-      characterIndex = phrases[0].length;
-      deleting = true;
-      typewriterText.textContent = phrases[0];
-      if (motionAllowed()) typeTimer = setTimeout(type, 4000);
-    }
-
-    motionUpdates.addEventListener('change', updateTypewriter);
-    updateTypewriter();
-  }
-
   const metricsGrid = document.querySelector('.metrics-grid');
   if (metricsGrid && 'IntersectionObserver' in window) {
     const statNumbers = metricsGrid.querySelectorAll('.metric-number');
@@ -199,23 +156,68 @@ document.addEventListener('DOMContentLoaded', () => {
     statsObserver.observe(metricsGrid);
   }
 
-  // --- PROJECT FILTER LOGIC ---
-  const projFilterBtns = document.querySelectorAll('.project-filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  function setupCollection({ filters, cards, status, toggle, noun, limit, matches, attach }) {
+    let activeFilter = filters[0];
+    let expanded = false;
+    let visible = [];
 
-  projFilterBtns.forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
-    btn.addEventListener('click', () => {
-      projFilterBtns.forEach(filter => {
-        filter.classList.toggle('active', filter === btn);
-        filter.setAttribute('aria-pressed', String(filter === btn));
-      });
-      const category = btn.dataset.projFilter;
-      projectCards.forEach(card => {
-        card.hidden = category !== 'all' && card.dataset.projCategory !== category;
+    function render() {
+      const matching = cards.filter(card => matches(card, activeFilter));
+      visible = expanded ? matching : matching.slice(0, limit);
+      cards.forEach(card => { card.hidden = !visible.includes(card); });
+      status.textContent = matching.length === 0
+        ? `No ${noun} match your search.`
+        : `Showing ${visible.length} of ${matching.length} ${matching.length === 1 ? noun.slice(0, -1) : noun}`;
+      toggle.hidden = matching.length <= limit;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? `Show fewer ${noun}` : `Show all ${matching.length} ${noun}`;
+    }
+
+    filters.forEach(button => {
+      button.setAttribute('aria-pressed', String(button === activeFilter));
+      button.addEventListener('click', () => {
+        activeFilter = button;
+        filters.forEach(filter => {
+          filter.classList.toggle('active', filter === button);
+          filter.setAttribute('aria-pressed', String(filter === button));
+        });
+        render();
       });
     });
-  });
+
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+
+      if (expanded) {
+        const firstRevealed = visible[limit];
+        firstRevealed.tabIndex = -1;
+        firstRevealed.focus();
+      } else {
+        toggle.scrollIntoView({ block: 'nearest' });
+      }
+    });
+
+    attach?.(render);
+    render();
+  }
+
+  // Project topics can overlap. Match each topic as a separate token.
+  const projectList = document.getElementById('projects-list-container');
+  if (projectList) {
+    setupCollection({
+      filters: document.querySelectorAll('.project-filter-btn'),
+      cards: Array.from(projectList.children),
+      status: document.getElementById('project-status'),
+      toggle: document.getElementById('project-toggle'),
+      noun: 'projects',
+      limit: 6,
+      matches: (card, filter) => {
+        const topic = filter.dataset.projFilter;
+        return topic === 'all' || card.dataset.projCategory.split(' ').includes(topic);
+      }
+    });
+  }
 
   // --- CERTIFICATIONS HUB RENDERING LOGIC (SIMPLIFIED CURRICULUM LEDGER) ---
   const certTabBtns = document.querySelectorAll('.cert-tab-btn');
@@ -345,74 +347,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  // --- SEARCH, SORT, AND FILTER FOR PUBLICATIONS ---
   const searchInput = document.getElementById('pub-search');
   const sortSelect = document.getElementById('pub-sort');
-  const filterBtns = document.querySelectorAll('.filter-btn');
   const pubListContainer = document.getElementById('pub-list-container');
   const pubCards = Array.from(document.querySelectorAll('.pub-card'));
 
-  function filterAndSortPublications() {
-    const query = searchInput.value.toLowerCase().trim();
-    const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
-    const sortKey = sortSelect.value;
+  if (pubListContainer) {
+    function sortPublications() {
+      const byYear = sortSelect.value === 'year';
+      pubCards.sort((first, second) => {
+        const yearDifference = byYear ? Number(second.dataset.year) - Number(first.dataset.year) : 0;
+        return yearDifference || Number(second.dataset.citations) - Number(first.dataset.citations);
+      });
+      pubListContainer.append(...pubCards);
+    }
 
-    // 1. Sort the array of cards in-memory
-    pubCards.sort((a, b) => {
-      if (sortKey === 'citations') {
-        const citationsA = parseInt(a.getAttribute('data-citations')) || 0;
-        const citationsB = parseInt(b.getAttribute('data-citations')) || 0;
-        return citationsB - citationsA; // Descending citations
-      } else {
-        const yearA = parseInt(a.getAttribute('data-year')) || 0;
-        const yearB = parseInt(b.getAttribute('data-year')) || 0;
-        
-        if (yearA !== yearB) {
-          return yearB - yearA; // Descending year
-        }
-        // Sub-sort by citations if years match
-        const citationsA = parseInt(a.getAttribute('data-citations')) || 0;
-        const citationsB = parseInt(b.getAttribute('data-citations')) || 0;
-        return citationsB - citationsA;
+    sortPublications();
+    setupCollection({
+      filters: document.querySelectorAll('.filter-btn'),
+      cards: pubCards,
+      status: document.getElementById('publication-status'),
+      toggle: document.getElementById('publication-toggle'),
+      noun: 'publications',
+      limit: 3,
+      matches: (card, filter) => {
+        const topic = filter.dataset.filter;
+        const query = searchInput.value.trim().toLowerCase();
+        return (topic === 'all' || topic === card.dataset.category) &&
+          card.textContent.toLowerCase().includes(query);
+      },
+      attach: render => {
+        searchInput.addEventListener('input', render);
+        sortSelect.addEventListener('change', () => {
+          sortPublications();
+          render();
+        });
       }
     });
-
-    // 2. Append sorted elements back to DOM and toggle visibility
-    pubCards.forEach(card => {
-      pubListContainer.appendChild(card); // Re-orders DOM node
-
-      const title = card.querySelector('.pub-title').textContent.toLowerCase();
-      const authors = card.querySelector('.pub-authors').textContent.toLowerCase();
-      const details = card.querySelector('.pub-details').textContent.toLowerCase();
-      const venue = card.querySelector('.pub-venue').textContent.toLowerCase();
-      const category = card.getAttribute('data-category');
-
-      const matchesSearch = title.includes(query) || authors.includes(query) || details.includes(query) || venue.includes(query);
-      const matchesCategory = activeFilter === 'all' || category === activeFilter;
-
-      card.hidden = !matchesSearch || !matchesCategory;
-    });
   }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', filterAndSortPublications);
-  }
-
-  if (sortSelect) {
-    sortSelect.addEventListener('change', filterAndSortPublications);
-  }
-
-  filterBtns.forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(filter => {
-        filter.classList.toggle('active', filter === btn);
-        filter.setAttribute('aria-pressed', String(filter === btn));
-      });
-      filterAndSortPublications();
-    });
-  });
-
 
   // Update the reading progress and current chapter together.
   const progressBar = document.getElementById('scroll-progress');
@@ -451,11 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
       new ResizeObserver(scheduleReadingUpdate).observe(document.querySelector('main'));
     }
     updateReadingPosition();
-  }
-
-  // Trigger initial sort (by Citations by default)
-  if (pubListContainer) {
-    filterAndSortPublications();
   }
 
   // --- RESUME MODAL CONTROLLER ---
@@ -542,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- PRECISION DATA RETICLE CURSOR ---
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  if (isFinePointer) {
+  if (isFinePointer && !document.body.classList.contains("research-portfolio")) {
     const cursorDot = document.createElement('div');
     cursorDot.className = 'ds-cursor-dot cursor-hidden';
     cursorDot.setAttribute('aria-hidden', 'true');
@@ -637,8 +604,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- PUBLICATIONS CITATION BREAKDOWN BAR ---
   const scholarChartEl = document.getElementById('scholar-chart');
   if (scholarChartEl && pubCards.length) {
-    const totals = { medical: 0, llm: 0, security: 0 };
-    const counts = { medical: 0, llm: 0, security: 0 };
+    const totals = { medical: 0, llm: 0, applied: 0 };
+    const counts = { medical: 0, llm: 0, applied: 0 };
     pubCards.forEach(card => {
       const cat = card.getAttribute('data-category');
       const cites = parseInt(card.getAttribute('data-citations'), 10) || 0;
@@ -647,23 +614,23 @@ document.addEventListener('DOMContentLoaded', () => {
         counts[cat] += 1;
       }
     });
-    const grandTotal = totals.medical + totals.llm + totals.security;
+    const grandTotal = totals.medical + totals.llm + totals.applied;
     if (grandTotal > 0) {
       const pct = (val) => ((val / grandTotal) * 100).toFixed(1);
       scholarChartEl.innerHTML = `
         <div class="scholar-domain-title">
-          <span>Citation Distribution by Research Domain</span>
-          <span>${pubCards.length} Indexed Entries</span>
+          <span>Citations by topic</span>
+          <span>${pubCards.length} indexed entries</span>
         </div>
-        <div class="scholar-stacked-bar" role="img" aria-label="Citations distribution across Medical AI, LLMs, and Security/Systems">
+        <div class="scholar-stacked-bar" role="img" aria-label="Citations distribution across Medical AI, language models, and other applied AI">
           <div class="scholar-seg medical" style="width: ${pct(totals.medical)}%" title="Medical AI: ${totals.medical} citations"></div>
-          <div class="scholar-seg llm" style="width: ${pct(totals.llm)}%" title="LLMs & GenAI: ${totals.llm} citations"></div>
-          <div class="scholar-seg security" style="width: ${pct(totals.security)}%" title="Security & Systems: ${totals.security} citations"></div>
+          <div class="scholar-seg llm" style="width: ${pct(totals.llm)}%" title="Language models: ${totals.llm} citations"></div>
+          <div class="scholar-seg applied" style="width: ${pct(totals.applied)}%" title="Other applied AI: ${totals.applied} citations"></div>
         </div>
         <div class="scholar-legend">
           <span class="scholar-legend-item"><span class="legend-dot medical"></span>Medical AI (${counts.medical} papers &bull; ${totals.medical} cites)</span>
-          <span class="scholar-legend-item"><span class="legend-dot llm"></span>LLMs &amp; GenAI (${counts.llm} paper &bull; ${totals.llm} cites)</span>
-          <span class="scholar-legend-item"><span class="legend-dot security"></span>Security &amp; Edge AI (${counts.security} papers &bull; ${totals.security} cites)</span>
+          <span class="scholar-legend-item"><span class="legend-dot llm"></span>Language models (${counts.llm} paper &bull; ${totals.llm} cites)</span>
+          <span class="scholar-legend-item"><span class="legend-dot applied"></span>Other applied AI (${counts.applied} papers &bull; ${totals.applied} cites)</span>
         </div>
       `;
     }
@@ -695,109 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
       card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     }, { passive: true });
-  }
-
-  // --- NEURAL DATA MESH BACKGROUND CANVAS ---
-  const neuralCanvas = document.getElementById('neural-bg');
-  if (neuralCanvas) {
-    const ctx = neuralCanvas.getContext('2d');
-    if (ctx) {
-      let width = 0;
-      let height = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pointer = { x: -9999, y: -9999 };
-      let nodes = [];
-
-      const initNodes = () => {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        neuralCanvas.width = width * dpr;
-        neuralCanvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const count = width < 768 ? 22 : 44;
-        nodes = Array.from({ length: count }, (_, idx) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: (idx % 3 === 0) ? 2.1 : 1.4,
-          hue: idx % 2 === 0 ? '233, 69, 96' : '243, 156, 18'
-        }));
-      };
-
-      initNodes();
-      window.addEventListener('resize', initNodes, { passive: true });
-
-      if (isFinePointer) {
-        window.addEventListener('mousemove', (e) => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-        }, { passive: true });
-        document.addEventListener('mouseleave', () => {
-          pointer.x = -9999;
-          pointer.y = -9999;
-        });
-      }
-
-      const drawMesh = () => {
-        if (!document.hidden) {
-          ctx.clearRect(0, 0, width, height);
-          const maxDist = width < 768 ? 115 : 145;
-
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            n.x += n.vx;
-            n.y += n.vy;
-
-            if (n.x < 0 || n.x > width) n.vx *= -1;
-            if (n.y < 0 || n.y > height) n.vy *= -1;
-
-            const pdx = pointer.x - n.x;
-            const pdy = pointer.y - n.y;
-            const pdist = Math.hypot(pdx, pdy);
-            if (pdist < 160 && pdist > 0) {
-              n.x -= (pdx / pdist) * 0.25;
-              n.y -= (pdy / pdist) * 0.25;
-            }
-
-            for (let j = i + 1; j < nodes.length; j++) {
-              const m = nodes[j];
-              const dx = n.x - m.x;
-              const dy = n.y - m.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < maxDist) {
-                const alpha = (1 - dist / maxDist) * 0.18;
-                ctx.strokeStyle = `rgba(233, 69, 96, ${alpha.toFixed(3)})`;
-                ctx.lineWidth = 0.8;
-                ctx.beginPath();
-                ctx.moveTo(n.x, n.y);
-                ctx.lineTo(m.x, m.y);
-                ctx.stroke();
-              }
-            }
-
-            if (pdist < 180) {
-              const pAlpha = (1 - pdist / 180) * 0.35;
-              ctx.strokeStyle = `rgba(243, 156, 18, ${pAlpha.toFixed(3)})`;
-              ctx.lineWidth = 0.9;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(pointer.x, pointer.y);
-              ctx.stroke();
-            }
-
-            ctx.fillStyle = `rgba(${n.hue}, 0.55)`;
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      };
-
-      renderWithMotion(drawMesh);
-    }
   }
 
 });

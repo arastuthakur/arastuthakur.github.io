@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- Primary SEO Meta Tags -->
   <title>Arastu Thakur | AI/ML Engineer & Data Scientist | Intel</title>
   <meta name="title" content="Arastu Thakur | AI/ML Engineer & Data Scientist | Intel">
@@ -18,7 +18,7 @@
   <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt">
 
   <!-- Mobile & UI Theme Color -->
-  <meta name="theme-color" content="#1A1A2E">
+  <meta name="theme-color" content="#15121f">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-title" content="Arastu Thakur">
   <meta name="application-name" content="Arastu Thakur">
@@ -63,10 +63,10 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styling -->
-  <link rel="stylesheet" href="./style.css?v=4.1.0">
+  <link rel="stylesheet" href="./style.css?v=5.0.0">
 
   <!-- JSON-LD Structured Data for SEO, AEO, and GEO -->
   <script type="application/ld+json">
@@ -155,13 +155,9 @@
   }
   </script>
 </head>
-<body>
+<body class="research-portfolio">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
-  <div class="story-atmosphere" aria-hidden="true">
-    <div class="backdrop"></div>
-    <div class="midground"><canvas id="neural-bg"></canvas></div>
-  </div>
 
   <header class="site-header">
     <div class="container nav-container">
@@ -169,14 +165,11 @@
         <span class="logo-monogram" aria-hidden="true">AT</span>
         <span>Arastu Thakur</span>
       </a>
-      <nav id="nav-links" aria-label="Portfolio chapters">
-        <a href="#home" class="nav-item active" aria-current="location">Home</a>
+      <nav id="nav-links" aria-label="Main navigation">
+        <a href="#publications" class="nav-item">Research</a>
+        <a href="#projects" class="nav-item">Projects</a>
         <a href="#about" class="nav-item">About</a>
         <a href="#experience" class="nav-item">Experience</a>
-        <a href="#projects" class="nav-item">Projects</a>
-        <a href="#publications" class="nav-item">Research</a>
-        <a href="#skills" class="nav-item">Skills</a>
-        <a href="#certifications" class="nav-item">Certificates</a>
         <a href="#resume" class="nav-item">Resume</a>
         <a href="#contact" class="nav-item nav-contact">Contact <span aria-hidden="true">&nearr;</span></a>
       </nav>
@@ -196,81 +189,857 @@
   <main id="main-content" tabindex="-1">
     <!-- HERO SECTION -->
     <section id="home" class="hero-section chapter" aria-labelledby="home-title" tabindex="-1">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-tagline"><span class="chapter-number" aria-label="Chapter 1">01</span> Applied AI &amp; Machine Learning</p>
-          <h1 class="hero-title" id="home-title">Arastu <br><span class="title">Thakur</span></h1>
-          <h2 class="hero-subtitle">
-            <span class="sr-only">Data Scientist &amp; AI/ML Engineer at Intel</span>
-            <span id="typewriter-text" aria-hidden="true">Data Scientist &amp; AI/ML Engineer at Intel</span>
-          </h2>
-          <p class="hero-desc">
-            I build AI for semiconductor inspection and validation at Intel. My latest system compares new defects against an archive of about one million images to recommend inspection settings.
-          </p>
-          <div class="hero-buttons">
-            <button class="btn btn-primary button" id="open-resume-modal-btn" aria-controls="resume-download-modal" type="button" aria-haspopup="dialog" aria-expanded="false">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              Download Resume
-            </button>
-            <a href="#contact" class="btn btn-outline">
-              Let's Connect
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <a href="#projects" class="btn btn-outline">Explore projects</a>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Applied AI &amp; Research</p>
+            <h1 class="hero-title" id="home-title">Machine learning <em>for visual data.</em></h1>
+            <p class="hero-desc">I’m <strong>Arastu Thakur</strong>, a data scientist at Intel. I build vision models for semiconductor inspection and study how deep learning can improve medical imaging.</p>
+            <div class="hero-buttons">
+              <a href="#publications" class="btn btn-primary">Explore research <span aria-hidden="true">&darr;</span></a>
+              <a href="#projects" class="btn btn-outline">View projects <span aria-hidden="true">&nearr;</span></a>
+            </div>
+            <div class="hero-profiles" aria-label="Research and code profiles">
+              <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
+              <a href="https://github.com/arastuthakur" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a>
+            </div>
           </div>
+          <figure class="inspection-figure">
+            <div class="inspection-figure-meta eyebrow">
+              <span>Wafer inspection</span>
+              <span>Illustration</span>
+            </div>
+            <div class="inspection-image">
+              <img src="./wafer-inspection.jpg" alt="Illustration of a silicon wafer with a grid of dies" width="1100" height="825" fetchpriority="high">
+              <span class="inspection-target" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <span class="inspection-caption-label">Inspection workflow</span>
+              <span>DINOv3 embeddings <span aria-hidden="true">&rarr;</span><span class="sr-only"> followed by </span> nearest-neighbor search</span>
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="hero-evidence">
+          <div><dt>Historical defect images</dt><dd>~1M</dd></div>
+          <div><dt>Inspection tuning time</dt><dd>30 <span aria-hidden="true">&rarr;</span><span class="sr-only">to</span> 6 <small>min</small></dd></div>
+          <div><dt>Google Scholar citations <span>(Dec 2026)</span></dt><dd>781</dd></div>
+        </dl>
+      </div>
+    </section>
+    <!-- PUBLICATIONS SECTION -->
+    <section id="publications" class="publications-section chapter" aria-labelledby="publications-title" tabindex="-1">
+      <div class="container">
+        <div class="chapter-heading">
+          <p class="eyebrow">Research</p>
+          <h2 class="section-title" id="publications-title">Learning from medical images.</h2>
+          <p class="section-desc">My publications focus on deep learning for MRI, histopathology, and cancer detection, with related work in language models and applied AI.</p>
+        </div>
+        <div class="research-layout">
+          <!-- Google Scholar Metrics Bar -->
+          <aside class="scholar-grid-wrapper" aria-labelledby="research-impact-title">
+            <div class="scholar-stats-card glass">
+              <div class="scholar-stats-header">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                <h3 id="research-impact-title">Research impact</h3>
+              </div>
+              <div class="scholar-stats-metrics">
+                <div class="stat-pill">
+                  <span class="stat-val">781</span>
+                  <span class="stat-lbl">Citations</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-val">8</span>
+                  <span class="stat-lbl">h-index</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-val">6</span>
+                  <span class="stat-lbl">i10-index</span>
+                </div>
+              </div>
+              <p class="scholar-source">Google Scholar snapshot from <time datetime="2026-12-30">Dec 30, 2026</time>.</p>
+              <div class="scholar-chart-container" id="scholar-chart"></div>
+              <div class="scholar-profile-links">
+                <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://orcid.org/0009-0006-4381-5500" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://dblp.org/pid/368/6595.html" target="_blank" rel="noopener">DBLP <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </aside>
 
-          <!-- Direct 1-Click Format Quickbar -->
-          <div class="hero-resume-quickbar">
-            <span class="quickbar-label">Direct Download:</span>
-            <a href="ArastuThakur.pdf" download="Arastu_Thakur_Resume.pdf" class="format-pill pdf" title="Download official PDF resume">
-              <span class="pill-dot"></span> PDF
-            </a>
-            <a href="ArastuThakurResume.docx" download="Arastu_Thakur_Resume.docx" class="format-pill docx" title="Download Word resume">
-              <span class="pill-dot"></span> Word (.docx)
-            </a>
-            <a href="./resume.html" target="_blank" rel="noopener" class="format-pill html" title="Open Interactive Web Resume">
-              <span class="pill-dot"></span> Interactive HTML &nearr;
-            </a>
-          </div>
-          <div class="hero-socials">
-            <a href="https://github.com/arastuthakur" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/arastuthakur/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            </a>
-            <a href="https://leetcode.com/u/arustuthakur/" target="_blank" rel="noopener" aria-label="LeetCode" class="social-icon">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5L6.5 13l1.41-1.41L11 14.67l5.09-5.09L17.5 11 11 17.5z"></path></svg>
-            </a>
-            <a href="https://www.geeksforgeeks.org/profile/arustuthakur" target="_blank" rel="noopener" aria-label="GeeksforGeeks" class="social-icon">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-            </a>
-            <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" class="social-icon">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
-            </a>
-            <a href="https://orcid.org/0009-0006-4381-5500" target="_blank" rel="noopener" aria-label="ORCID" class="social-icon">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.8 14.8h-1.6V8.2h1.6v7.8zm0-9h-1.6V6.2h1.6v1.6zm5.8 9h-1.6v-3.7c0-1.1-.9-2-2-2h-.6v5.7h-1.6V8.2h2.2c2 0 3.6 1.6 3.6 3.6v4z"></path></svg>
-            </a>
+          <div class="research-index">
+            <h3 class="index-title">Publication index</h3>
+            <!-- Search and Filter Controls -->
+            <div class="filter-controls js-only">
+              <div class="search-box">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="pub-search" aria-label="Search publications" placeholder="Search by title, author, or journal">
+              </div>
+              <div class="sort-box">
+                <label for="pub-sort">Sort by</label>
+                <select id="pub-sort">
+                  <option value="citations">Most cited</option>
+                  <option value="year">Most recent</option>
+                </select>
+              </div>
+              <div class="filter-tabs" role="group" aria-label="Filter publications by topic">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="medical">Medical AI</button>
+                <button type="button" class="filter-btn" data-filter="llm">Language models</button>
+                <button type="button" class="filter-btn" data-filter="applied">Other applied AI</button>
+              </div>
+            </div>
+
+            <p class="list-status js-only" id="publication-status" role="status"></p>
+            <!-- Publications List -->
+            <div class="publications-list" id="pub-list-container">
+
+              <!-- Publication 1 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="215" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">International Journal of Computational Intelligence Systems</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements</h3>
+                <p class="pub-authors">Arastu Thakur, Muskan Gupta, DK Sinha, KK Mishra, VK Venkatesan, S Guluwadi</p>
+                <p class="pub-details">Applying optimized rate reductions and stop flags on customized Convolutional Neural Networks to achieve highly reliable breast cancer diagnostic categorization.</p>
+                <div class="pub-links">
+                  <span class="tag">CNNs</span>
+                  <span class="tag">ReduceLROnPlateau</span>
+                  <span class="tag">Early Stopping</span>
+                  <span class="tag tag-citations">Citations: 215</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener" aria-label="Google Scholar record for Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 2 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="180" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">BMC Medical Imaging</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor</h3>
+                <p class="pub-authors">E Albalawi, Mahesh T. R., Arastu Thakur, V Vinoth Kumar, Muskan Gupta, S Bhatia Khan, A Almusharraf</p>
+                <p class="pub-details">Coordinating brain tumor classification parameters across multiple private clinic nodes using federated parameter exchanges and transfer layers.</p>
+                <div class="pub-links">
+                  <span class="tag">Federated Learning</span>
+                  <span class="tag">Transfer Learning</span>
+                  <span class="tag">Privacy AI</span>
+                  <span class="tag tag-citations">Citations: 180</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 3 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="132" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Frontiers in Medicine</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Oral squamous cell carcinoma detection using EfficientNet on histopathological images</h3>
+                <p class="pub-authors">E Albalawi, Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, et al.</p>
+                <p class="pub-details">Applying customized convolutional features of the EfficientNet scale-vector model to diagnose cell biopsies for squamous carcinomas.</p>
+                <div class="pub-links">
+                  <span class="tag">EfficientNet</span>
+                  <span class="tag">Histopathology</span>
+                  <span class="tag">Biopsies</span>
+                  <span class="tag tag-citations">Citations: 132</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Oral squamous cell carcinoma detection using EfficientNet on histopathological images">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 4 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="87" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">BMC Medical Imaging</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Refining neural network algorithms for accurate brain tumor classification in MRI imagery</h3>
+                <p class="pub-authors">A Alshuhail, Arastu Thakur, R Chandramma, Dr. Mahesh T. R., A Almusharraf, et al.</p>
+                <p class="pub-details">Implementing optimized pooling configurations to resolve meningiomas, gliomas, and pituitary tumors from sagittal MRI scans.</p>
+                <div class="pub-links">
+                  <span class="tag">Brain MRI</span>
+                  <span class="tag">CNN Classifications</span>
+                  <span class="tag">Neural Architectures</span>
+                  <span class="tag tag-citations">Citations: 87</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining neural network algorithms for accurate brain tumor classification in MRI imagery">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 5 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="88" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Frontiers in Computational Neuroscience</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach</h3>
+                <p class="pub-authors">E Albalawi, Arastu Thakur, DR Dorai, S Bhatia Khan, Dr. Mahesh T. R., et al.</p>
+                <p class="pub-details">Applying multi-layer customized kernel mappings to detect early stage micro-tumors from clinical MRI slices.</p>
+                <div class="pub-links">
+                  <span class="tag">Custom CNN</span>
+                  <span class="tag">MRI Slices</span>
+                  <span class="tag">Early Diagnostics</span>
+                  <span class="tag tag-citations">Citations: 88</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 6 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="37" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Frontiers in Medicine</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer</h3>
+                <p class="pub-authors">M Al Moteri, Dr. Mahesh T. R., Arastu Thakur, V Vinoth Kumar, S Bhatia Khan, M Alojail</p>
+                <p class="pub-details">Implementing cyclic learning rate schedules on simplified EfficientNet architectures for mobile diagnostic setups.</p>
+                <div class="pub-links">
+                  <span class="tag">EfficientNetV2-S</span>
+                  <span class="tag">Cyclic LR</span>
+                  <span class="tag">Mobile Diagnostics</span>
+                  <span class="tag tag-citations">Citations: 37</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 7 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="8" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">SN Computer Science</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Enhanced layer extraction for efficient plant disease classification using Efficientnet B1</h3>
+                <p class="pub-authors">Arastu Thakur, V Vivek, Dr. Mahesh T. R., KM Krishna</p>
+                <p class="pub-details">Extracting intermediate layer calculations to compress neural evaluation costs on resource-constrained agricultural edge devices.</p>
+                <div class="pub-links">
+                  <span class="tag">Edge Computing</span>
+                  <span class="tag">Plant Pathology</span>
+                  <span class="tag">EfficientNet B1</span>
+                  <span class="tag tag-citations">Citations: 8</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhanced layer extraction for efficient plant disease classification using Efficientnet B1">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 8 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="8" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">An adaptive Xception model for classification of brain tumors</h3>
+                <p class="pub-authors">Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, S Palaiahnakote, V Vinoth Kumar, et al.</p>
+                <p class="pub-details">Designing dynamic layers over Xception models to scale depth according to MRI diagnostic complexity factors.</p>
+                <div class="pub-links">
+                  <span class="tag">Xception</span>
+                  <span class="tag">Adaptive Depth</span>
+                  <span class="tag">MRI Scans</span>
+                  <span class="tag tag-citations">Citations: 8</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener" aria-label="Google Scholar record for An adaptive Xception model for classification of brain tumors">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 9 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="6" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Computational Intelligence</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., Arastu Thakur, AK Velmurugan, S Bhatia Khan, T Reddy Gadekallu, et al.</p>
+                <p class="pub-details">Ensemble calculations evaluating soil, yield, and environment vectors with minimal computation footprint for sustainable farming recommendations.</p>
+                <div class="pub-links">
+                  <span class="tag">Sustainable AI</span>
+                  <span class="tag">Ensemble Learning</span>
+                  <span class="tag">Agritech</span>
+                  <span class="tag tag-citations">Citations: 6</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener" aria-label="Google Scholar record for AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 10 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">International Conference on Emerging Research</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Alzheimer Classification using Deep Learning and Augmentation</h3>
+                <p class="pub-authors">P Dumre, Arastu Thakur, DK Sinha</p>
+                <p class="pub-details">Applying generative augmentation filters to limited medical databases to train reliable Alzheimer CNN class selectors.</p>
+                <div class="pub-links">
+                  <span class="tag">Alzheimer Classification</span>
+                  <span class="tag">Data Augmentation</span>
+                  <span class="tag">Deep CNN</span>
+                  <span class="tag tag-citations">Citations: 5</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" aria-label="Google Scholar record for Alzheimer Classification using Deep Learning and Augmentation">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 11 -->
+              <div class="pub-card reveal glass" data-category="llm" data-citations="6" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">IEEE Transactions on Consumer Electronics</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Fine Tuned LLM With Lora-Q for Enhanced Health Literacy</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., R Sivakami, Arastu Thakur, A Shankar, F Alqahtani</p>
+                <p class="pub-details">Compressing and parameterizing large models using quantized weights to deploy local patient literacy assistants on basic mobile devices.</p>
+                <div class="pub-links">
+                  <span class="tag">QLoRA</span>
+                  <span class="tag">Fine-Tuning</span>
+                  <span class="tag">Health Literacy</span>
+                  <span class="tag tag-citations">Citations: 6</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener" aria-label="Google Scholar record for Fine Tuned LLM With Lora-Q for Enhanced Health Literacy">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 12 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification</h3>
+                <p class="pub-authors">C Venkatachalam, M Umamaheswari, P Shah, Arastu Thakur</p>
+                <p class="pub-details">Connecting structural CNN layers (VGG19) with sequential memory layers (LSTM) to evaluate sequential MRI slices as temporal streams.</p>
+                <div class="pub-links">
+                  <span class="tag">VGG19 + LSTM</span>
+                  <span class="tag">Sequential MRI</span>
+                  <span class="tag">Sequence Classification</span>
+                  <span class="tag tag-citations">Citations: 5</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener" aria-label="Google Scholar record for Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 13 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="3" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">Egyptian Informatics Journal</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Refining digital security with EfficientNetV2-B2 deepfake detection techniques</h3>
+                <p class="pub-authors">GN Vivekananda, Dr. Mahesh T. R., Muskan Gupta, Arastu Thakur, A Sayal</p>
+                <p class="pub-details">Isolating micro-artifacts and compression inconsistencies in deepfake video faces using EfficientNetV2 convolution layers.</p>
+                <div class="pub-links">
+                  <span class="tag">Deepfake Detection</span>
+                  <span class="tag">EfficientNetV2</span>
+                  <span class="tag">Digital Trust</span>
+                  <span class="tag tag-citations">Citations: 3</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining digital security with EfficientNetV2-B2 deepfake detection techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 14 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="1" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Emerging Research in Computational Science</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques</h3>
+                <p class="pub-authors">K Vanitha, Dr. Mahesh T. R., AA Thahaseen, B Manivannan, K Anitha, Arastu Thakur</p>
+                <p class="pub-details">Improving CNN training diversity through rotation, scaling, and contrast transformations on standard MRI dataset nodes.</p>
+                <div class="pub-links">
+                  <span class="tag">EfficientNetB3</span>
+                  <span class="tag">Data Augmentation</span>
+                  <span class="tag">MRI Accuracy</span>
+                  <span class="tag tag-citations">Citations: 1</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 15 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="0" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">Human-Centric Computing and Information Sciences</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., S Bhatia Khan, Arastu Thakur, M Alojail, T Reddy Gadekallu, Z Zhu</p>
+                <p class="pub-details">Evaluating multimodal sensors (accelerometers, gyroscopes) on edge IoT devices using multi-stage neural classifiers.</p>
+                <div class="pub-links">
+                  <span class="tag">IoT Sensors</span>
+                  <span class="tag">Multimodal AI</span>
+                  <span class="tag">Edge Recognition</span>
+                  <span class="tag tag-citations">Citations: 0</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 16 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="0" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Emerging Research in Computational Science</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., P Shenbagavalli, T Mohanraj, P Amala, K Anitha, Arastu Thakur</p>
+                <p class="pub-details">Deploying combined residual inception blocks to identify tissue anomalies from cellular slide scans.</p>
+                <div class="pub-links">
+                  <span class="tag">InceptionResNetV2</span>
+                  <span class="tag">Histopathology</span>
+                  <span class="tag">Deep Classifiers</span>
+                  <span class="tag tag-citations">Citations: 0</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+            </div>
+            <button type="button" class="list-toggle js-only" id="publication-toggle" aria-controls="pub-list-container" aria-expanded="false" hidden>Show all publications</button>
           </div>
         </div>
-
-        <figure class="hero-portrait">
-          <div class="portrait-orbits" aria-hidden="true"></div>
-          <div class="portrait-frame">
-            <img src="profile.jpg" alt="Portrait of Arastu Thakur" width="400" height="400" fetchpriority="high">
-          </div>
-          <div class="portrait-stat">
-            <strong>30 <span aria-hidden="true">&rarr;</span><span class="sr-only">to</span> 6 min</strong>
-            <span>Inspection tuning at Intel</span>
-          </div>
-          <figcaption><span class="location-dot" aria-hidden="true"></span>Bengaluru, Karnataka, India</figcaption>
-        </figure>
       </div>
-      <div class="container hero-footer">
-        <a href="#about" class="chapter-link">
-          <span class="chapter-link-arrow" aria-hidden="true">&darr;</span>
-          <span><span class="chapter-link-label">Next chapter</span>Impact &amp; Research Metrics</span>
-        </a>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects-section chapter" aria-labelledby="projects-title" tabindex="-1">
+      <div class="container">
+        <div class="chapter-heading">
+          <h2 class="section-title" id="projects-title">Selected projects.</h2>
+          <p class="section-desc">From wafer defect retrieval and MRI restoration to vector search and code analysis.</p>
+        </div>
+
+        <div class="project-toolbar js-only">
+          <div class="filter-tabs" role="group" aria-label="Filter projects by topic">
+            <button type="button" class="project-filter-btn active" data-proj-filter="all">All projects</button>
+            <button type="button" class="project-filter-btn" data-proj-filter="vision">Computer vision</button>
+            <button type="button" class="project-filter-btn" data-proj-filter="retrieval">Retrieval &amp; agents</button>
+            <button type="button" class="project-filter-btn" data-proj-filter="core">Developer tools</button>
+            <button type="button" class="project-filter-btn" data-proj-filter="quant">Analytics &amp; quant</button>
+            <button type="button" class="project-filter-btn" data-proj-filter="applied">Other applied AI</button>
+          </div>
+          <p class="list-status" id="project-status" role="status"></p>
+        </div>
+        <div class="projects-grid" id="projects-list-container">
+          <article class="project-card project-showcase glass" id="wafer-retrieval" data-proj-category="vision retrieval">
+            <div class="project-art project-art--wafer">
+              <div class="project-art-diagram">
+                <span>Defect image</span>
+                <span>DINOv3</span>
+                <span>Similar defects</span>
+              </div>
+            </div>
+            <div class="project-showcase-content">
+              <p class="project-subtitle">Computer vision &amp; retrieval</p>
+              <h3 class="project-title">Wafer defect retrieval</h3>
+              <p class="project-desc">An Intel inspection system that searches roughly one million historical defect images for similar cases and recommends tuning settings.</p>
+              <dl class="project-highlights">
+                <div><dt>Inspection tuning time</dt><dd>30 &rarr; 6 min</dd></div>
+              </dl>
+              <div class="project-tech"><span class="tag">DINOv3</span><span class="tag">Nearest-neighbor search</span></div>
+              <div class="project-source-links">
+                <a href="#experience">Intel experience <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-showcase glass" data-proj-category="vision">
+            <div class="project-art project-art--mri">
+              <div class="project-art-diagram">
+                <span>Noisy scan</span>
+                <span>Autoencoder</span>
+                <span>Restored scan</span>
+              </div>
+            </div>
+            <div class="project-showcase-content">
+              <p class="project-subtitle">Medical imaging</p>
+              <h3 class="project-title">MRI Image Denoiser</h3>
+              <p class="project-desc">A residual denoising autoencoder with self-attention and skip connections for MRI image restoration.</p>
+              <dl class="project-highlights">
+                <div><dt>PSNR improvement</dt><dd>~18%</dd></div>
+                <div><dt>Inference per image</dt><dd>&lt;200 ms</dd></div>
+              </dl>
+              <div class="project-tech"><span class="tag">PyTorch</span><span class="tag">Autoencoders</span><span class="tag">Self-attention</span></div>
+              <div class="project-source-links">
+                <a href="https://github.com/arastuthakur/mri-image-denoiser" target="_blank" rel="noopener" aria-label="MRI Image Denoiser on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-showcase reveal glass" data-proj-category="core">
+            <div class="project-art project-art--skilly">
+              <div class="project-art-diagram">
+                <span>Source code</span>
+                <span>Dependency graph</span>
+                <span>MCP tools</span>
+              </div>
+            </div>
+            <div class="project-showcase-content">
+              <div class="project-showcase-heading">
+                <h3 class="project-title">Skilly</h3>
+                <span class="project-version">v2.1.0</span>
+              </div>
+              <p class="project-subtitle">Codebase intelligence &amp; knowledge graphs</p>
+              <p class="project-desc">An offline analyzer for 50+ languages and formats. It maps dependencies and capabilities, traces the impact of changes, and exposes six live MCP tools for coding agents.</p>
+              <dl class="project-highlights">
+                <div><dt>Starlette project benchmark</dt><dd>1.8 s</dd></div>
+                <div><dt>Express project benchmark</dt><dd>0.8 s</dd></div>
+              </dl>
+              <div class="project-tech"><span class="tag">Static analysis</span><span class="tag">Knowledge graphs</span><span class="tag">MCP</span></div>
+              <div class="project-source-links">
+                <a href="https://github.com/arastuthakur/skilly" target="_blank" rel="noopener" aria-label="Skilly on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://pypi.org/project/skilly-ai/" target="_blank" rel="noopener" aria-label="Skilly on PyPI">PyPI</a>
+                <a href="https://www.npmjs.com/package/skilly-ai" target="_blank" rel="noopener" aria-label="Skilly on npm">npm</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-showcase reveal glass" data-proj-category="core">
+            <div class="project-art project-art--just-rust-it">
+              <div class="project-art-diagram">
+                <span>Source</span>
+                <span>Dependencies</span>
+                <span>Rust</span>
+              </div>
+            </div>
+            <div class="project-showcase-content">
+              <div class="project-showcase-heading">
+                <h3 class="project-title">Just Rust It</h3>
+                <span class="project-version">v1.1.0</span>
+              </div>
+              <p class="project-subtitle">Offline Rust migration</p>
+              <p class="project-desc">Analyzes Python, C, C++, Java, and Go projects, then generates Rust in dependency order. It flags unresolved constructs and runs Cargo checks when the toolchain is available.</p>
+              <div class="project-tech"><span class="tag">Rust</span><span class="tag">Static analysis</span><span class="tag">Cargo</span></div>
+              <div class="project-source-links">
+                <a href="https://github.com/arastuthakur/JustRustIT" target="_blank" rel="noopener" aria-label="Just Rust It on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://pypi.org/project/just-rust-it/" target="_blank" rel="noopener" aria-label="Just Rust It on PyPI">PyPI</a>
+                <a href="https://www.npmjs.com/package/just-rust-it" target="_blank" rel="noopener" aria-label="Just Rust It on npm">npm</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-showcase reveal glass" data-proj-category="core retrieval">
+            <div class="project-art project-art--dibidb">
+              <div class="project-art-diagram">
+                <span>HNSW</span>
+                <span>IVF</span>
+                <span>PQ</span>
+              </div>
+            </div>
+            <div class="project-showcase-content">
+              <div class="project-showcase-heading">
+                <h3 class="project-title">DiBiDB</h3>
+              </div>
+              <p class="project-subtitle">A vector database built from scratch</p>
+              <p class="project-desc">Implements HNSW, IVF, and product quantization in Python and NumPy, with cosine similarity, metadata filters, persistence, and a FastAPI interface for retrieval and recall evaluation.</p>
+              <div class="project-tech"><span class="tag">HNSW</span><span class="tag">IVF</span><span class="tag">Product quantization</span><span class="tag">FastAPI</span></div>
+              <div class="project-source-links">
+                <a href="https://github.com/arastuthakur/dibidb" target="_blank" rel="noopener" aria-label="DiBiDB on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project: Ever Ready to Release (Intel) -->
+          <div class="project-card reveal glass" data-proj-category="retrieval">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <div class="project-links">
+                <span class="tag" style="font-size: 0.68rem; padding: 2px 6px;">Intel Internal</span>
+              </div>
+            </div>
+            <h3 class="project-title">Ever Ready to Release</h3>
+            <p class="project-desc">
+              Architected and deployed an LLM-powered retrieval workflow using LangChain to map code changes with relevant validation test cases, reducing validation time by 30% and infrastructure usage by about 20% for 40+ engineers. The workflow combines embeddings with vector search.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">LLMs &amp; RAG</span>
+              <span class="tag">Vector DBs</span>
+              <span class="tag">C++</span>
+              <span class="tag">MLflow</span>
+            </div>
+          </div>
+
+          <article class="project-card project-showcase reveal glass" data-proj-category="core">
+            <div class="project-art project-art--aumbry">
+              <div class="project-art-diagram">
+                <span>Notes</span>
+                <span>Transactions</span>
+                <span>Vault</span>
+              </div>
+            </div>
+            <div class="project-showcase-content">
+              <div class="project-showcase-heading">
+                <h3 class="project-title">Aumbry</h3>
+                <span class="project-version">v0.3.0 preview</span>
+              </div>
+              <p class="project-subtitle">An offline workspace for notes and expenses</p>
+              <p class="project-desc">Keeps notes and everyday transactions in a password-protected local vault, with encrypted backups for moving your workspace between Android and Windows.</p>
+              <div class="project-tech"><span class="tag">Local-first</span><span class="tag">Android</span><span class="tag">Windows</span></div>
+              <div class="project-source-links">
+                <a href="https://github.com/arastuthakur/aumbry" target="_blank" rel="noopener" aria-label="Aumbry on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://github.com/arastuthakur/aumbry/releases/tag/v0.3.0" target="_blank" rel="noopener">Preview release <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 (Data-Analysis-Insights-Platform) -->
+          <div class="project-card reveal glass" data-proj-category="quant applied">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Data-Analysis-Insights-Platform" target="_blank" rel="noopener" class="github-link" aria-label="Data Analysis Insights Platform on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Data Analysis Insights Platform</h3>
+            <p class="project-desc">
+              End-to-end exploratory data analysis software. Incorporates automated ML processing, statistical visualization pipelines, and LLM-powered (Gemini) textual insight generation over complex datasets.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">TensorFlow</span>
+              <span class="tag">Gemini AI</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Plotly</span>
+            </div>
+          </div>
+
+          <!-- Project 3 (Trade-Reconciliation-PnL-Tool) -->
+          <div class="project-card reveal glass" data-proj-category="quant">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Trade-Reconciliation-PnL-Tool" target="_blank" rel="noopener" class="github-link" aria-label="Trade Reconciliation & PnL on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Trade Reconciliation & PnL</h3>
+            <p class="project-desc">
+              Fintech reconciliation pipeline for quantitative traders. Reconciles transaction logs across multiple brokers, detects discrepancies, and calculates realized and unrealized PnL metrics.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">Quantitative Finance</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Ledger Matching</span>
+            </div>
+          </div>
+
+          <!-- Project 4 (Dynamic-Pricing-Engine) -->
+          <div class="project-card reveal glass" data-proj-category="quant">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Dynamic-Pricing-Engine" target="_blank" rel="noopener" class="github-link" aria-label="Dynamic Pricing Engine on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Dynamic Pricing Engine</h3>
+            <p class="project-desc">
+              Engine calculating commerce price thresholds dynamically. Applies demand elasticities, time-decay factors, and competitive pricing metrics to optimize yields in real-time.
+            </p>
+            <div class="project-tech">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Algorithms</span>
+              <span class="tag">Yield Optimization</span>
+              <span class="tag">ML Models</span>
+            </div>
+          </div>
+
+          <!-- Project 5 (Neural-Network-in-C) -->
+          <div class="project-card reveal glass" data-proj-category="core">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Neural-Network-in-C" target="_blank" rel="noopener" class="github-link" aria-label="Neural Network in C on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Neural Network in C</h3>
+            <p class="project-desc">
+              From-scratch implementation of a Multi-Layer Perceptron neural network in ANSI C. Employs optimized pointer arithmetic, matrix transformations, and custom backpropagation for raw speed.
+            </p>
+            <div class="project-tech">
+              <span class="tag">C</span>
+              <span class="tag">Deep Learning Core</span>
+              <span class="tag">Memory Management</span>
+              <span class="tag">Matrix Algebra</span>
+            </div>
+          </div>
+
+          <!-- Project 6 (Market-Analysis-Dashboard) -->
+          <div class="project-card reveal glass" data-proj-category="quant">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Market-Analysis-Dashboard" target="_blank" rel="noopener" class="github-link" aria-label="Market Analysis Dashboard on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Market Analysis Dashboard</h3>
+            <p class="project-desc">
+              Analytical trading dashboard that tracks asset price indices, models historic distributions, and displays key technical indicators (RSI, MACD) on visual charts.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Matplotlib</span>
+              <span class="tag">Indicators</span>
+            </div>
+          </div>
+
+          <!-- Project 7 (Auto-Blogger) -->
+          <div class="project-card reveal glass" data-proj-category="applied">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Auto-Blogger" target="_blank" rel="noopener" class="github-link" aria-label="Auto Blogger on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Auto Blogger</h3>
+            <p class="project-desc">
+              Autonomous content creation tool. Coordinates LLMs to draft, format, verify, and publish tech blogs on schedule, utilizing API integrations with major hosting CMS engines.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">LLMs</span>
+              <span class="tag">Content Engineering</span>
+              <span class="tag">Automation APIs</span>
+            </div>
+          </div>
+
+          <!-- Project 8 (Quantum-Simulator) -->
+          <div class="project-card reveal glass" data-proj-category="core">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Quantum-Simulator" target="_blank" rel="noopener" class="github-link" aria-label="Quantum Simulator on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Quantum Simulator</h3>
+            <p class="project-desc">
+              A light-weight quantum computing state-vector simulator in C. Implements complex number mathematics to represent multi-qubit systems, and apply logic gates (Hadamard, CNOT, Pauli).
+            </p>
+            <div class="project-tech">
+              <span class="tag">C</span>
+              <span class="tag">Quantum Computing</span>
+              <span class="tag">State Vectors</span>
+              <span class="tag">Physics Math</span>
+            </div>
+          </div>
+
+          <!-- Project 9 (multi-agent-debate-system) -->
+          <div class="project-card reveal glass" data-proj-category="retrieval">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/multi-agent-debate-system" target="_blank" rel="noopener" class="github-link" aria-label="Multi-Agent Debate System on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Multi-Agent Debate System</h3>
+            <p class="project-desc">
+              Orchestrates multiple LLM personas that converse and debate solutions to complex user problems. Enhances accuracy by filtering bias through multi-agent consensus mechanisms.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">Generative AI</span>
+              <span class="tag">Multi-Agent System</span>
+              <span class="tag">Consensus</span>
+            </div>
+          </div>
+
+          <!-- Project 10 (Auto-ML-Coder) -->
+          <div class="project-card reveal glass" data-proj-category="retrieval">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Auto-ML-Coder" target="_blank" rel="noopener" class="github-link" aria-label="Auto ML Coder on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Auto ML Coder</h3>
+            <p class="project-desc">
+              AI code generation loop that writes, runs, parses compile errors, and iteratively refines machine learning training code. Achieves zero-shot pipeline builds for tabular configurations.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">Self-Refinement</span>
+              <span class="tag">Code Generation</span>
+              <span class="tag">MLOps</span>
+            </div>
+          </div>
+
+          <!-- Project 11 (DSA-Visualizer) -->
+          <div class="project-card reveal glass" data-proj-category="core">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/DSA-Visualizer" target="_blank" rel="noopener" class="github-link" aria-label="DSA Visualizer on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">DSA Visualizer</h3>
+            <p class="project-desc">
+              Graphical tool built in C++ to visualize execution paths of classic algorithms (Dijkstra, A* search, tree rebalancing, and sorting) in real-time, aiding educational workflows.
+            </p>
+            <div class="project-tech">
+              <span class="tag">C++</span>
+              <span class="tag">Algorithms Visualized</span>
+              <span class="tag">Graph Theory</span>
+              <span class="tag">GUI Systems</span>
+            </div>
+          </div>
+
+          <!-- Project 12 (Quantitative-Paper-Analyzer) -->
+          <div class="project-card reveal glass" data-proj-category="quant">
+            <div class="project-header">
+              <div class="project-icon">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/arastuthakur/Quantitative-Paper-Analyzer" target="_blank" rel="noopener" class="github-link" aria-label="Quantitative Paper Analyzer on GitHub">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Quantitative Paper Analyzer</h3>
+            <p class="project-desc">
+              Mathematical modeling ingestion parser. Extracts complex formulas, data matrices, and statistics tables from academic finance PDFs to auto-generate Python code matrices.
+            </p>
+            <div class="project-tech">
+              <span class="tag">Python</span>
+              <span class="tag">PDF Parsing</span>
+              <span class="tag">Math Modelling</span>
+              <span class="tag">Structured Extraction</span>
+            </div>
+          </div>
+
+        </div>
+        <button type="button" class="list-toggle js-only" id="project-toggle" aria-controls="projects-list-container" aria-expanded="false" hidden>Show all projects</button>
       </div>
     </section>
 
@@ -278,8 +1047,7 @@
     <section id="about" class="about-section chapter" aria-labelledby="about-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 2">02</span>
-          <h2 class="section-title title" id="about-title">Impact &amp; Research Metrics</h2>
+          <h2 class="section-title title" id="about-title">About me</h2>
         </div>
         <!-- Metrics Grid -->
         <div class="metrics-grid">
@@ -318,12 +1086,12 @@
 
         <div class="about-content-grid">
           <div class="about-bio reveal glass">
-            <h3>Data Science &amp; Research Profile</h3>
+            <div class="about-identity"><img src="profile.jpg" alt="" width="64" height="64" loading="lazy"><div><h3>Arastu Thakur</h3><p>Bengaluru, India</p></div></div>
             <p>
               At Intel, I build vision models, retrieval systems, and data pipelines for wafer inspection. My work spans DINOv3 defect retrieval, production classification, and Apache Airflow workflows. Deployment of 15+ models improved defect recall from 85% to 95%.
             </p>
             <p>
-              On the research front, I have co-authored 15 peer-reviewed papers focused on medical imaging AI (brain tumor segmentation, breast cancer diagnostics, oral cancer detection) and sustainable computing with 781 citations (highest impact factor: 10.9). I hold a B.Tech in Computer Science from Jain University, graduating as a <strong>Gold Medalist with a 9.757 GPA</strong>.
+              I’ve co-authored peer-reviewed work on brain tumor classification, breast and oral cancer detection, and sustainable computing. I hold a B.Tech in Computer Science from Jain University, where I graduated as a <strong>Gold Medalist with a 9.757 GPA</strong>.
             </p>
             <p>
               My focus sits at the intersection of deep learning, exploratory performance analysis, and reliable MLOps—turning complex visual &amp; operational data into measurable production impact.
@@ -496,12 +1264,11 @@ inspection.<span class="code-fn">apply</span>(settings)
     <section id="experience" class="experience-section chapter" aria-labelledby="experience-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 3">03</span>
-          <h2 class="section-title title" id="experience-title">Professional History</h2>
+          <h2 class="section-title title" id="experience-title">Experience at Intel</h2>
         </div>
-        
+
         <div class="timeline">
-          
+
           <!-- Experience Item 1 -->
           <div class="timeline-item reveal left">
             <div class="timeline-badge">
@@ -558,807 +1325,15 @@ inspection.<span class="code-fn">apply</span>(settings)
       </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="projects-section chapter" aria-labelledby="projects-title" tabindex="-1">
-      <div class="container">
-        <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 4">04</span>
-          <h2 class="section-title title" id="projects-title">Selected Projects</h2>
-          <p class="section-desc">Developer tools, retrieval systems, and production AI.</p>
-        </div>
-        
-        <!-- Projects Filter Tabs -->
-        <div class="project-filter-container glass">
-          <div class="filter-tabs">
-            <button class="project-filter-btn active" data-proj-filter="all">All Projects</button>
-            <button class="project-filter-btn" data-proj-filter="ai">ML, GenAI &amp; Agents</button>
-            <button class="project-filter-btn" data-proj-filter="quant">Analytics &amp; Quant</button>
-            <button class="project-filter-btn" data-proj-filter="core">Systems &amp; Core</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projects-list-container">
-          
-          <article class="project-card project-showcase project-showcase--lead reveal glass" data-proj-category="core">
-            <div class="project-art project-art--skilly" aria-hidden="true">
-              <div class="project-art-diagram">
-                <span>Source code</span>
-                <span>Dependency graph</span>
-                <span>MCP tools</span>
-              </div>
-            </div>
-            <div class="project-showcase-content">
-              <div class="project-showcase-heading">
-                <h3 class="project-title">Skilly</h3>
-                <span class="project-version">v2.1.0</span>
-              </div>
-              <p class="project-subtitle">Codebase intelligence &amp; knowledge graphs</p>
-              <p class="project-desc">An offline analyzer for 50+ languages and formats. It maps dependencies and capabilities, traces the impact of changes, and exposes six live MCP tools for coding agents.</p>
-              <dl class="project-highlights">
-                <div><dt>Starlette project benchmark</dt><dd>1.8 s</dd></div>
-                <div><dt>Express project benchmark</dt><dd>0.8 s</dd></div>
-              </dl>
-              <div class="project-tech"><span class="tag">Static analysis</span><span class="tag">Knowledge graphs</span><span class="tag">MCP</span></div>
-              <div class="project-source-links">
-                <a href="https://github.com/arastuthakur/skilly" target="_blank" rel="noopener" aria-label="Skilly on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
-                <a href="https://pypi.org/project/skilly-ai/" target="_blank" rel="noopener" aria-label="Skilly on PyPI">PyPI</a>
-                <a href="https://www.npmjs.com/package/skilly-ai" target="_blank" rel="noopener" aria-label="Skilly on npm">npm</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-showcase reveal glass" data-proj-category="core">
-            <div class="project-art project-art--just-rust-it" aria-hidden="true">
-              <div class="project-art-diagram">
-                <span>Source</span>
-                <span>Dependencies</span>
-                <span>Rust</span>
-              </div>
-            </div>
-            <div class="project-showcase-content">
-              <div class="project-showcase-heading">
-                <h3 class="project-title">Just Rust It</h3>
-                <span class="project-version">v1.1.0</span>
-              </div>
-              <p class="project-subtitle">Offline Rust migration</p>
-              <p class="project-desc">Analyzes Python, C, C++, Java, and Go projects, then generates Rust in dependency order. It flags unresolved constructs and runs Cargo checks when the toolchain is available.</p>
-              <div class="project-tech"><span class="tag">Rust</span><span class="tag">Static analysis</span><span class="tag">Cargo</span></div>
-              <div class="project-source-links">
-                <a href="https://github.com/arastuthakur/JustRustIT" target="_blank" rel="noopener" aria-label="Just Rust It on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
-                <a href="https://pypi.org/project/just-rust-it/" target="_blank" rel="noopener" aria-label="Just Rust It on PyPI">PyPI</a>
-                <a href="https://www.npmjs.com/package/just-rust-it" target="_blank" rel="noopener" aria-label="Just Rust It on npm">npm</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-showcase reveal glass" data-proj-category="core">
-            <div class="project-art project-art--dibidb" aria-hidden="true">
-              <div class="project-art-diagram">
-                <span>HNSW</span>
-                <span>IVF</span>
-                <span>PQ</span>
-              </div>
-            </div>
-            <div class="project-showcase-content">
-              <div class="project-showcase-heading">
-                <h3 class="project-title">DiBiDB</h3>
-              </div>
-              <p class="project-subtitle">A vector database built from scratch</p>
-              <p class="project-desc">Implements HNSW, IVF, and product quantization in Python and NumPy, with cosine similarity, metadata filters, persistence, and a FastAPI interface for retrieval and recall evaluation.</p>
-              <div class="project-tech"><span class="tag">HNSW</span><span class="tag">IVF</span><span class="tag">Product quantization</span><span class="tag">FastAPI</span></div>
-              <div class="project-source-links">
-                <a href="https://github.com/arastuthakur/dibidb" target="_blank" rel="noopener" aria-label="DiBiDB on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-showcase reveal glass" data-proj-category="core">
-            <div class="project-art project-art--aumbry" aria-hidden="true">
-              <div class="project-art-diagram">
-                <span>Notes</span>
-                <span>Transactions</span>
-                <span>Vault</span>
-              </div>
-            </div>
-            <div class="project-showcase-content">
-              <div class="project-showcase-heading">
-                <h3 class="project-title">Aumbry</h3>
-                <span class="project-version">v0.3.0 preview</span>
-              </div>
-              <p class="project-subtitle">An offline workspace for notes and expenses</p>
-              <p class="project-desc">Keeps notes and everyday transactions in a password-protected local vault, with encrypted backups for moving your workspace between Android and Windows.</p>
-              <div class="project-tech"><span class="tag">Local-first</span><span class="tag">Android</span><span class="tag">Windows</span></div>
-              <div class="project-source-links">
-                <a href="https://github.com/arastuthakur/aumbry" target="_blank" rel="noopener" aria-label="Aumbry on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
-                <a href="https://github.com/arastuthakur/aumbry/releases/tag/v0.3.0" target="_blank" rel="noopener">Preview release <span aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project: Ever Ready to Release (Intel) -->
-          <div class="project-card reveal glass" data-proj-category="ai">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-              </div>
-              <div class="project-links">
-                <span class="tag" style="font-size: 0.68rem; padding: 2px 6px;">Intel Internal</span>
-              </div>
-            </div>
-            <h3 class="project-title">Ever Ready to Release</h3>
-            <p class="project-desc">
-              Architected and deployed an LLM-powered retrieval workflow using LangChain to map code changes with relevant validation test cases, reducing validation time by 30% and infrastructure usage by about 20% for 40+ engineers. The workflow combines embeddings with vector search.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">LangChain</span>
-              <span class="tag">LLMs &amp; RAG</span>
-              <span class="tag">Vector DBs</span>
-              <span class="tag">C++</span>
-              <span class="tag">MLflow</span>
-            </div>
-          </div>
-
-          <!-- Project: MRI Image Denoiser -->
-          <div class="project-card reveal glass" data-proj-category="ai">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/mri-image-denoiser" target="_blank" rel="noopener" class="github-link" aria-label="MRI Image Denoiser on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">MRI Image Denoiser</h3>
-            <p class="project-desc">
-              Designed a residual denoising autoencoder with self-attention and skip connections for MRI image restoration, achieving ~18% PSNR improvement with a lightweight fast-inference variant. Optimized inference latency to under 200 ms per image for practical medical imaging workflows.
-            </p>
-            <div class="project-tech">
-              <span class="tag">PyTorch</span>
-              <span class="tag">Autoencoders</span>
-              <span class="tag">Self-Attention</span>
-              <span class="tag">Image Processing</span>
-              <span class="tag">&lt;200ms Latency</span>
-            </div>
-          </div>
-
-          <!-- Project 2 (Data-Analysis-Insights-Platform) -->
-          <div class="project-card reveal glass" data-proj-category="ai">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Data-Analysis-Insights-Platform" target="_blank" rel="noopener" class="github-link" aria-label="Data Analysis Insights Platform on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Data Analysis Insights Platform</h3>
-            <p class="project-desc">
-              End-to-end exploratory data analysis software. Incorporates automated ML processing, statistical visualization pipelines, and LLM-powered (Gemini) textual insight generation over complex datasets.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">TensorFlow</span>
-              <span class="tag">Gemini AI</span>
-              <span class="tag">Streamlit</span>
-              <span class="tag">Plotly</span>
-            </div>
-          </div>
-
-          <!-- Project 3 (Trade-Reconciliation-PnL-Tool) -->
-          <div class="project-card reveal glass" data-proj-category="quant">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Trade-Reconciliation-PnL-Tool" target="_blank" rel="noopener" class="github-link" aria-label="Trade Reconciliation & PnL on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Trade Reconciliation & PnL</h3>
-            <p class="project-desc">
-              Fintech reconciliation pipeline for quantitative traders. Reconciles transaction logs across multiple brokers, detects discrepancies, and calculates realized and unrealized PnL metrics.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">Quantitative Finance</span>
-              <span class="tag">Pandas</span>
-              <span class="tag">Ledger Matching</span>
-            </div>
-          </div>
-
-          <!-- Project 4 (Dynamic-Pricing-Engine) -->
-          <div class="project-card reveal glass" data-proj-category="quant">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Dynamic-Pricing-Engine" target="_blank" rel="noopener" class="github-link" aria-label="Dynamic Pricing Engine on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Dynamic Pricing Engine</h3>
-            <p class="project-desc">
-              Engine calculating commerce price thresholds dynamically. Applies demand elasticities, time-decay factors, and competitive pricing metrics to optimize yields in real-time.
-            </p>
-            <div class="project-tech">
-              <span class="tag">JavaScript</span>
-              <span class="tag">Algorithms</span>
-              <span class="tag">Yield Optimization</span>
-              <span class="tag">ML Models</span>
-            </div>
-          </div>
-
-          <!-- Project 5 (Neural-Network-in-C) -->
-          <div class="project-card reveal glass" data-proj-category="core">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Neural-Network-in-C" target="_blank" rel="noopener" class="github-link" aria-label="Neural Network in C on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Neural Network in C</h3>
-            <p class="project-desc">
-              From-scratch implementation of a Multi-Layer Perceptron neural network in ANSI C. Employs optimized pointer arithmetic, matrix transformations, and custom backpropagation for raw speed.
-            </p>
-            <div class="project-tech">
-              <span class="tag">C</span>
-              <span class="tag">Deep Learning Core</span>
-              <span class="tag">Memory Management</span>
-              <span class="tag">Matrix Algebra</span>
-            </div>
-          </div>
-
-          <!-- Project 6 (Market-Analysis-Dashboard) -->
-          <div class="project-card reveal glass" data-proj-category="quant">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Market-Analysis-Dashboard" target="_blank" rel="noopener" class="github-link" aria-label="Market Analysis Dashboard on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Market Analysis Dashboard</h3>
-            <p class="project-desc">
-              Analytical trading dashboard that tracks asset price indices, models historic distributions, and displays key technical indicators (RSI, MACD) on visual charts.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">Pandas</span>
-              <span class="tag">Matplotlib</span>
-              <span class="tag">Indicators</span>
-            </div>
-          </div>
-
-          <!-- Project 7 (Auto-Blogger) -->
-          <div class="project-card reveal glass" data-proj-category="ai">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Auto-Blogger" target="_blank" rel="noopener" class="github-link" aria-label="Auto Blogger on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Auto Blogger</h3>
-            <p class="project-desc">
-              Autonomous content creation tool. Coordinates LLMs to draft, format, verify, and publish tech blogs on schedule, utilizing API integrations with major hosting CMS engines.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">LLMs</span>
-              <span class="tag">Content Engineering</span>
-              <span class="tag">Automation APIs</span>
-            </div>
-          </div>
-
-          <!-- Project 8 (Quantum-Simulator) -->
-          <div class="project-card reveal glass" data-proj-category="core">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Quantum-Simulator" target="_blank" rel="noopener" class="github-link" aria-label="Quantum Simulator on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Quantum Simulator</h3>
-            <p class="project-desc">
-              A light-weight quantum computing state-vector simulator in C. Implements complex number mathematics to represent multi-qubit systems, and apply logic gates (Hadamard, CNOT, Pauli).
-            </p>
-            <div class="project-tech">
-              <span class="tag">C</span>
-              <span class="tag">Quantum Computing</span>
-              <span class="tag">State Vectors</span>
-              <span class="tag">Physics Math</span>
-            </div>
-          </div>
-
-          <!-- Project 9 (multi-agent-debate-system) -->
-          <div class="project-card reveal glass" data-proj-category="ai">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/multi-agent-debate-system" target="_blank" rel="noopener" class="github-link" aria-label="Multi-Agent Debate System on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Multi-Agent Debate System</h3>
-            <p class="project-desc">
-              Orchestrates multiple LLM personas that converse and debate solutions to complex user problems. Enhances accuracy by filtering bias through multi-agent consensus mechanisms.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">Generative AI</span>
-              <span class="tag">Multi-Agent System</span>
-              <span class="tag">Consensus</span>
-            </div>
-          </div>
-
-          <!-- Project 10 (Auto-ML-Coder) -->
-          <div class="project-card reveal glass" data-proj-category="ai">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Auto-ML-Coder" target="_blank" rel="noopener" class="github-link" aria-label="Auto ML Coder on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Auto ML Coder</h3>
-            <p class="project-desc">
-              AI code generation loop that writes, runs, parses compile errors, and iteratively refines machine learning training code. Achieves zero-shot pipeline builds for tabular configurations.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">Self-Refinement</span>
-              <span class="tag">Code Generation</span>
-              <span class="tag">MLOps</span>
-            </div>
-          </div>
-
-          <!-- Project 11 (DSA-Visualizer) -->
-          <div class="project-card reveal glass" data-proj-category="core">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/DSA-Visualizer" target="_blank" rel="noopener" class="github-link" aria-label="DSA Visualizer on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">DSA Visualizer</h3>
-            <p class="project-desc">
-              Graphical tool built in C++ to visualize execution paths of classic algorithms (Dijkstra, A* search, tree rebalancing, and sorting) in real-time, aiding educational workflows.
-            </p>
-            <div class="project-tech">
-              <span class="tag">C++</span>
-              <span class="tag">Algorithms Visualized</span>
-              <span class="tag">Graph Theory</span>
-              <span class="tag">GUI Systems</span>
-            </div>
-          </div>
-
-          <!-- Project 12 (Quantitative-Paper-Analyzer) -->
-          <div class="project-card reveal glass" data-proj-category="quant">
-            <div class="project-header">
-              <div class="project-icon">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/arastuthakur/Quantitative-Paper-Analyzer" target="_blank" rel="noopener" class="github-link" aria-label="Quantitative Paper Analyzer on GitHub">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">Quantitative Paper Analyzer</h3>
-            <p class="project-desc">
-              Mathematical modeling ingestion parser. Extracts complex formulas, data matrices, and statistics tables from academic finance PDFs to auto-generate Python code matrices.
-            </p>
-            <div class="project-tech">
-              <span class="tag">Python</span>
-              <span class="tag">PDF Parsing</span>
-              <span class="tag">Math Modelling</span>
-              <span class="tag">Structured Extraction</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PUBLICATIONS SECTION -->
-    <section id="publications" class="publications-section chapter" aria-labelledby="publications-title" tabindex="-1">
-      <div class="container">
-        <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 5">05</span>
-          <h2 class="section-title title" id="publications-title">Scientific Research & Publications</h2>
-          <p class="section-desc">Comprehensive index of peer-reviewed articles co-authored by Arastu Thakur. Sort and search to investigate findings.</p>
-        </div>
-
-        <!-- Google Scholar Metrics Bar -->
-        <div class="scholar-grid-wrapper">
-          <div class="scholar-stats-card glass">
-            <div class="scholar-stats-header">
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
-              <h3>Research impact</h3>
-            </div>
-            <div class="scholar-stats-metrics">
-              <div class="stat-pill">
-                <span class="stat-val">781</span>
-                <span class="stat-lbl">Citations</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-val">8</span>
-                <span class="stat-lbl">h-index</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-val">6</span>
-                <span class="stat-lbl">i10-index</span>
-              </div>
-            </div>
-            <p class="scholar-source">Google Scholar snapshot from <time datetime="2026-12-30">Dec 30, 2026</time>.</p>
-            <div class="scholar-chart-container" id="scholar-chart"></div>
-            <div class="scholar-profile-links">
-              <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
-              <a href="https://orcid.org/0009-0006-4381-5500" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
-              <a href="https://dblp.org/pid/368/6595.html" target="_blank" rel="noopener">DBLP <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Search and Filter Controls -->
-        <div class="filter-controls glass">
-          <div class="search-box">
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="search" id="pub-search" aria-label="Search publications" placeholder="Search publications by title, journal, or tech...">
-          </div>
-          <div class="sort-box">
-            <label for="pub-sort">Sort by:</label>
-            <select id="pub-sort">
-              <option value="citations">Citations (High-Low)</option>
-              <option value="year">Year (New-Old)</option>
-            </select>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="medical">Medical AI</button>
-            <button class="filter-btn" data-filter="llm">LLMs & GenAI</button>
-            <button class="filter-btn" data-filter="security">Security & Systems</button>
-          </div>
-        </div>
-
-        <!-- Publications List -->
-        <div class="publications-list" id="pub-list-container">
-          
-          <!-- Publication 1 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="215" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">International Journal of Computational Intelligence Systems</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements</h3>
-            <p class="pub-authors">Arastu Thakur, Muskan Gupta, DK Sinha, KK Mishra, VK Venkatesan, S Guluwadi</p>
-            <p class="pub-details">Applying optimized rate reductions and stop flags on customized Convolutional Neural Networks to achieve highly reliable breast cancer diagnostic categorization.</p>
-            <div class="pub-links">
-              <span class="tag">CNNs</span>
-              <span class="tag">ReduceLROnPlateau</span>
-              <span class="tag">Early Stopping</span>
-              <span class="tag tag-citations">Citations: 215</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener" aria-label="Google Scholar record for Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 2 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="180" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">BMC Medical Imaging</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor</h3>
-            <p class="pub-authors">E Albalawi, Mahesh T. R., Arastu Thakur, V Vinoth Kumar, Muskan Gupta, S Bhatia Khan, A Almusharraf</p>
-            <p class="pub-details">Coordinating brain tumor classification parameters across multiple private clinic nodes using federated parameter exchanges and transfer layers.</p>
-            <div class="pub-links">
-              <span class="tag">Federated Learning</span>
-              <span class="tag">Transfer Learning</span>
-              <span class="tag">Privacy AI</span>
-              <span class="tag tag-citations">Citations: 180</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 3 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="132" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">Frontiers in Medicine</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Oral squamous cell carcinoma detection using EfficientNet on histopathological images</h3>
-            <p class="pub-authors">E Albalawi, Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, et al.</p>
-            <p class="pub-details">Applying customized convolutional features of the EfficientNet scale-vector model to diagnose cell biopsies for squamous carcinomas.</p>
-            <div class="pub-links">
-              <span class="tag">EfficientNet</span>
-              <span class="tag">Histopathology</span>
-              <span class="tag">Biopsies</span>
-              <span class="tag tag-citations">Citations: 132</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Oral squamous cell carcinoma detection using EfficientNet on histopathological images">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 4 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="87" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">BMC Medical Imaging</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Refining neural network algorithms for accurate brain tumor classification in MRI imagery</h3>
-            <p class="pub-authors">A Alshuhail, Arastu Thakur, R Chandramma, Dr. Mahesh T. R., A Almusharraf, et al.</p>
-            <p class="pub-details">Implementing optimized pooling configurations to resolve meningiomas, gliomas, and pituitary tumors from sagittal MRI scans.</p>
-            <div class="pub-links">
-              <span class="tag">Brain MRI</span>
-              <span class="tag">CNN Classifications</span>
-              <span class="tag">Neural Architectures</span>
-              <span class="tag tag-citations">Citations: 87</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining neural network algorithms for accurate brain tumor classification in MRI imagery">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 5 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="88" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">Frontiers in Computational Neuroscience</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach</h3>
-            <p class="pub-authors">E Albalawi, Arastu Thakur, DR Dorai, S Bhatia Khan, Dr. Mahesh T. R., et al.</p>
-            <p class="pub-details">Applying multi-layer customized kernel mappings to detect early stage micro-tumors from clinical MRI slices.</p>
-            <div class="pub-links">
-              <span class="tag">Custom CNN</span>
-              <span class="tag">MRI Slices</span>
-              <span class="tag">Early Diagnostics</span>
-              <span class="tag tag-citations">Citations: 88</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 6 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="37" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">Frontiers in Medicine</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer</h3>
-            <p class="pub-authors">M Al Moteri, Dr. Mahesh T. R., Arastu Thakur, V Vinoth Kumar, S Bhatia Khan, M Alojail</p>
-            <p class="pub-details">Implementing cyclic learning rate schedules on simplified EfficientNet architectures for mobile diagnostic setups.</p>
-            <div class="pub-links">
-              <span class="tag">EfficientNetV2-S</span>
-              <span class="tag">Cyclic LR</span>
-              <span class="tag">Mobile Diagnostics</span>
-              <span class="tag tag-citations">Citations: 37</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 7 -->
-          <div class="pub-card reveal glass" data-category="security" data-citations="8" data-year="2025">
-            <div class="pub-header">
-              <span class="pub-venue">SN Computer Science</span>
-              <span class="pub-year">2025</span>
-            </div>
-            <h3 class="pub-title">Enhanced layer extraction for efficient plant disease classification using Efficientnet B1</h3>
-            <p class="pub-authors">Arastu Thakur, V Vivek, Dr. Mahesh T. R., KM Krishna</p>
-            <p class="pub-details">Extracting intermediate layer calculations to compress neural evaluation costs on resource-constrained agricultural edge devices.</p>
-            <div class="pub-links">
-              <span class="tag">Edge Computing</span>
-              <span class="tag">Plant Pathology</span>
-              <span class="tag">EfficientNet B1</span>
-              <span class="tag tag-citations">Citations: 8</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhanced layer extraction for efficient plant disease classification using Efficientnet B1">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 8 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="8" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">An adaptive Xception model for classification of brain tumors</h3>
-            <p class="pub-authors">Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, S Palaiahnakote, V Vinoth Kumar, et al.</p>
-            <p class="pub-details">Designing dynamic layers over Xception models to scale depth according to MRI diagnostic complexity factors.</p>
-            <div class="pub-links">
-              <span class="tag">Xception</span>
-              <span class="tag">Adaptive Depth</span>
-              <span class="tag">MRI Scans</span>
-              <span class="tag tag-citations">Citations: 8</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener" aria-label="Google Scholar record for An adaptive Xception model for classification of brain tumors">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 9 -->
-          <div class="pub-card reveal glass" data-category="security" data-citations="6" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">Computational Intelligence</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation</h3>
-            <p class="pub-authors">Dr. Mahesh T. R., Arastu Thakur, AK Velmurugan, S Bhatia Khan, T Reddy Gadekallu, et al.</p>
-            <p class="pub-details">Ensemble calculations evaluating soil, yield, and environment vectors with minimal computation footprint for sustainable farming recommendations.</p>
-            <div class="pub-links">
-              <span class="tag">Sustainable AI</span>
-              <span class="tag">Ensemble Learning</span>
-              <span class="tag">Agritech</span>
-              <span class="tag tag-citations">Citations: 6</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener" aria-label="Google Scholar record for AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 10 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">International Conference on Emerging Research</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Alzheimer Classification using Deep Learning and Augmentation</h3>
-            <p class="pub-authors">P Dumre, Arastu Thakur, DK Sinha</p>
-            <p class="pub-details">Applying generative augmentation filters to limited medical databases to train reliable Alzheimer CNN class selectors.</p>
-            <div class="pub-links">
-              <span class="tag">Alzheimer Classification</span>
-              <span class="tag">Data Augmentation</span>
-              <span class="tag">Deep CNN</span>
-              <span class="tag tag-citations">Citations: 5</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" aria-label="Google Scholar record for Alzheimer Classification using Deep Learning and Augmentation">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 11 -->
-          <div class="pub-card reveal glass" data-category="llm" data-citations="6" data-year="2025">
-            <div class="pub-header">
-              <span class="pub-venue">IEEE Transactions on Consumer Electronics</span>
-              <span class="pub-year">2025</span>
-            </div>
-            <h3 class="pub-title">Fine Tuned LLM With Lora-Q for Enhanced Health Literacy</h3>
-            <p class="pub-authors">Dr. Mahesh T. R., R Sivakami, Arastu Thakur, A Shankar, F Alqahtani</p>
-            <p class="pub-details">Compressing and parameterizing large models using quantized weights to deploy local patient literacy assistants on basic mobile devices.</p>
-            <div class="pub-links">
-              <span class="tag">QLoRA</span>
-              <span class="tag">Fine-Tuning</span>
-              <span class="tag">Health Literacy</span>
-              <span class="tag tag-citations">Citations: 6</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener" aria-label="Google Scholar record for Fine Tuned LLM With Lora-Q for Enhanced Health Literacy">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 12 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2025">
-            <div class="pub-header">
-              <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
-              <span class="pub-year">2025</span>
-            </div>
-            <h3 class="pub-title">Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification</h3>
-            <p class="pub-authors">C Venkatachalam, M Umamaheswari, P Shah, Arastu Thakur</p>
-            <p class="pub-details">Connecting structural CNN layers (VGG19) with sequential memory layers (LSTM) to evaluate sequential MRI slices as temporal streams.</p>
-            <div class="pub-links">
-              <span class="tag">VGG19 + LSTM</span>
-              <span class="tag">Sequential MRI</span>
-              <span class="tag">Sequence Classification</span>
-              <span class="tag tag-citations">Citations: 5</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener" aria-label="Google Scholar record for Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 13 -->
-          <div class="pub-card reveal glass" data-category="security" data-citations="3" data-year="2025">
-            <div class="pub-header">
-              <span class="pub-venue">Egyptian Informatics Journal</span>
-              <span class="pub-year">2025</span>
-            </div>
-            <h3 class="pub-title">Refining digital security with EfficientNetV2-B2 deepfake detection techniques</h3>
-            <p class="pub-authors">GN Vivekananda, Dr. Mahesh T. R., Muskan Gupta, Arastu Thakur, A Sayal</p>
-            <p class="pub-details">Isolating micro-artifacts and compression inconsistencies in deepfake video faces using EfficientNetV2 convolution layers.</p>
-            <div class="pub-links">
-              <span class="tag">Deepfake Detection</span>
-              <span class="tag">EfficientNetV2</span>
-              <span class="tag">Digital Trust</span>
-              <span class="tag tag-citations">Citations: 3</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining digital security with EfficientNetV2-B2 deepfake detection techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 14 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="1" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">Emerging Research in Computational Science</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques</h3>
-            <p class="pub-authors">K Vanitha, Dr. Mahesh T. R., AA Thahaseen, B Manivannan, K Anitha, Arastu Thakur</p>
-            <p class="pub-details">Improving CNN training diversity through rotation, scaling, and contrast transformations on standard MRI dataset nodes.</p>
-            <div class="pub-links">
-              <span class="tag">EfficientNetB3</span>
-              <span class="tag">Data Augmentation</span>
-              <span class="tag">MRI Accuracy</span>
-              <span class="tag tag-citations">Citations: 1</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 15 -->
-          <div class="pub-card reveal glass" data-category="security" data-citations="0" data-year="2025">
-            <div class="pub-header">
-              <span class="pub-venue">Human-Centric Computing and Information Sciences</span>
-              <span class="pub-year">2025</span>
-            </div>
-            <h3 class="pub-title">Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis</h3>
-            <p class="pub-authors">Dr. Mahesh T. R., S Bhatia Khan, Arastu Thakur, M Alojail, T Reddy Gadekallu, Z Zhu</p>
-            <p class="pub-details">Evaluating multimodal sensors (accelerometers, gyroscopes) on edge IoT devices using multi-stage neural classifiers.</p>
-            <div class="pub-links">
-              <span class="tag">IoT Sensors</span>
-              <span class="tag">Multimodal AI</span>
-              <span class="tag">Edge Recognition</span>
-              <span class="tag tag-citations">Citations: 0</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-          <!-- Publication 16 -->
-          <div class="pub-card reveal glass" data-category="medical" data-citations="0" data-year="2024">
-            <div class="pub-header">
-              <span class="pub-venue">Emerging Research in Computational Science</span>
-              <span class="pub-year">2024</span>
-            </div>
-            <h3 class="pub-title">Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach</h3>
-            <p class="pub-authors">Dr. Mahesh T. R., P Shenbagavalli, T Mohanraj, P Amala, K Anitha, Arastu Thakur</p>
-            <p class="pub-details">Deploying combined residual inception blocks to identify tissue anomalies from cellular slide scans.</p>
-            <div class="pub-links">
-              <span class="tag">InceptionResNetV2</span>
-              <span class="tag">Histopathology</span>
-              <span class="tag">Deep Classifiers</span>
-              <span class="tag tag-citations">Citations: 0</span>
-              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- SKILLS SECTION -->
     <section id="skills" class="skills-section chapter" aria-labelledby="skills-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 6">06</span>
           <h2 class="section-title title" id="skills-title">Data Science &amp; Engineering Stack</h2>
         </div>
-        
+
         <div class="skills-container-grid">
-          
+
           <!-- Category 1 -->
           <div class="skills-card reveal glass">
             <h3>Data Engineering &amp; Analytics</h3>
@@ -1500,7 +1475,6 @@ inspection.<span class="code-fn">apply</span>(settings)
     <section id="certifications" class="certifications-section chapter" aria-labelledby="certifications-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 7">07</span>
           <h2 class="section-title title" id="certifications-title">Specializations & Verified Certificates</h2>
           <p class="section-desc">Verified Coursera specialization credentials. Select a track to inspect the certificate and verify it directly.</p>
         </div>
@@ -1535,17 +1509,17 @@ inspection.<span class="code-fn">apply</span>(settings)
     <section id="resume" class="resume-hub-section chapter" aria-labelledby="resume-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 8">08</span>
-          <h2 class="section-title title" id="resume-title">Curriculum Vitae &amp; Verified Resume</h2>
+          <h2 class="section-title title" id="resume-title">Resume</h2>
         </div>
         <div class="resume-hub-card glass reveal">
           <div class="resume-hub-header">
             <div class="resume-hub-title-group">
-              <p>Download the latest official resume in your preferred format (PDF, DOCX, or Interactive Web HTML) or review verified credentials.</p>
+              <p>Download my resume as a PDF or Word document, or read it online.</p>
             </div>
+            <button class="btn btn-outline btn-sm js-only" id="open-resume-modal-btn" aria-controls="resume-download-modal" type="button" aria-haspopup="dialog" aria-expanded="false">Download options</button>
             <a href="mailto:arustuthakur@gmail.com" class="btn btn-outline btn-sm">
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              Request Custom Dossier
+              Email me
             </a>
           </div>
 
@@ -1618,7 +1592,6 @@ inspection.<span class="code-fn">apply</span>(settings)
     <section id="contact" class="contact-section chapter" aria-labelledby="contact-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading reveal">
-          <span class="chapter-number" aria-label="Chapter 9">09</span>
           <h2 class="section-title title" id="contact-title">Get in Touch</h2>
           <p class="section-desc">Interested in Data Science, Applied ML, or research collaborations? Let's connect.</p>
         </div>
@@ -1627,7 +1600,7 @@ inspection.<span class="code-fn">apply</span>(settings)
           <!-- Info Details -->
           <div class="contact-info-panel reveal glass">
             <h3>Contact Details</h3>
-            
+
             <div class="info-link-row">
               <div class="info-icon">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
@@ -1669,7 +1642,7 @@ inspection.<span class="code-fn">apply</span>(settings)
                 <p class="info-value text-white">Bengaluru, Karnataka, India</p>
               </div>
             </div>
-            
+
             <div class="about-terminal-mini">
               <p class="mini-prompt">$ python -c &quot;import profile; print(profile.availability)&quot;</p>
               <p class="mini-response">Role: Data Scientist @ Intel Corporation</p>
@@ -1680,7 +1653,7 @@ inspection.<span class="code-fn">apply</span>(settings)
           <!-- Contact Form -->
           <div class="contact-form-panel reveal glass">
             <h3>Send a Message</h3>
-            
+
             <!-- Simple action to support standard form submissions (can be hooked to Formspree or static handler) -->
             <form action="https://formspree.io/f/xojgdwdl" method="POST" id="contact-form">
               <input type="hidden" name="_redirect_to" value="https://arastuthakur.com.np/thank-you.html">
@@ -1702,7 +1675,7 @@ inspection.<span class="code-fn">apply</span>(settings)
                 <label for="message">Message</label>
                 <textarea id="message" name="message" rows="5" required placeholder="Write details here..."></textarea>
               </div>
-              
+
               <button type="submit" class="btn btn-primary w-full">
                 Send Message
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
@@ -1774,7 +1747,9 @@ inspection.<span class="code-fn">apply</span>(settings)
         <a href="https://www.geeksforgeeks.org/profile/arustuthakur" target="_blank" rel="noopener">GeeksforGeeks</a>
         <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
         <a href="https://orcid.org/0009-0006-4381-5500" target="_blank" rel="noopener">ORCID</a>
-        <a href="./resume.html" target="_blank" rel="noopener">Resume (Web/PDF/DOCX)</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certificates</a>
+        <a href="#resume">Resume</a>
       </div>
     </div>
   </footer>
@@ -1859,6 +1834,6 @@ inspection.<span class="code-fn">apply</span>(settings)
   </div>
 
   <!-- Scripts -->
-  <script src="./script.js?v=4.1.0"></script>
+  <script src="./script.js?v=5.0.0"></script>
 </body>
 </html>
