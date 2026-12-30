@@ -217,6 +217,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return topic === 'all' || card.dataset.projCategory.split(' ').includes(topic);
       }
     });
+
+    const waferCase = document.getElementById('wafer-retrieval');
+    document.querySelector('a[href="#wafer-retrieval"]')?.addEventListener('click', () => {
+      if (waferCase.hidden) document.querySelector('[data-proj-filter="all"]').click();
+      waferCase.querySelector('details').open = true;
+    });
   }
 
   // --- CERTIFICATIONS HUB RENDERING LOGIC (SIMPLIFIED CURRICULUM LEDGER) ---
@@ -362,6 +368,13 @@ document.addEventListener('DOMContentLoaded', () => {
       pubListContainer.append(...pubCards);
     }
 
+    function resetPublications() {
+      searchInput.value = '';
+      sortSelect.value = 'citations';
+      sortPublications();
+      document.querySelector('[data-filter="all"]').click();
+    }
+
     sortPublications();
     setupCollection({
       filters: document.querySelectorAll('.filter-btn'),
@@ -381,6 +394,13 @@ document.addEventListener('DOMContentLoaded', () => {
         sortSelect.addEventListener('change', () => {
           sortPublications();
           render();
+        });
+        document.getElementById('publication-reset').addEventListener('click', () => {
+          resetPublications();
+          searchInput.focus();
+        });
+        document.querySelector('a[href="#mri-classification-paper"]').addEventListener('click', () => {
+          if (document.getElementById('mri-classification-paper').hidden) resetPublications();
         });
       }
     });

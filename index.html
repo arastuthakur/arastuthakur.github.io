@@ -18,7 +18,7 @@
   <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt">
 
   <!-- Mobile & UI Theme Color -->
-  <meta name="theme-color" content="#15121f">
+  <meta name="theme-color" content="#11151b">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-title" content="Arastu Thakur">
   <meta name="application-name" content="Arastu Thakur">
@@ -66,7 +66,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styling -->
-  <link rel="stylesheet" href="./style.css?v=5.0.0">
+  <link rel="stylesheet" href="./style.css?v=6.0.0">
 
   <!-- JSON-LD Structured Data for SEO, AEO, and GEO -->
   <script type="application/ld+json">
@@ -166,8 +166,8 @@
         <span>Arastu Thakur</span>
       </a>
       <nav id="nav-links" aria-label="Main navigation">
-        <a href="#publications" class="nav-item">Research</a>
         <a href="#projects" class="nav-item">Projects</a>
+        <a href="#publications" class="nav-item">Research</a>
         <a href="#about" class="nav-item">About</a>
         <a href="#experience" class="nav-item">Experience</a>
         <a href="#resume" class="nav-item">Resume</a>
@@ -192,408 +192,58 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Applied AI &amp; Research</p>
+            <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Arastu Thakur · Data Scientist at Intel</p>
             <h1 class="hero-title" id="home-title">Machine learning <em>for visual data.</em></h1>
-            <p class="hero-desc">I’m <strong>Arastu Thakur</strong>, a data scientist at Intel. I build vision models for semiconductor inspection and study how deep learning can improve medical imaging.</p>
+            <p class="hero-desc">I build vision models for semiconductor inspection, research deep learning for medical imaging, and build open-source tools for retrieval and code analysis.</p>
             <div class="hero-buttons">
-              <a href="#publications" class="btn btn-primary">Explore research <span aria-hidden="true">&darr;</span></a>
-              <a href="#projects" class="btn btn-outline">View projects <span aria-hidden="true">&nearr;</span></a>
+              <a href="#projects" class="btn btn-primary">Explore projects <span aria-hidden="true">&darr;</span></a>
+              <a href="#publications" class="btn btn-outline">Read research <span aria-hidden="true">&nearr;</span></a>
             </div>
             <div class="hero-profiles" aria-label="Research and code profiles">
               <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
               <a href="https://github.com/arastuthakur" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
-          <figure class="inspection-figure">
-            <div class="inspection-figure-meta eyebrow">
-              <span>Wafer inspection</span>
-              <span>Illustration</span>
+          <figure class="inspection-figure" id="wafer-demo" aria-labelledby="wafer-demo-title">
+            <div class="inspection-figure-meta">
+              <h2 id="wafer-demo-title">Wafer retrieval demo</h2>
+              <span class="eyebrow">Simulated data</span>
             </div>
             <div class="inspection-image">
               <img src="./wafer-inspection.jpg" alt="Illustration of a silicon wafer with a grid of dies" width="1100" height="825" fetchpriority="high">
-              <span class="inspection-target" aria-hidden="true"></span>
+              <div class="wafer-samples js-only" role="group" aria-label="Select an illustrative defect on the wafer" aria-describedby="wafer-demo-instructions">
+                <button type="button" class="wafer-sample" data-wafer-query="cluster" aria-label="Sample A, punctate cluster" aria-pressed="true">A</button>
+                <button type="button" class="wafer-sample" data-wafer-query="streak" aria-label="Sample B, linear streak" aria-pressed="false">B</button>
+                <button type="button" class="wafer-sample" data-wafer-query="edge" aria-label="Sample C, edge texture" aria-pressed="false">C</button>
+              </div>
             </div>
             <figcaption>
-              <span class="inspection-caption-label">Inspection workflow</span>
-              <span>DINOv3 embeddings <span aria-hidden="true">&rarr;</span><span class="sr-only"> followed by </span> nearest-neighbor search</span>
+              <div class="wafer-demo-controls js-only">
+                <p id="wafer-demo-instructions">Select a sample to rank its neighbors by distance.</p>
+                <div class="wafer-result" role="status" aria-atomic="true">
+                  <p><strong id="wafer-query-name"></strong> <span>Nearest matches · distance</span></p>
+                  <ol id="wafer-matches"></ol>
+                </div>
+              </div>
+              <noscript>Wafer inspection compares new defects with similar historical examples using embeddings.</noscript>
+              <a href="#wafer-retrieval">View the Intel case study <span aria-hidden="true">&rarr;</span></a>
             </figcaption>
           </figure>
         </div>
         <dl class="hero-evidence">
-          <div><dt>Historical defect images</dt><dd>~1M</dd></div>
+          <div><dt>Images in Intel’s defect archive</dt><dd>~1M</dd></div>
           <div><dt>Inspection tuning time</dt><dd>30 <span aria-hidden="true">&rarr;</span><span class="sr-only">to</span> 6 <small>min</small></dd></div>
           <div><dt>Google Scholar citations <span>(Dec 2026)</span></dt><dd>781</dd></div>
         </dl>
       </div>
     </section>
-    <!-- PUBLICATIONS SECTION -->
-    <section id="publications" class="publications-section chapter" aria-labelledby="publications-title" tabindex="-1">
-      <div class="container">
-        <div class="chapter-heading">
-          <p class="eyebrow">Research</p>
-          <h2 class="section-title" id="publications-title">Learning from medical images.</h2>
-          <p class="section-desc">My publications focus on deep learning for MRI, histopathology, and cancer detection, with related work in language models and applied AI.</p>
-        </div>
-        <div class="research-layout">
-          <!-- Google Scholar Metrics Bar -->
-          <aside class="scholar-grid-wrapper" aria-labelledby="research-impact-title">
-            <div class="scholar-stats-card glass">
-              <div class="scholar-stats-header">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
-                <h3 id="research-impact-title">Research impact</h3>
-              </div>
-              <div class="scholar-stats-metrics">
-                <div class="stat-pill">
-                  <span class="stat-val">781</span>
-                  <span class="stat-lbl">Citations</span>
-                </div>
-                <div class="stat-pill">
-                  <span class="stat-val">8</span>
-                  <span class="stat-lbl">h-index</span>
-                </div>
-                <div class="stat-pill">
-                  <span class="stat-val">6</span>
-                  <span class="stat-lbl">i10-index</span>
-                </div>
-              </div>
-              <p class="scholar-source">Google Scholar snapshot from <time datetime="2026-12-30">Dec 30, 2026</time>.</p>
-              <div class="scholar-chart-container" id="scholar-chart"></div>
-              <div class="scholar-profile-links">
-                <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
-                <a href="https://orcid.org/0009-0006-4381-5500" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
-                <a href="https://dblp.org/pid/368/6595.html" target="_blank" rel="noopener">DBLP <span aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-          </aside>
-
-          <div class="research-index">
-            <h3 class="index-title">Publication index</h3>
-            <!-- Search and Filter Controls -->
-            <div class="filter-controls js-only">
-              <div class="search-box">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="search" id="pub-search" aria-label="Search publications" placeholder="Search by title, author, or journal">
-              </div>
-              <div class="sort-box">
-                <label for="pub-sort">Sort by</label>
-                <select id="pub-sort">
-                  <option value="citations">Most cited</option>
-                  <option value="year">Most recent</option>
-                </select>
-              </div>
-              <div class="filter-tabs" role="group" aria-label="Filter publications by topic">
-                <button type="button" class="filter-btn active" data-filter="all">All</button>
-                <button type="button" class="filter-btn" data-filter="medical">Medical AI</button>
-                <button type="button" class="filter-btn" data-filter="llm">Language models</button>
-                <button type="button" class="filter-btn" data-filter="applied">Other applied AI</button>
-              </div>
-            </div>
-
-            <p class="list-status js-only" id="publication-status" role="status"></p>
-            <!-- Publications List -->
-            <div class="publications-list" id="pub-list-container">
-
-              <!-- Publication 1 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="215" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">International Journal of Computational Intelligence Systems</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements</h3>
-                <p class="pub-authors">Arastu Thakur, Muskan Gupta, DK Sinha, KK Mishra, VK Venkatesan, S Guluwadi</p>
-                <p class="pub-details">Applying optimized rate reductions and stop flags on customized Convolutional Neural Networks to achieve highly reliable breast cancer diagnostic categorization.</p>
-                <div class="pub-links">
-                  <span class="tag">CNNs</span>
-                  <span class="tag">ReduceLROnPlateau</span>
-                  <span class="tag">Early Stopping</span>
-                  <span class="tag tag-citations">Citations: 215</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener" aria-label="Google Scholar record for Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 2 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="180" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">BMC Medical Imaging</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor</h3>
-                <p class="pub-authors">E Albalawi, Mahesh T. R., Arastu Thakur, V Vinoth Kumar, Muskan Gupta, S Bhatia Khan, A Almusharraf</p>
-                <p class="pub-details">Coordinating brain tumor classification parameters across multiple private clinic nodes using federated parameter exchanges and transfer layers.</p>
-                <div class="pub-links">
-                  <span class="tag">Federated Learning</span>
-                  <span class="tag">Transfer Learning</span>
-                  <span class="tag">Privacy AI</span>
-                  <span class="tag tag-citations">Citations: 180</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 3 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="132" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">Frontiers in Medicine</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Oral squamous cell carcinoma detection using EfficientNet on histopathological images</h3>
-                <p class="pub-authors">E Albalawi, Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, et al.</p>
-                <p class="pub-details">Applying customized convolutional features of the EfficientNet scale-vector model to diagnose cell biopsies for squamous carcinomas.</p>
-                <div class="pub-links">
-                  <span class="tag">EfficientNet</span>
-                  <span class="tag">Histopathology</span>
-                  <span class="tag">Biopsies</span>
-                  <span class="tag tag-citations">Citations: 132</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Oral squamous cell carcinoma detection using EfficientNet on histopathological images">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 4 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="87" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">BMC Medical Imaging</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Refining neural network algorithms for accurate brain tumor classification in MRI imagery</h3>
-                <p class="pub-authors">A Alshuhail, Arastu Thakur, R Chandramma, Dr. Mahesh T. R., A Almusharraf, et al.</p>
-                <p class="pub-details">Implementing optimized pooling configurations to resolve meningiomas, gliomas, and pituitary tumors from sagittal MRI scans.</p>
-                <div class="pub-links">
-                  <span class="tag">Brain MRI</span>
-                  <span class="tag">CNN Classifications</span>
-                  <span class="tag">Neural Architectures</span>
-                  <span class="tag tag-citations">Citations: 87</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining neural network algorithms for accurate brain tumor classification in MRI imagery">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 5 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="88" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">Frontiers in Computational Neuroscience</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach</h3>
-                <p class="pub-authors">E Albalawi, Arastu Thakur, DR Dorai, S Bhatia Khan, Dr. Mahesh T. R., et al.</p>
-                <p class="pub-details">Applying multi-layer customized kernel mappings to detect early stage micro-tumors from clinical MRI slices.</p>
-                <div class="pub-links">
-                  <span class="tag">Custom CNN</span>
-                  <span class="tag">MRI Slices</span>
-                  <span class="tag">Early Diagnostics</span>
-                  <span class="tag tag-citations">Citations: 88</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 6 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="37" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">Frontiers in Medicine</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer</h3>
-                <p class="pub-authors">M Al Moteri, Dr. Mahesh T. R., Arastu Thakur, V Vinoth Kumar, S Bhatia Khan, M Alojail</p>
-                <p class="pub-details">Implementing cyclic learning rate schedules on simplified EfficientNet architectures for mobile diagnostic setups.</p>
-                <div class="pub-links">
-                  <span class="tag">EfficientNetV2-S</span>
-                  <span class="tag">Cyclic LR</span>
-                  <span class="tag">Mobile Diagnostics</span>
-                  <span class="tag tag-citations">Citations: 37</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 7 -->
-              <div class="pub-card reveal glass" data-category="applied" data-citations="8" data-year="2025">
-                <div class="pub-header">
-                  <span class="pub-venue">SN Computer Science</span>
-                  <span class="pub-year">2025</span>
-                </div>
-                <h3 class="pub-title">Enhanced layer extraction for efficient plant disease classification using Efficientnet B1</h3>
-                <p class="pub-authors">Arastu Thakur, V Vivek, Dr. Mahesh T. R., KM Krishna</p>
-                <p class="pub-details">Extracting intermediate layer calculations to compress neural evaluation costs on resource-constrained agricultural edge devices.</p>
-                <div class="pub-links">
-                  <span class="tag">Edge Computing</span>
-                  <span class="tag">Plant Pathology</span>
-                  <span class="tag">EfficientNet B1</span>
-                  <span class="tag tag-citations">Citations: 8</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhanced layer extraction for efficient plant disease classification using Efficientnet B1">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 8 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="8" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">An adaptive Xception model for classification of brain tumors</h3>
-                <p class="pub-authors">Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, S Palaiahnakote, V Vinoth Kumar, et al.</p>
-                <p class="pub-details">Designing dynamic layers over Xception models to scale depth according to MRI diagnostic complexity factors.</p>
-                <div class="pub-links">
-                  <span class="tag">Xception</span>
-                  <span class="tag">Adaptive Depth</span>
-                  <span class="tag">MRI Scans</span>
-                  <span class="tag tag-citations">Citations: 8</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener" aria-label="Google Scholar record for An adaptive Xception model for classification of brain tumors">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 9 -->
-              <div class="pub-card reveal glass" data-category="applied" data-citations="6" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">Computational Intelligence</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation</h3>
-                <p class="pub-authors">Dr. Mahesh T. R., Arastu Thakur, AK Velmurugan, S Bhatia Khan, T Reddy Gadekallu, et al.</p>
-                <p class="pub-details">Ensemble calculations evaluating soil, yield, and environment vectors with minimal computation footprint for sustainable farming recommendations.</p>
-                <div class="pub-links">
-                  <span class="tag">Sustainable AI</span>
-                  <span class="tag">Ensemble Learning</span>
-                  <span class="tag">Agritech</span>
-                  <span class="tag tag-citations">Citations: 6</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener" aria-label="Google Scholar record for AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 10 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">International Conference on Emerging Research</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Alzheimer Classification using Deep Learning and Augmentation</h3>
-                <p class="pub-authors">P Dumre, Arastu Thakur, DK Sinha</p>
-                <p class="pub-details">Applying generative augmentation filters to limited medical databases to train reliable Alzheimer CNN class selectors.</p>
-                <div class="pub-links">
-                  <span class="tag">Alzheimer Classification</span>
-                  <span class="tag">Data Augmentation</span>
-                  <span class="tag">Deep CNN</span>
-                  <span class="tag tag-citations">Citations: 5</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" aria-label="Google Scholar record for Alzheimer Classification using Deep Learning and Augmentation">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 11 -->
-              <div class="pub-card reveal glass" data-category="llm" data-citations="6" data-year="2025">
-                <div class="pub-header">
-                  <span class="pub-venue">IEEE Transactions on Consumer Electronics</span>
-                  <span class="pub-year">2025</span>
-                </div>
-                <h3 class="pub-title">Fine Tuned LLM With Lora-Q for Enhanced Health Literacy</h3>
-                <p class="pub-authors">Dr. Mahesh T. R., R Sivakami, Arastu Thakur, A Shankar, F Alqahtani</p>
-                <p class="pub-details">Compressing and parameterizing large models using quantized weights to deploy local patient literacy assistants on basic mobile devices.</p>
-                <div class="pub-links">
-                  <span class="tag">QLoRA</span>
-                  <span class="tag">Fine-Tuning</span>
-                  <span class="tag">Health Literacy</span>
-                  <span class="tag tag-citations">Citations: 6</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener" aria-label="Google Scholar record for Fine Tuned LLM With Lora-Q for Enhanced Health Literacy">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 12 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2025">
-                <div class="pub-header">
-                  <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
-                  <span class="pub-year">2025</span>
-                </div>
-                <h3 class="pub-title">Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification</h3>
-                <p class="pub-authors">C Venkatachalam, M Umamaheswari, P Shah, Arastu Thakur</p>
-                <p class="pub-details">Connecting structural CNN layers (VGG19) with sequential memory layers (LSTM) to evaluate sequential MRI slices as temporal streams.</p>
-                <div class="pub-links">
-                  <span class="tag">VGG19 + LSTM</span>
-                  <span class="tag">Sequential MRI</span>
-                  <span class="tag">Sequence Classification</span>
-                  <span class="tag tag-citations">Citations: 5</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener" aria-label="Google Scholar record for Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 13 -->
-              <div class="pub-card reveal glass" data-category="applied" data-citations="3" data-year="2025">
-                <div class="pub-header">
-                  <span class="pub-venue">Egyptian Informatics Journal</span>
-                  <span class="pub-year">2025</span>
-                </div>
-                <h3 class="pub-title">Refining digital security with EfficientNetV2-B2 deepfake detection techniques</h3>
-                <p class="pub-authors">GN Vivekananda, Dr. Mahesh T. R., Muskan Gupta, Arastu Thakur, A Sayal</p>
-                <p class="pub-details">Isolating micro-artifacts and compression inconsistencies in deepfake video faces using EfficientNetV2 convolution layers.</p>
-                <div class="pub-links">
-                  <span class="tag">Deepfake Detection</span>
-                  <span class="tag">EfficientNetV2</span>
-                  <span class="tag">Digital Trust</span>
-                  <span class="tag tag-citations">Citations: 3</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining digital security with EfficientNetV2-B2 deepfake detection techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 14 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="1" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">Emerging Research in Computational Science</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques</h3>
-                <p class="pub-authors">K Vanitha, Dr. Mahesh T. R., AA Thahaseen, B Manivannan, K Anitha, Arastu Thakur</p>
-                <p class="pub-details">Improving CNN training diversity through rotation, scaling, and contrast transformations on standard MRI dataset nodes.</p>
-                <div class="pub-links">
-                  <span class="tag">EfficientNetB3</span>
-                  <span class="tag">Data Augmentation</span>
-                  <span class="tag">MRI Accuracy</span>
-                  <span class="tag tag-citations">Citations: 1</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 15 -->
-              <div class="pub-card reveal glass" data-category="applied" data-citations="0" data-year="2025">
-                <div class="pub-header">
-                  <span class="pub-venue">Human-Centric Computing and Information Sciences</span>
-                  <span class="pub-year">2025</span>
-                </div>
-                <h3 class="pub-title">Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis</h3>
-                <p class="pub-authors">Dr. Mahesh T. R., S Bhatia Khan, Arastu Thakur, M Alojail, T Reddy Gadekallu, Z Zhu</p>
-                <p class="pub-details">Evaluating multimodal sensors (accelerometers, gyroscopes) on edge IoT devices using multi-stage neural classifiers.</p>
-                <div class="pub-links">
-                  <span class="tag">IoT Sensors</span>
-                  <span class="tag">Multimodal AI</span>
-                  <span class="tag">Edge Recognition</span>
-                  <span class="tag tag-citations">Citations: 0</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-              <!-- Publication 16 -->
-              <div class="pub-card reveal glass" data-category="medical" data-citations="0" data-year="2024">
-                <div class="pub-header">
-                  <span class="pub-venue">Emerging Research in Computational Science</span>
-                  <span class="pub-year">2024</span>
-                </div>
-                <h3 class="pub-title">Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach</h3>
-                <p class="pub-authors">Dr. Mahesh T. R., P Shenbagavalli, T Mohanraj, P Amala, K Anitha, Arastu Thakur</p>
-                <p class="pub-details">Deploying combined residual inception blocks to identify tissue anomalies from cellular slide scans.</p>
-                <div class="pub-links">
-                  <span class="tag">InceptionResNetV2</span>
-                  <span class="tag">Histopathology</span>
-                  <span class="tag">Deep Classifiers</span>
-                  <span class="tag tag-citations">Citations: 0</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
-                </div>
-              </div>
-
-            </div>
-            <button type="button" class="list-toggle js-only" id="publication-toggle" aria-controls="pub-list-container" aria-expanded="false" hidden>Show all publications</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- PROJECTS SECTION -->
     <section id="projects" class="projects-section chapter" aria-labelledby="projects-title" tabindex="-1">
       <div class="container">
         <div class="chapter-heading">
-          <h2 class="section-title" id="projects-title">Selected projects.</h2>
-          <p class="section-desc">From wafer defect retrieval and MRI restoration to vector search and code analysis.</p>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="section-title" id="projects-title">From models to systems.</h2>
+          <p class="section-desc">Explore the methods, results, and code behind my work in computer vision, retrieval, and developer tools.</p>
         </div>
 
         <div class="project-toolbar js-only">
@@ -608,8 +258,9 @@
           <p class="list-status" id="project-status" role="status"></p>
         </div>
         <div class="projects-grid" id="projects-list-container">
-          <article class="project-card project-showcase glass" id="wafer-retrieval" data-proj-category="vision retrieval">
+          <article class="project-card project-showcase project-case glass" id="wafer-retrieval" data-proj-category="vision retrieval">
             <div class="project-art project-art--wafer">
+              <div class="defect-grid" aria-hidden="true"></div>
               <div class="project-art-diagram">
                 <span>Defect image</span>
                 <span>DINOv3</span>
@@ -624,20 +275,37 @@
                 <div><dt>Inspection tuning time</dt><dd>30 &rarr; 6 min</dd></div>
               </dl>
               <div class="project-tech"><span class="tag">DINOv3</span><span class="tag">Nearest-neighbor search</span></div>
+              <details class="case-notes">
+                <summary>Read case study</summary>
+                <dl>
+                  <div><dt>Problem</dt><dd>New wafer defects required manual tuning of inspection settings.</dd></div>
+                  <div><dt>Method</dt><dd>Embed the defect image, retrieve similar examples from the archive, and use those matches to recommend inspection settings.</dd></div>
+                  <div><dt>Result</dt><dd>Tuning fell from 30 to 6 minutes. False positives fell by up to 95% in targeted cases.</dd></div>
+                </dl>
+              </details>
               <div class="project-source-links">
+                <a href="#wafer-demo">Try demo <span aria-hidden="true">&uarr;</span></a>
                 <a href="#experience">Intel experience <span aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card project-showcase glass" data-proj-category="vision">
-            <div class="project-art project-art--mri">
-              <div class="project-art-diagram">
-                <span>Noisy scan</span>
-                <span>Autoencoder</span>
-                <span>Restored scan</span>
+          <article class="project-card project-showcase project-case glass" data-proj-category="vision">
+            <figure class="mri-comparison" id="mri-comparison">
+              <div class="mri-image">
+                <img src="./synthetic-mri.jpg" alt="Synthetic illustration of an axial brain MRI slice" width="660" height="440" loading="lazy">
+                <canvas width="660" height="440" aria-hidden="true" hidden></canvas>
+                <span class="mri-divider" aria-hidden="true" hidden></span>
               </div>
-            </div>
+              <figcaption>
+                <div class="mri-control" hidden>
+                  <span aria-hidden="true">Noisy</span>
+                  <input type="range" min="0" max="100" value="50" aria-label="Synthetic MRI comparison, amount of clean image shown">
+                  <span aria-hidden="true">Clean</span>
+                </div>
+                <span>Simulated noise</span>
+              </figcaption>
+            </figure>
             <div class="project-showcase-content">
               <p class="project-subtitle">Medical imaging</p>
               <h3 class="project-title">MRI Image Denoiser</h3>
@@ -647,18 +315,30 @@
                 <div><dt>Inference per image</dt><dd>&lt;200 ms</dd></div>
               </dl>
               <div class="project-tech"><span class="tag">PyTorch</span><span class="tag">Autoencoders</span><span class="tag">Self-attention</span></div>
+              <details class="case-notes">
+                <summary>Read case study</summary>
+                <dl>
+                  <div><dt>Problem</dt><dd>Remove noise while preserving the structures in MRI images.</dd></div>
+                  <div><dt>Method</dt><dd>Use a residual denoising autoencoder with skip connections and self-attention.</dd></div>
+                  <div><dt>Result</dt><dd>The lightweight model improved peak signal-to-noise ratio by about 18% and ran in under 200 ms per image.</dd></div>
+                </dl>
+              </details>
               <div class="project-source-links">
                 <a href="https://github.com/arastuthakur/mri-image-denoiser" target="_blank" rel="noopener" aria-label="MRI Image Denoiser on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
+                <a href="#mri-classification-paper">Related MRI paper <span aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-card project-showcase reveal glass" data-proj-category="core">
+          <article class="project-card project-showcase project-case glass" data-proj-category="core">
             <div class="project-art project-art--skilly">
-              <div class="project-art-diagram">
-                <span>Source code</span>
-                <span>Dependency graph</span>
-                <span>MCP tools</span>
+              <div class="dependency-figure" aria-label="Example dependency chain">
+                <ol>
+                  <li>app.py</li>
+                  <li>routes.py</li>
+                  <li>store.py</li>
+                </ol>
+                <p>Example dependency chain</p>
               </div>
             </div>
             <div class="project-showcase-content">
@@ -673,6 +353,14 @@
                 <div><dt>Express project benchmark</dt><dd>0.8 s</dd></div>
               </dl>
               <div class="project-tech"><span class="tag">Static analysis</span><span class="tag">Knowledge graphs</span><span class="tag">MCP</span></div>
+              <details class="case-notes">
+                <summary>Read case study</summary>
+                <dl>
+                  <div><dt>Problem</dt><dd>Developers and coding agents need to know what a change could affect across a repository.</dd></div>
+                  <div><dt>Method</dt><dd>Map dependencies and capabilities locally, trace change impact, and expose the results through six MCP tools.</dd></div>
+                  <div><dt>Release</dt><dd>Skilly v2.1.0 is available through PyPI and npm.</dd></div>
+                </dl>
+              </details>
               <div class="project-source-links">
                 <a href="https://github.com/arastuthakur/skilly" target="_blank" rel="noopener" aria-label="Skilly on GitHub">GitHub <span aria-hidden="true">&nearr;</span></a>
                 <a href="https://pypi.org/project/skilly-ai/" target="_blank" rel="noopener" aria-label="Skilly on PyPI">PyPI</a>
@@ -1040,6 +728,371 @@
 
         </div>
         <button type="button" class="list-toggle js-only" id="project-toggle" aria-controls="projects-list-container" aria-expanded="false" hidden>Show all projects</button>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS SECTION -->
+    <section id="publications" class="publications-section chapter" aria-labelledby="publications-title" tabindex="-1">
+      <div class="container">
+        <div class="chapter-heading">
+          <p class="eyebrow">Research</p>
+          <h2 class="section-title" id="publications-title">Learning from medical images.</h2>
+          <p class="section-desc">My publications focus on deep learning for MRI, histopathology, and cancer detection, with related work in language models and applied AI.</p>
+        </div>
+        <div class="research-layout">
+          <!-- Google Scholar Metrics Bar -->
+          <aside class="scholar-grid-wrapper" aria-labelledby="research-impact-title">
+            <div class="scholar-stats-card glass">
+              <div class="scholar-stats-header">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                <h3 id="research-impact-title">Research impact</h3>
+              </div>
+              <div class="scholar-stats-metrics">
+                <div class="stat-pill">
+                  <span class="stat-val">781</span>
+                  <span class="stat-lbl">Citations</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-val">8</span>
+                  <span class="stat-lbl">h-index</span>
+                </div>
+                <div class="stat-pill">
+                  <span class="stat-val">6</span>
+                  <span class="stat-lbl">i10-index</span>
+                </div>
+              </div>
+              <p class="scholar-source">Google Scholar snapshot from <time datetime="2026-12-30">Dec 30, 2026</time>.</p>
+              <div class="scholar-chart-container" id="scholar-chart"></div>
+              <div class="scholar-profile-links">
+                <a href="https://scholar.google.com/citations?user=x01czgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://orcid.org/0009-0006-4381-5500" target="_blank" rel="noopener">ORCID <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://dblp.org/pid/368/6595.html" target="_blank" rel="noopener">DBLP <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </aside>
+
+          <div class="research-index">
+            <h3 class="index-title">Publication index</h3>
+            <!-- Search and Filter Controls -->
+            <div class="filter-controls js-only">
+              <div class="search-box">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="pub-search" aria-label="Search publications" placeholder="Search by title, author, or journal">
+              </div>
+              <div class="sort-box">
+                <label for="pub-sort">Sort by</label>
+                <select id="pub-sort">
+                  <option value="citations">Most cited</option>
+                  <option value="year">Most recent</option>
+                </select>
+              </div>
+              <div class="filter-tabs" role="group" aria-label="Filter publications by topic">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="medical">Medical AI</button>
+                <button type="button" class="filter-btn" data-filter="llm">Language models</button>
+                <button type="button" class="filter-btn" data-filter="applied">Other applied AI</button>
+              </div>
+            </div>
+
+            <div class="publication-tools js-only">
+              <p class="list-status" id="publication-status" role="status"></p>
+              <button type="button" id="publication-reset" class="text-button">Reset filters</button>
+            </div>
+            <!-- Publications List -->
+            <div class="publications-list" id="pub-list-container">
+
+              <!-- Publication 1 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="215" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">International Journal of Computational Intelligence Systems</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements</h3>
+                <p class="pub-authors">Arastu Thakur, Muskan Gupta, DK Sinha, KK Mishra, VK Venkatesan, S Guluwadi</p>
+                <p class="pub-details">Applying optimized rate reductions and stop flags on customized Convolutional Neural Networks to achieve highly reliable breast cancer diagnostic categorization.</p>
+                <div class="pub-links">
+                  <span class="tag">CNNs</span>
+                  <span class="tag">ReduceLROnPlateau</span>
+                  <span class="tag">Early Stopping</span>
+                  <span class="tag tag-citations">Citations: 215</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener" aria-label="Google Scholar record for Transformative breast Cancer diagnosis using CNNs with optimized ReduceLROnPlateau and Early stopping Enhancements">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 2 -->
+              <div class="pub-card reveal glass" id="mri-classification-paper" data-category="medical" data-citations="180" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">BMC Medical Imaging</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor</h3>
+                <p class="pub-authors">E Albalawi, Mahesh T. R., Arastu Thakur, V Vinoth Kumar, Muskan Gupta, S Bhatia Khan, A Almusharraf</p>
+                <p class="pub-details">Coordinating brain tumor classification parameters across multiple private clinic nodes using federated parameter exchanges and transfer layers.</p>
+                <div class="pub-links">
+                  <span class="tag">Federated Learning</span>
+                  <span class="tag">Transfer Learning</span>
+                  <span class="tag">Privacy AI</span>
+                  <span class="tag tag-citations">Citations: 180</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Integrated approach of federated learning with transfer learning for classification and diagnosis of brain tumor">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 3 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="132" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Frontiers in Medicine</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Oral squamous cell carcinoma detection using EfficientNet on histopathological images</h3>
+                <p class="pub-authors">E Albalawi, Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, et al.</p>
+                <p class="pub-details">Applying customized convolutional features of the EfficientNet scale-vector model to diagnose cell biopsies for squamous carcinomas.</p>
+                <div class="pub-links">
+                  <span class="tag">EfficientNet</span>
+                  <span class="tag">Histopathology</span>
+                  <span class="tag">Biopsies</span>
+                  <span class="tag tag-citations">Citations: 132</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener" aria-label="Google Scholar record for Oral squamous cell carcinoma detection using EfficientNet on histopathological images">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 4 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="87" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">BMC Medical Imaging</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Refining neural network algorithms for accurate brain tumor classification in MRI imagery</h3>
+                <p class="pub-authors">A Alshuhail, Arastu Thakur, R Chandramma, Dr. Mahesh T. R., A Almusharraf, et al.</p>
+                <p class="pub-details">Implementing optimized pooling configurations to resolve meningiomas, gliomas, and pituitary tumors from sagittal MRI scans.</p>
+                <div class="pub-links">
+                  <span class="tag">Brain MRI</span>
+                  <span class="tag">CNN Classifications</span>
+                  <span class="tag">Neural Architectures</span>
+                  <span class="tag tag-citations">Citations: 87</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining neural network algorithms for accurate brain tumor classification in MRI imagery">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 5 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="88" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Frontiers in Computational Neuroscience</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach</h3>
+                <p class="pub-authors">E Albalawi, Arastu Thakur, DR Dorai, S Bhatia Khan, Dr. Mahesh T. R., et al.</p>
+                <p class="pub-details">Applying multi-layer customized kernel mappings to detect early stage micro-tumors from clinical MRI slices.</p>
+                <div class="pub-links">
+                  <span class="tag">Custom CNN</span>
+                  <span class="tag">MRI Slices</span>
+                  <span class="tag">Early Diagnostics</span>
+                  <span class="tag tag-citations">Citations: 88</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing brain tumor classification in MRI scans with a multi-layer customized convolutional neural network approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 6 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="37" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Frontiers in Medicine</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer</h3>
+                <p class="pub-authors">M Al Moteri, Dr. Mahesh T. R., Arastu Thakur, V Vinoth Kumar, S Bhatia Khan, M Alojail</p>
+                <p class="pub-details">Implementing cyclic learning rate schedules on simplified EfficientNet architectures for mobile diagnostic setups.</p>
+                <div class="pub-links">
+                  <span class="tag">EfficientNetV2-S</span>
+                  <span class="tag">Cyclic LR</span>
+                  <span class="tag">Mobile Diagnostics</span>
+                  <span class="tag tag-citations">Citations: 37</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing accessibility for improved diagnosis with modified EfficientNetV2-S and cyclic learning rate strategy in women with disabilities and breast cancer">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 7 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="8" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">SN Computer Science</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Enhanced layer extraction for efficient plant disease classification using Efficientnet B1</h3>
+                <p class="pub-authors">Arastu Thakur, V Vivek, Dr. Mahesh T. R., KM Krishna</p>
+                <p class="pub-details">Extracting intermediate layer calculations to compress neural evaluation costs on resource-constrained agricultural edge devices.</p>
+                <div class="pub-links">
+                  <span class="tag">Edge Computing</span>
+                  <span class="tag">Plant Pathology</span>
+                  <span class="tag">EfficientNet B1</span>
+                  <span class="tag tag-citations">Citations: 8</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhanced layer extraction for efficient plant disease classification using Efficientnet B1">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 8 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="8" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">An adaptive Xception model for classification of brain tumors</h3>
+                <p class="pub-authors">Arastu Thakur, Dr. Mahesh T. R., S Bhatia Khan, S Palaiahnakote, V Vinoth Kumar, et al.</p>
+                <p class="pub-details">Designing dynamic layers over Xception models to scale depth according to MRI diagnostic complexity factors.</p>
+                <div class="pub-links">
+                  <span class="tag">Xception</span>
+                  <span class="tag">Adaptive Depth</span>
+                  <span class="tag">MRI Scans</span>
+                  <span class="tag tag-citations">Citations: 8</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener" aria-label="Google Scholar record for An adaptive Xception model for classification of brain tumors">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 9 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="6" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Computational Intelligence</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., Arastu Thakur, AK Velmurugan, S Bhatia Khan, T Reddy Gadekallu, et al.</p>
+                <p class="pub-details">Ensemble calculations evaluating soil, yield, and environment vectors with minimal computation footprint for sustainable farming recommendations.</p>
+                <div class="pub-links">
+                  <span class="tag">Sustainable AI</span>
+                  <span class="tag">Ensemble Learning</span>
+                  <span class="tag">Agritech</span>
+                  <span class="tag tag-citations">Citations: 6</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener" aria-label="Google Scholar record for AgriFusion: A Low-Carbon Sustainable Computing Approach for Precision Agriculture Through Probabilistic Ensemble Crop Recommendation">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 10 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">International Conference on Emerging Research</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Alzheimer Classification using Deep Learning and Augmentation</h3>
+                <p class="pub-authors">P Dumre, Arastu Thakur, DK Sinha</p>
+                <p class="pub-details">Applying generative augmentation filters to limited medical databases to train reliable Alzheimer CNN class selectors.</p>
+                <div class="pub-links">
+                  <span class="tag">Alzheimer Classification</span>
+                  <span class="tag">Data Augmentation</span>
+                  <span class="tag">Deep CNN</span>
+                  <span class="tag tag-citations">Citations: 5</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" aria-label="Google Scholar record for Alzheimer Classification using Deep Learning and Augmentation">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 11 -->
+              <div class="pub-card reveal glass" data-category="llm" data-citations="6" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">IEEE Transactions on Consumer Electronics</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Fine Tuned LLM With Lora-Q for Enhanced Health Literacy</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., R Sivakami, Arastu Thakur, A Shankar, F Alqahtani</p>
+                <p class="pub-details">Compressing and parameterizing large models using quantized weights to deploy local patient literacy assistants on basic mobile devices.</p>
+                <div class="pub-links">
+                  <span class="tag">QLoRA</span>
+                  <span class="tag">Fine-Tuning</span>
+                  <span class="tag">Health Literacy</span>
+                  <span class="tag tag-citations">Citations: 6</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener" aria-label="Google Scholar record for Fine Tuned LLM With Lora-Q for Enhanced Health Literacy">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 12 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="5" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification</h3>
+                <p class="pub-authors">C Venkatachalam, M Umamaheswari, P Shah, Arastu Thakur</p>
+                <p class="pub-details">Connecting structural CNN layers (VGG19) with sequential memory layers (LSTM) to evaluate sequential MRI slices as temporal streams.</p>
+                <div class="pub-links">
+                  <span class="tag">VGG19 + LSTM</span>
+                  <span class="tag">Sequential MRI</span>
+                  <span class="tag">Sequence Classification</span>
+                  <span class="tag tag-citations">Citations: 5</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener" aria-label="Google Scholar record for Revolutionizing brain tumor diagnosis: a comprehensive model integrating VGG19 and LSTM for accurate MRI classification">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 13 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="3" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">Egyptian Informatics Journal</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Refining digital security with EfficientNetV2-B2 deepfake detection techniques</h3>
+                <p class="pub-authors">GN Vivekananda, Dr. Mahesh T. R., Muskan Gupta, Arastu Thakur, A Sayal</p>
+                <p class="pub-details">Isolating micro-artifacts and compression inconsistencies in deepfake video faces using EfficientNetV2 convolution layers.</p>
+                <div class="pub-links">
+                  <span class="tag">Deepfake Detection</span>
+                  <span class="tag">EfficientNetV2</span>
+                  <span class="tag">Digital Trust</span>
+                  <span class="tag tag-citations">Citations: 3</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener" aria-label="Google Scholar record for Refining digital security with EfficientNetV2-B2 deepfake detection techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 14 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="1" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Emerging Research in Computational Science</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques</h3>
+                <p class="pub-authors">K Vanitha, Dr. Mahesh T. R., AA Thahaseen, B Manivannan, K Anitha, Arastu Thakur</p>
+                <p class="pub-details">Improving CNN training diversity through rotation, scaling, and contrast transformations on standard MRI dataset nodes.</p>
+                <div class="pub-links">
+                  <span class="tag">EfficientNetB3</span>
+                  <span class="tag">Data Augmentation</span>
+                  <span class="tag">MRI Accuracy</span>
+                  <span class="tag tag-citations">Citations: 1</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing MRI-Based Brain Tumor Classification Accuracy through EfficientNetB3 and Advanced Image Data Augmentation Techniques">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 15 -->
+              <div class="pub-card reveal glass" data-category="applied" data-citations="0" data-year="2025">
+                <div class="pub-header">
+                  <span class="pub-venue">Human-Centric Computing and Information Sciences</span>
+                  <span class="pub-year">2025</span>
+                </div>
+                <h3 class="pub-title">Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., S Bhatia Khan, Arastu Thakur, M Alojail, T Reddy Gadekallu, Z Zhu</p>
+                <p class="pub-details">Evaluating multimodal sensors (accelerometers, gyroscopes) on edge IoT devices using multi-stage neural classifiers.</p>
+                <div class="pub-links">
+                  <span class="tag">IoT Sensors</span>
+                  <span class="tag">Multimodal AI</span>
+                  <span class="tag">Edge Recognition</span>
+                  <span class="tag tag-citations">Citations: 0</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Wearable Activity Recognition through Intelligent IoT for Digital Transformation Using Multimodal Analysis">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+              <!-- Publication 16 -->
+              <div class="pub-card reveal glass" data-category="medical" data-citations="0" data-year="2024">
+                <div class="pub-header">
+                  <span class="pub-venue">Emerging Research in Computational Science</span>
+                  <span class="pub-year">2024</span>
+                </div>
+                <h3 class="pub-title">Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach</h3>
+                <p class="pub-authors">Dr. Mahesh T. R., P Shenbagavalli, T Mohanraj, P Amala, K Anitha, Arastu Thakur</p>
+                <p class="pub-details">Deploying combined residual inception blocks to identify tissue anomalies from cellular slide scans.</p>
+                <div class="pub-links">
+                  <span class="tag">InceptionResNetV2</span>
+                  <span class="tag">Histopathology</span>
+                  <span class="tag">Deep Classifiers</span>
+                  <span class="tag tag-citations">Citations: 0</span>
+                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=x01czgsAAAAJ&amp;citation_for_view=x01czgsAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener" aria-label="Google Scholar record for Enhancing Histopathological Image Classification through InceptionResNetV2: A Deep Learning Approach">Scholar record <span aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+
+            </div>
+            <button type="button" class="list-toggle js-only" id="publication-toggle" aria-controls="pub-list-container" aria-expanded="false" hidden>Show all publications</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1834,6 +1887,7 @@ inspection.<span class="code-fn">apply</span>(settings)
   </div>
 
   <!-- Scripts -->
-  <script src="./script.js?v=5.0.0"></script>
+  <script src="./script.js?v=6.0.0"></script>
+  <script src="./portfolio-demos.js?v=1.0.0" defer></script>
 </body>
 </html>
