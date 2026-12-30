@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------
  * script.js
  * Interactive scripts for Arastu Thakur's Data Science Portfolio
- * Includes: Counters, Project, Publication & Certificate Filters,
+ * Includes: Project, Publication & Certificate Filters,
  *           and Precision Data Reticle Cursor
  * ------------------------------------------------------------- */
 
@@ -49,61 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
     update();
   }
 
-  // --- HERO DATA SCIENCE STUDIO TABS & RE-RUN ---
-  const studioTabs = document.querySelectorAll('[data-studio-tab]');
-  const studioPanels = document.querySelectorAll('[data-studio-panel]');
-  const studioRerunBtn = document.getElementById('studio-rerun-btn');
-  const studioLogOutput = document.getElementById('studio-log-output');
-
-  if (studioTabs.length && studioPanels.length) {
-    const activateStudioTab = (tabName) => {
-      studioTabs.forEach(t => {
-        const isTarget = t.getAttribute('data-studio-tab') === tabName;
-        t.classList.toggle('active', isTarget);
-        t.setAttribute('aria-selected', String(isTarget));
-        t.tabIndex = isTarget ? 0 : -1;
-      });
-      studioPanels.forEach(panel => {
-        const selected = panel.dataset.studioPanel === tabName;
-        panel.classList.toggle('active', selected);
-        panel.hidden = !selected;
-      });
-    };
-
-    studioTabs.forEach((tab, index) => {
-      tab.addEventListener('keydown', event => {
-        const lastIndex = studioTabs.length - 1;
-        const destinations = {
-          ArrowRight: index === lastIndex ? 0 : index + 1,
-          ArrowLeft: index === 0 ? lastIndex : index - 1,
-          Home: 0,
-          End: lastIndex
-        };
-        const nextTab = studioTabs[destinations[event.key]];
-        if (!nextTab) return;
-        event.preventDefault();
-        activateStudioTab(nextTab.dataset.studioTab);
-        nextTab.focus();
-      });
-      tab.addEventListener('click', () => {
-        activateStudioTab(tab.getAttribute('data-studio-tab'));
-      });
-    });
-
-    if (studioRerunBtn && studioLogOutput) {
-      studioRerunBtn.addEventListener('click', () => {
-        activateStudioTab('pipeline');
-        studioLogOutput.textContent = '>> Comparing defect embeddings with historical examples...';
-        studioLogOutput.style.animation = 'none';
-        void studioLogOutput.offsetWidth;
-        studioLogOutput.style.animation = '';
-        setTimeout(() => {
-          studioLogOutput.textContent = '>> Tuning: 30 to 6 minutes (80% less time)';
-        }, 520);
-      });
-    }
-  }
-
   // --- MOBILE NAV TOGGLE ---
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const navLinksList = document.getElementById('nav-links');
@@ -134,26 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenuBtn.focus();
       }
     });
-  }
-
-  const metricsGrid = document.querySelector('.metrics-grid');
-  if (metricsGrid && 'IntersectionObserver' in window) {
-    const statNumbers = metricsGrid.querySelectorAll('.metric-number');
-    const statsObserver = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
-      statsObserver.disconnect();
-      if (!motionAllowed()) return;
-      const start = performance.now();
-      const tick = now => {
-        const progress = motionAllowed() ? Math.min(1, (now - start) / 680) : 1;
-        statNumbers.forEach(stat => {
-          stat.textContent = Math.round(Number(stat.dataset.target) * progress);
-        });
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.15 });
-    statsObserver.observe(metricsGrid);
   }
 
   function setupCollection({ filters, cards, status, toggle, noun, limit, matches, attach }) {

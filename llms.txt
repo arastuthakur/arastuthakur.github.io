@@ -1,6 +1,6 @@
 # Arastu Thakur
 
-> Machine learning engineer and data scientist at Intel Corporation with 2+ years of experience, including a graduate internship. Builds production ML models, computer vision pipelines, LLM-powered RAG systems, and engineering automation. Deployed 15+ production models and cut inspection tuning from 30 to 6 minutes.
+> Data scientist at Intel with experience in computer vision, retrieval, and engineering validation. My research focuses on medical imaging, and I build open-source developer tools.
 
 ## Personal Information
 - **Name**: Arastu Thakur
@@ -19,23 +19,22 @@
 - **GeeksforGeeks**: https://www.geeksforgeeks.org/profile/arustuthakur
 
 ## Summary of Qualifications
-- **Industry Experience**: Wafer inspection, DINOv3 embeddings, nearest-neighbor retrieval, computer vision, Apache Airflow, and AI-assisted engineering validation. Up to 96% production classification accuracy and 85% to 95% defect recall.
+- **Industry Experience**: Computer vision, image similarity, data workflows, and engineering validation.
 - **Academic Credentials**: Bachelor of Technology in Computer Science from Jain (Deemed-to-be) University (Sep 2021 – May 2025). Graduated as **Gold Medalist with a 9.757/10 CGPA**.
 - **Scholarship & Honors**: Full-tuition Study in India Scholarship (Top 5% of 10,000+ applicants), 1st Runner-Up at JAIN x Honeywell Hackathon 2024.
 - **Academic Research**: 15 research publications across applied machine learning and medical imaging according to the December 2026 resume. Google Scholar reported 781 citations, an h-index of 8, and an i10-index of 6 on December 30, 2026.
 
 ## Professional Experience
 ### Intel Corporation — Data Scientist (Jun 2025 – Present) | Bengaluru, India
-- Built an agentic inspection system that retrieves similar examples from about one million historical defect images using DINOv3 embeddings. It reduced tuning from 30 to 6 minutes and reduced false positives by up to 95% in targeted cases.
-- Deployed 15+ production models (VAEs, ViTs, and CNNs) and image-processing pipelines. Achieved up to 96% production classification accuracy and improved defect recall from 85% to 95%.
-- Orchestrated six Apache Airflow DAGs and contributed to a SQL analytics system serving 20+ users and processing 1M+ rows and 1,000+ queries daily.
+- Contribute to computer vision and image-processing work for semiconductor inspection.
+- Work on image similarity and defect classification to support inspection analysis.
+- Support data pipelines and reporting for engineering teams.
 
 ### Intel Corporation — Graduate Technical Intern (Jul 2024 – Jun 2025) | Bengaluru, India
-- Deployed LangChain retrieval with embeddings and vector search to map code changes to validation tests, reducing validation time by 30% and infrastructure use by about 20% for 40+ engineers.
-- Automated recurring validation tasks, developed AI-assisted debugging tools, and migrated and optimized 1,200+ validation test cases.
+- Contributed to a retrieval workflow that helped identify relevant validation tests for code changes.
+- Helped automate recurring validation tasks and supported debugging and test maintenance.
 
 ## Key Projects
-- **Ever Ready to Release (Intel Internal)**: Architected and deployed an LLM-powered retrieval workflow using LangChain to map code changes with relevant validation test cases, reducing validation time by 30% and infrastructure usage by ~20%. Tech: Python, LangChain, LLMs, Vector Databases, C++, MLflow.
 - **Skilly**: Offline codebase analyzer for 50+ languages and formats with dependency and capability maps, change-impact tracing, cycle detection, and six live MCP tools. Version 2.1.0 on PyPI. https://github.com/arastuthakur/skilly | https://pypi.org/project/skilly-ai/ | https://www.npmjs.com/package/skilly-ai
 - **Just Rust It**: Offline code migration engine that analyzes Python, C, C++, Java, and Go, generates Rust in dependency order, tracks unresolved constructs, and validates with Cargo. Version 1.1.0 on PyPI. https://github.com/arastuthakur/JustRustIT | https://pypi.org/project/just-rust-it/ | https://www.npmjs.com/package/just-rust-it
 - **Aumbry**: Offline notes and expense tracking for Android and Windows, with password-protected vaults and encrypted backups. https://github.com/arastuthakur/aumbry
