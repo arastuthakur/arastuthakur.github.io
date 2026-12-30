@@ -6,19 +6,47 @@
  * ------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.documentElement.classList.add('js-anim');
+  const root = document.documentElement;
+  root.classList.add('js');
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionToggle = document.getElementById('motion-toggle');
+  const motionUpdates = new EventTarget();
+  let motionPaused = false;
 
-  // --- SCROLL PROGRESS BAR ---
-  const scrollProgress = document.getElementById('scroll-progress');
-  if (scrollProgress) {
-    const updateScrollProgress = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      scrollProgress.style.width = `${pct}%`;
+  const motionAllowed = () => !motionPreference.matches && !motionPaused;
+
+  function updateMotion() {
+    root.classList.toggle('motion-paused', !motionAllowed());
+    if (motionToggle) {
+      const label = motionPaused ? 'Resume motion' : 'Pause motion';
+      motionToggle.hidden = motionPreference.matches;
+      motionToggle.setAttribute('aria-label', label);
+      motionToggle.title = label;
+    }
+    motionUpdates.dispatchEvent(new Event('change'));
+  }
+
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => {
+      motionPaused = !motionPaused;
+      updateMotion();
+    });
+    motionPreference.addEventListener('change', updateMotion);
+    updateMotion();
+  }
+
+  function renderWithMotion(render) {
+    let frame;
+    const step = () => {
+      render();
+      frame = requestAnimationFrame(step);
     };
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    updateScrollProgress();
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (motionAllowed()) frame = requestAnimationFrame(step);
+    };
+    motionUpdates.addEventListener('change', update);
+    update();
   }
 
   // --- HERO DATA SCIENCE STUDIO TABS & RE-RUN ---
@@ -32,14 +60,31 @@ document.addEventListener('DOMContentLoaded', () => {
       studioTabs.forEach(t => {
         const isTarget = t.getAttribute('data-studio-tab') === tabName;
         t.classList.toggle('active', isTarget);
-        t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        t.setAttribute('aria-selected', String(isTarget));
+        t.tabIndex = isTarget ? 0 : -1;
       });
-      studioPanels.forEach(p => {
-        p.classList.toggle('active', p.getAttribute('data-studio-panel') === tabName);
+      studioPanels.forEach(panel => {
+        const selected = panel.dataset.studioPanel === tabName;
+        panel.classList.toggle('active', selected);
+        panel.hidden = !selected;
       });
     };
 
-    studioTabs.forEach(tab => {
+    studioTabs.forEach((tab, index) => {
+      tab.addEventListener('keydown', event => {
+        const lastIndex = studioTabs.length - 1;
+        const destinations = {
+          ArrowRight: index === lastIndex ? 0 : index + 1,
+          ArrowLeft: index === 0 ? lastIndex : index - 1,
+          Home: 0,
+          End: lastIndex
+        };
+        const nextTab = studioTabs[destinations[event.key]];
+        if (!nextTab) return;
+        event.preventDefault();
+        activateStudioTab(nextTab.dataset.studioTab);
+        nextTab.focus();
+      });
       tab.addEventListener('click', () => {
         activateStudioTab(tab.getAttribute('data-studio-tab'));
       });
@@ -48,12 +93,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (studioRerunBtn && studioLogOutput) {
       studioRerunBtn.addEventListener('click', () => {
         activateStudioTab('pipeline');
-        studioLogOutput.textContent = '>> Running DefectViT & VAEAnomaly benchmark on intel_defect_prod...';
+        studioLogOutput.textContent = '>> Comparing defect embeddings with historical examples...';
         studioLogOutput.style.animation = 'none';
         void studioLogOutput.offsetWidth;
         studioLogOutput.style.animation = '';
         setTimeout(() => {
-          studioLogOutput.textContent = '>> Acc: 96.0% (~94% val) | Inference: 172m → 6m [PROD]';
+          studioLogOutput.textContent = '>> Tuning: 30 to 6 minutes (80% less time)';
         }, 520);
       });
     }
@@ -65,134 +110,112 @@ document.addEventListener('DOMContentLoaded', () => {
   const navItems = document.querySelectorAll('.nav-item');
 
   if (mobileMenuBtn && navLinksList) {
+    const setMenuOpen = (open) => {
+      navLinksList.classList.toggle('mobile-active', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    };
+
     mobileMenuBtn.addEventListener('click', () => {
-      navLinksList.classList.toggle('mobile-active');
-      mobileMenuBtn.classList.toggle('active');
+      setMenuOpen(mobileMenuBtn.getAttribute('aria-expanded') === 'false');
     });
 
-    // Close mobile menu when a link is clicked
     navItems.forEach(item => {
       item.addEventListener('click', () => {
-        navLinksList.classList.remove('mobile-active');
-        mobileMenuBtn.classList.remove('active');
+        if (mobileMenuBtn.getAttribute('aria-expanded') !== 'true') return;
+        setMenuOpen(false);
+        document.querySelector(item.hash)?.focus({ preventScroll: true });
       });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        mobileMenuBtn.focus();
+      }
     });
   }
 
-
-  // --- TYPEWRITER EFFECT ---
   const typewriterText = document.getElementById('typewriter-text');
-  const phrases = [
-    'Data Scientist & AI/ML Engineer at Intel',
-    '15+ Production DL Models (VAEs & ViTs)',
-    'Apache Airflow ETL & MLOps Pipelines',
-    '15 Publications | 750+ Citations'
-  ];
-  let phraseIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let typeSpeed = 100;
-
-  function type() {
-    const currentPhrase = phrases[phraseIdx];
-    
-    if (isDeleting) {
-      typewriterText.textContent = currentPhrase.substring(0, charIdx - 1);
-      charIdx--;
-      typeSpeed = 40;
-    } else {
-      typewriterText.textContent = currentPhrase.substring(0, charIdx + 1);
-      charIdx++;
-      typeSpeed = 100;
-    }
-
-    if (!isDeleting && charIdx === currentPhrase.length) {
-      typeSpeed = 2000;
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      phraseIdx = (phraseIdx + 1) % phrases.length;
-      typeSpeed = 400;
-    }
-
-    setTimeout(type, typeSpeed);
-  }
-
   if (typewriterText) {
-    type();
+    const phrases = [
+      typewriterText.textContent,
+      'Wafer Inspection with DINOv3',
+      'Apache Airflow ETL & MLOps Pipelines',
+      '781 Citations on Google Scholar'
+    ];
+    let phraseIndex = 0;
+    let characterIndex = phrases[0].length;
+    let deleting = true;
+    let typeTimer;
+
+    function type() {
+      const phrase = phrases[phraseIndex];
+      characterIndex += deleting ? -1 : 1;
+      typewriterText.textContent = phrase.slice(0, characterIndex);
+      let delay = deleting ? 36 : 68;
+
+      if (!deleting && characterIndex === phrase.length) {
+        deleting = true;
+        delay = 2400;
+      } else if (deleting && characterIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 220;
+      }
+      typeTimer = setTimeout(type, delay);
+    }
+
+    function updateTypewriter() {
+      clearTimeout(typeTimer);
+      phraseIndex = 0;
+      characterIndex = phrases[0].length;
+      deleting = true;
+      typewriterText.textContent = phrases[0];
+      if (motionAllowed()) typeTimer = setTimeout(type, 4000);
+    }
+
+    motionUpdates.addEventListener('change', updateTypewriter);
+    updateTypewriter();
   }
 
-
-  // --- ANIMATED COUNTERS FOR STATS ---
-  const statNumbers = document.querySelectorAll('.metric-number');
-  const statsSection = document.getElementById('about');
-
-  const animateStats = () => {
-    statNumbers.forEach(stat => {
-      const target = +stat.getAttribute('data-target');
-      const speed = target / 40; 
-      
-      const updateCount = () => {
-        const current = +stat.innerText;
-        if (current < target) {
-          stat.innerText = Math.ceil(current + speed);
-          setTimeout(updateCount, 25);
-        } else {
-          stat.innerText = target;
-        }
+  const metricsGrid = document.querySelector('.metrics-grid');
+  if (metricsGrid && 'IntersectionObserver' in window) {
+    const statNumbers = metricsGrid.querySelectorAll('.metric-number');
+    const statsObserver = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      statsObserver.disconnect();
+      if (!motionAllowed()) return;
+      const start = performance.now();
+      const tick = now => {
+        const progress = motionAllowed() ? Math.min(1, (now - start) / 680) : 1;
+        statNumbers.forEach(stat => {
+          stat.textContent = Math.round(Number(stat.dataset.target) * progress);
+        });
+        if (progress < 1) requestAnimationFrame(tick);
       };
-      
-      updateCount();
-    });
-  };
-
-  if (statsSection) {
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateStats();
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-
-    observer.observe(statsSection);
+      requestAnimationFrame(tick);
+    }, { threshold: 0.15 });
+    statsObserver.observe(metricsGrid);
   }
-
 
   // --- PROJECT FILTER LOGIC ---
   const projFilterBtns = document.querySelectorAll('.project-filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
-  function filterProjects(activeFilter) {
-    projectCards.forEach(card => {
-      const category = card.getAttribute('data-proj-category');
-      
-      if (activeFilter === 'all' || category === activeFilter) {
-        card.style.display = 'flex';
-        setTimeout(() => {
-          card.style.opacity = '1';
-          card.style.transform = 'translateY(0)';
-        }, 10);
-      } else {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(10px)';
-        setTimeout(() => {
-          card.style.display = 'none';
-        }, 250);
-      }
-    });
-  }
-
   projFilterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      projFilterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const activeFilter = btn.getAttribute('data-proj-filter');
-      filterProjects(activeFilter);
+      projFilterBtns.forEach(filter => {
+        filter.classList.toggle('active', filter === btn);
+        filter.setAttribute('aria-pressed', String(filter === btn));
+      });
+      const category = btn.dataset.projFilter;
+      projectCards.forEach(card => {
+        card.hidden = category !== 'all' && card.dataset.projCategory !== category;
+      });
     });
   });
-
 
   // --- CERTIFICATIONS HUB RENDERING LOGIC (SIMPLIFIED CURRICULUM LEDGER) ---
   const certTabBtns = document.querySelectorAll('.cert-tab-btn');
@@ -206,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
       completedDate: 'October 21, 2024',
       duration: '7 courses',
       courseCount: '7 courses',
-      certificateUrl: 'https://coursera.org/verify/specialization/NYLN4DFH49A2',
+      certificateUrl: 'https://www.coursera.org/account/accomplishments/specialization/NYLN4DFH49A2',
       description: 'Learners developed practical skills for AI and NLP engineer roles, including tokenization, data loaders, transformers, attention mechanisms, prompt engineering, GPT, BERT, PyTorch, Hugging Face Transformers, RAG applications, and LangChain document loaders.',
       skills: ['7 Courses', 'Generative AI Architectures', 'LLMs', 'Prompt Engineering', 'PyTorch', 'Hugging Face Transformers', 'RAG Applications', 'LangChain'],
       courseHighlights: [
@@ -225,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
       completedDate: 'October 20, 2024',
       duration: '4 courses',
       courseCount: '4 courses',
-      certificateUrl: 'https://coursera.org/verify/specialization/HK87TXCQG8ON',
+      certificateUrl: 'https://www.coursera.org/account/accomplishments/specialization/HK87TXCQG8ON',
       description: 'This specialization builds a strong foundation in Python fundamentals, MLOps principles, data management, and production deployment. It includes hands-on work with Amazon SageMaker, AWS, Azure, MLflow, and Hugging Face for end-to-end ML solutions, pipelines, APIs, and ONNX-based container exports.',
       skills: ['4 Courses', 'Python Essentials for MLOps', 'Amazon SageMaker', 'Azure ML', 'MLflow', 'Hugging Face', 'Production ML', 'ONNX'],
       courseHighlights: [
@@ -241,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
       completedDate: 'October 21, 2024',
       duration: '4 courses',
       courseCount: '4 courses',
-      certificateUrl: 'https://coursera.org/verify/specialization/R7NAWDY144XA',
+      certificateUrl: 'https://www.coursera.org/account/accomplishments/specialization/R7NAWDY144XA',
       description: 'This certificate focuses on core DevOps principles and modern software delivery, including Git and GitHub workflows, Maven and Jenkins automation, Docker and Kubernetes containerization, and infrastructure management with Ansible, Prometheus, and Grafana.',
       skills: ['4 Courses', 'Git and GitHub', 'Maven', 'Jenkins', 'Docker', 'Kubernetes', 'Ansible', 'Prometheus & Grafana'],
       courseHighlights: [
@@ -305,9 +328,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Bind Tab clicks
   certTabBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      certTabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      certTabBtns.forEach(tab => {
+        tab.classList.toggle('active', tab === btn);
+        tab.setAttribute('aria-pressed', String(tab === btn));
+      });
       const activeTabId = btn.getAttribute('data-cert-tab');
       renderCertification(activeTabId);
     });
@@ -364,15 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const matchesSearch = title.includes(query) || authors.includes(query) || details.includes(query) || venue.includes(query);
       const matchesCategory = activeFilter === 'all' || category === activeFilter;
 
-      if (matchesSearch && matchesCategory) {
-        card.style.display = 'block';
-        setTimeout(() => {
-          card.style.opacity = '1';
-        }, 10);
-      } else {
-        card.style.display = 'none';
-        card.style.opacity = '0';
-      }
+      card.hidden = !matchesSearch || !matchesCategory;
     });
   }
 
@@ -385,50 +403,55 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   filterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(filter => {
+        filter.classList.toggle('active', filter === btn);
+        filter.setAttribute('aria-pressed', String(filter === btn));
+      });
       filterAndSortPublications();
     });
   });
 
 
-  // --- SMOOTH SCROLL FOR NAV LINKS ---
-  navItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = item.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
-      if (targetSection) {
-        window.scrollTo({
-          top: targetSection.offsetTop - 80,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
+  // Update the reading progress and current chapter together.
+  const progressBar = document.getElementById('scroll-progress');
+  if (progressBar) {
+    const chapters = Array.from(document.querySelectorAll('main > .chapter'));
+    const siteHeader = document.querySelector('.site-header');
+    let pending = false;
+    let currentChapter;
 
+    function updateReadingPosition() {
+      pending = false;
+      const scrollRange = Math.max(1, root.scrollHeight - window.innerHeight);
+      root.style.setProperty('--reading-progress', Math.max(0, Math.min(1, window.scrollY / scrollRange)));
+      const readingLine = siteHeader.offsetHeight + 32;
+      const current = chapters.findLast(chapter => chapter.getBoundingClientRect().top <= readingLine) || chapters[0];
+      if (current === currentChapter) return;
 
-  // --- SCROLLSPY NAV ACTIVE LINKS ---
-  const sections = document.querySelectorAll('section');
-  
-  function scrollspy() {
-    let scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
-    
-    sections.forEach(section => {
-      if (scrollPos >= section.offsetTop - 200 && scrollPos < section.offsetTop + section.offsetHeight - 200) {
-        const currentId = section.getAttribute('id');
-        navItems.forEach(item => {
-          item.classList.remove('active');
-          if (item.getAttribute('href') === `#${currentId}`) {
-            item.classList.add('active');
-          }
-        });
-      }
-    });
+      currentChapter = current;
+      navItems.forEach(item => {
+        const active = item.hash === '#' + current.id;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'location');
+        else item.removeAttribute('aria-current');
+      });
+    }
+
+    function scheduleReadingUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateReadingPosition);
+    }
+
+    window.addEventListener('scroll', scheduleReadingUpdate, { passive: true });
+    window.addEventListener('resize', scheduleReadingUpdate);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(scheduleReadingUpdate).observe(document.querySelector('main'));
+    }
+    updateReadingPosition();
   }
-
-  window.addEventListener('scroll', scrollspy);
 
   // Trigger initial sort (by Citations by default)
   if (pubListContainer) {
@@ -440,48 +463,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const openResumeModalBtn = document.getElementById('open-resume-modal-btn');
   const closeResumeModalBtn = document.getElementById('close-resume-modal-btn');
 
-  function openResumeModal() {
-    if (!resumeModal) return;
-    resumeModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    if (openResumeModalBtn) openResumeModalBtn.setAttribute('aria-expanded', 'true');
-  }
+  if (resumeModal && openResumeModalBtn && closeResumeModalBtn) {
+    const pageElements = document.querySelectorAll('.site-header, main, footer');
 
-  function closeResumeModal() {
-    if (!resumeModal) return;
-    resumeModal.classList.remove('open');
-    document.body.style.overflow = '';
-    if (openResumeModalBtn) openResumeModalBtn.setAttribute('aria-expanded', 'false');
-  }
+    function setResumeModal(open) {
+      resumeModal.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      openResumeModalBtn.setAttribute('aria-expanded', String(open));
+      pageElements.forEach(element => { element.inert = open; });
+      (open ? closeResumeModalBtn : openResumeModalBtn).focus({ preventScroll: true });
+    }
 
-  if (openResumeModalBtn) {
-    openResumeModalBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openResumeModal();
+    openResumeModalBtn.addEventListener('click', () => setResumeModal(true));
+    closeResumeModalBtn.addEventListener('click', () => setResumeModal(false));
+    resumeModal.addEventListener('click', event => {
+      if (event.target === resumeModal) setResumeModal(false);
     });
-  }
 
-  if (closeResumeModalBtn) {
-    closeResumeModalBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      closeResumeModal();
-    });
-  }
-
-  if (resumeModal) {
-    // Close when clicking backdrop
-    resumeModal.addEventListener('click', (e) => {
-      if (e.target === resumeModal) {
-        closeResumeModal();
+    resumeModal.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setResumeModal(false);
+      if (event.key !== 'Tab') return;
+      const focusable = resumeModal.querySelectorAll('button, a[href]');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
   }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && resumeModal && resumeModal.classList.contains('open')) {
-      closeResumeModal();
-    }
-  });
 
   // --- TOAST NOTIFICATIONS & COPY TO CLIPBOARD ---
   let toastTimeout;
@@ -528,9 +541,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- PRECISION DATA RETICLE CURSOR ---
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (isFinePointer && !prefersReducedMotion) {
+  if (isFinePointer) {
     const cursorDot = document.createElement('div');
     cursorDot.className = 'ds-cursor-dot cursor-hidden';
     cursorDot.setAttribute('aria-hidden', 'true');
@@ -550,7 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const MAX_PULSES = 6;
 
     const spawnNodePulse = (x, y) => {
-      if (activePulses >= MAX_PULSES) return;
+      if (!motionAllowed() || activePulses >= MAX_PULSES) return;
       activePulses++;
       const pulse = document.createElement('div');
       pulse.className = 'ds-click-pulse';
@@ -617,10 +629,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ringY += (mouseY - ringY) * 0.18;
         cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       }
-      requestAnimationFrame(renderCursor);
     };
 
-    requestAnimationFrame(renderCursor);
+    renderWithMotion(renderCursor);
   }
 
   // --- PUBLICATIONS CITATION BREAKDOWN BAR ---
@@ -658,51 +669,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- SCROLL-TRIGGERED SKILL BARS & REVEAL ANIMATIONS ---
-  const skillFills = document.querySelectorAll('.skill-bar-fill');
-  if (skillFills.length) {
-    skillFills.forEach(bar => {
-      const target = bar.style.width || '0%';
-      bar.setAttribute('data-target-width', target);
-      bar.style.width = '0%';
-    });
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) {
-      const skillObs = new IntersectionObserver((entries, obs) => {
+  // Older browsers use the same readable reveal with an intersection observer.
+  if ('IntersectionObserver' in window && !CSS.supports('animation-timeline: view()')) {
+    const revealTargets = document.querySelectorAll('.reveal');
+    if (revealTargets.length) {
+      root.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            skillFills.forEach((bar, idx) => {
-              setTimeout(() => {
-                bar.style.width = bar.getAttribute('data-target-width');
-              }, idx * 45);
-            });
-            obs.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.15 });
-      skillObs.observe(skillsSection);
+      }, { threshold: 0.08 });
+      revealTargets.forEach(element => revealObserver.observe(element));
     }
   }
 
-  const revealTargets = document.querySelectorAll(
-    '.metric-card, .about-bio, .about-academic, .timeline-item, .project-card, .skills-card, .resume-hub-card, .contact-info-panel, .contact-form-panel'
-  );
-  if (revealTargets.length && !prefersReducedMotion) {
-    revealTargets.forEach(el => el.classList.add('reveal-item'));
-    const revealObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-    revealTargets.forEach(el => revealObs.observe(el));
-  }
-
   // --- CARD SPOTLIGHT TRACKING ---
-  if (isFinePointer && !prefersReducedMotion) {
+  if (isFinePointer) {
     document.addEventListener('mousemove', (e) => {
+      if (!motionAllowed()) return;
       const card = e.target.closest('.glass');
       if (!card) return;
       const rect = card.getBoundingClientRect();
@@ -713,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- NEURAL DATA MESH BACKGROUND CANVAS ---
   const neuralCanvas = document.getElementById('neural-bg');
-  if (neuralCanvas && !prefersReducedMotion) {
+  if (neuralCanvas) {
     const ctx = neuralCanvas.getContext('2d');
     if (ctx) {
       let width = 0;
@@ -737,7 +723,7 @@ document.addEventListener('DOMContentLoaded', () => {
           vx: (Math.random() - 0.5) * 0.35,
           vy: (Math.random() - 0.5) * 0.35,
           r: (idx % 3 === 0) ? 2.1 : 1.4,
-          hue: idx % 2 === 0 ? '121, 192, 255' : '210, 166, 255'
+          hue: idx % 2 === 0 ? '233, 69, 96' : '243, 156, 18'
         }));
       };
 
@@ -783,7 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
               const dist = Math.hypot(dx, dy);
               if (dist < maxDist) {
                 const alpha = (1 - dist / maxDist) * 0.18;
-                ctx.strokeStyle = `rgba(121, 192, 255, ${alpha.toFixed(3)})`;
+                ctx.strokeStyle = `rgba(233, 69, 96, ${alpha.toFixed(3)})`;
                 ctx.lineWidth = 0.8;
                 ctx.beginPath();
                 ctx.moveTo(n.x, n.y);
@@ -794,7 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (pdist < 180) {
               const pAlpha = (1 - pdist / 180) * 0.35;
-              ctx.strokeStyle = `rgba(210, 166, 255, ${pAlpha.toFixed(3)})`;
+              ctx.strokeStyle = `rgba(243, 156, 18, ${pAlpha.toFixed(3)})`;
               ctx.lineWidth = 0.9;
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
@@ -808,10 +794,9 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.fill();
           }
         }
-        requestAnimationFrame(drawMesh);
       };
 
-      requestAnimationFrame(drawMesh);
+      renderWithMotion(drawMesh);
     }
   }
 

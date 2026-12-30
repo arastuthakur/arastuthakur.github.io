@@ -1,5 +1,5 @@
 # Robots.txt for Arastu Thakur's Portfolio & Research Node
-# https://arastuthakur.com.np and https://arastuthakur.github.io
+# https://arastuthakur.com.np
 
 User-agent: *
 Allow: /
@@ -14,7 +14,6 @@ Allow: /llms.txt
 Crawl-delay: 1
 
 # Sitemaps
-Sitemap: https://arastuthakur.github.io/sitemap.xml
 Sitemap: https://arastuthakur.com.np/sitemap.xml
 
 # LLM & AI Agents documentation
