@@ -81,3 +81,29 @@ if (mriComparison) {
     noise.hidden = divider.hidden = controls.hidden = false;
   }
 }
+
+const impactDemo = document.getElementById('skilly-impact');
+
+if (impactDemo) {
+  const files = Array.from(impactDemo.querySelectorAll('[data-impact-file]'));
+  const result = impactDemo.querySelector('#dependency-result');
+  const formatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+
+  function selectFile(selected, index) {
+    const affected = files.slice(0, index).reverse().map(file => file.dataset.impactFile);
+    files.forEach((file, position) => {
+      file.setAttribute('aria-pressed', String(file === selected));
+      file.classList.toggle('dependency-affected', position < index);
+    });
+    result.textContent = affected.length
+      ? `Changing ${selected.dataset.impactFile} can affect ${formatter.format(affected)}.`
+      : `No other file depends on ${selected.dataset.impactFile} in this example.`;
+  }
+
+  impactDemo.querySelector('#dependency-label').textContent = 'Select a file to see what depends on it';
+  files.forEach((file, index) => {
+    file.disabled = false;
+    file.addEventListener('click', () => selectFile(file, index));
+  });
+  selectFile(files.at(-1), files.length - 1);
+}

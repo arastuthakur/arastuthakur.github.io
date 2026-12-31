@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Compare a job description with Arastu Thakur’s research, software, and engineering experience using a source-backed prompt.">
+  <link rel="canonical" href="https://arastuthakur.com.np/role-fit.html">
+  <title>Evaluate role fit | Arastu Thakur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=8.2.0">
+  <script src="./role-fit.js" defer></script>
+</head>
+<body class="role-fit-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="./" class="logo"><span class="logo-monogram" aria-hidden="true">AT</span>Arastu Thakur</a>
+      <a href="./resume.html" class="nav-item">Résumé <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </header>
+  <main class="role-fit-main container" id="main-content">
+    <div class="chapter-heading">
+      <h1 class="section-title">Evaluate role fit</h1>
+      <p class="section-desc">Paste a job description to prepare a prompt for your AI assistant. It includes my experience, research, and projects with sources, and asks for a candid assessment of the match and gaps.</p>
+    </div>
+    <div class="role-fit-layout">
+      <section class="role-fit-panel" aria-labelledby="job-heading">
+        <h2 id="job-heading">Job description</h2>
+        <noscript><p>Use the Markdown brief in your AI assistant and paste the job description there.</p></noscript>
+        <form id="role-fit-form" hidden>
+          <label for="job-description" class="sr-only">Job description</label>
+          <textarea id="job-description" rows="11" required placeholder="Paste responsibilities, required skills, and preferred qualifications"></textarea>
+          <div class="role-fit-actions">
+            <button type="submit" class="btn btn-primary">Prepare AI prompt <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <p class="role-fit-status" id="role-fit-status" role="status">Your job description stays in this browser until you share the prompt.</p>
+        </form>
+      </section>
+      <aside class="role-fit-panel role-fit-reference" aria-labelledby="brief-heading">
+        <h2 id="brief-heading">Hiring brief</h2>
+        <p>Use the Markdown directly with any LLM. Attach the file or paste its contents, then provide the job description in the same chat.</p>
+        <a href="./hiring-brief.md" download class="btn btn-outline">Download Markdown <span aria-hidden="true">&darr;</span></a>
+      </aside>
+    </div>
+    <section class="role-fit-panel role-fit-output" id="role-fit-output" aria-labelledby="prompt-heading" hidden>
+      <h2 id="prompt-heading">Prompt for your AI assistant</h2>
+      <p>Copy the prompt and paste it into your preferred assistant to get the assessment.</p>
+      <textarea id="role-fit-prompt" rows="8" aria-label="Prepared AI prompt" readonly></textarea>
+      <div class="role-fit-actions">
+        <button type="button" id="role-fit-copy" class="btn btn-primary">Copy prompt</button>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn btn-outline">Open ChatGPT <span aria-hidden="true">&nearr;</span></a>
+      </div>
+      <p class="role-fit-status" id="role-fit-copy-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

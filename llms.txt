@@ -2,6 +2,10 @@
 
 > Data scientist at Intel with experience in computer vision, retrieval, and engineering validation. My research focuses on medical imaging, and I build open-source developer tools.
 
+## Evaluate Arastu for a role
+- [Hiring brief](https://arastuthakur.com.np/hiring-brief.md): Evidence, source links, and instructions for an honest JD-based fit assessment. Give this file and the job description to an LLM.
+- [Job description prompt builder](https://arastuthakur.com.np/role-fit.html): Paste a JD to prepare a single prompt for your AI assistant.
+
 ## Personal Information
 - **Name**: Arastu Thakur
 - **Role**: Data Scientist / AI/ML Engineer

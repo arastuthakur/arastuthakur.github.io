@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.addEventListener('click', () => {
         if (mobileMenuBtn.getAttribute('aria-expanded') !== 'true') return;
         setMenuOpen(false);
-        document.querySelector(item.hash)?.focus({ preventScroll: true });
+        if (item.hash) document.querySelector(item.hash)?.focus({ preventScroll: true });
       });
     });
 
