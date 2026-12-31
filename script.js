@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function setupCollection({ filters, cards, status, toggle, noun, limit, matches, attach }) {
+  function setupCollection({ filters, cards, status, toggle, noun, limit, matches, resetInputs, attach }) {
     let activeFilter = filters[0];
     let expanded = false;
     let visible = [];
@@ -98,16 +98,34 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.textContent = expanded ? `Show fewer ${noun}` : `Show all ${matching.length} ${noun}`;
     }
 
-    filters.forEach(button => {
-      button.setAttribute('aria-pressed', String(button === activeFilter));
-      button.addEventListener('click', () => {
-        activeFilter = button;
-        filters.forEach(filter => {
-          filter.classList.toggle('active', filter === button);
-          filter.setAttribute('aria-pressed', String(filter === button));
-        });
-        render();
+    function selectFilter(button) {
+      activeFilter = button;
+      filters.forEach(filter => {
+        filter.classList.toggle('active', filter === button);
+        filter.setAttribute('aria-pressed', String(filter === button));
       });
+      render();
+    }
+
+    function reset() {
+      resetInputs();
+      expanded = false;
+      selectFilter(filters[0]);
+    }
+
+    function revealLinkedCard(hash) {
+      const target = cards.find(card => card.id && hash === '#' + card.id);
+      if (!target?.hidden) return;
+      if (!matches(target, activeFilter)) reset();
+      if (target.hidden) {
+        expanded = true;
+        render();
+      }
+      return target;
+    }
+
+    filters.forEach(button => {
+      button.addEventListener('click', () => selectFilter(button));
     });
 
     toggle.addEventListener('click', () => {
@@ -123,30 +141,53 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    attach?.(render);
-    render();
+    attach(render, reset);
+    selectFilter(activeFilter);
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) revealLinkedCard(link.hash);
+    });
+
+    function restoreLinkedCard() {
+      const target = revealLinkedCard(location.hash);
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
+
+    window.addEventListener('hashchange', restoreLinkedCard);
+    restoreLinkedCard();
   }
 
   // Project topics can overlap. Match each topic as a separate token.
   const projectList = document.getElementById('projects-list-container');
   if (projectList) {
+    const search = document.getElementById('project-search');
     setupCollection({
       filters: document.querySelectorAll('.project-filter-btn'),
       cards: Array.from(projectList.children),
       status: document.getElementById('project-status'),
       toggle: document.getElementById('project-toggle'),
       noun: 'projects',
-      limit: 6,
+      limit: 3,
       matches: (card, filter) => {
         const topic = filter.dataset.projFilter;
-        return topic === 'all' || card.dataset.projCategory.split(' ').includes(topic);
+        const query = search.value.trim().toLowerCase();
+        return (topic === 'all' || card.dataset.projCategory.split(' ').includes(topic)) &&
+          card.textContent.toLowerCase().includes(query);
+      },
+      resetInputs: () => { search.value = ''; },
+      attach: (render, reset) => {
+        search.addEventListener('input', render);
+        document.getElementById('project-reset').addEventListener('click', () => {
+          reset();
+          search.focus();
+        });
       }
     });
 
     const waferCase = document.getElementById('wafer-retrieval');
-    document.querySelector('a[href="#wafer-retrieval"]')?.addEventListener('click', () => {
-      if (waferCase.hidden) document.querySelector('[data-proj-filter="all"]').click();
-      waferCase.querySelector('details').open = true;
+    document.querySelectorAll('a[href="#wafer-retrieval"]').forEach(link => {
+      link.addEventListener('click', () => { waferCase.querySelector('details').open = true; });
     });
   }
 
@@ -293,11 +334,10 @@ document.addEventListener('DOMContentLoaded', () => {
       pubListContainer.append(...pubCards);
     }
 
-    function resetPublications() {
+    function resetPublicationInputs() {
       searchInput.value = '';
       sortSelect.value = 'citations';
       sortPublications();
-      document.querySelector('[data-filter="all"]').click();
     }
 
     sortPublications();
@@ -308,24 +348,22 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle: document.getElementById('publication-toggle'),
       noun: 'publications',
       limit: 3,
+      resetInputs: resetPublicationInputs,
       matches: (card, filter) => {
         const topic = filter.dataset.filter;
         const query = searchInput.value.trim().toLowerCase();
         return (topic === 'all' || topic === card.dataset.category) &&
           card.textContent.toLowerCase().includes(query);
       },
-      attach: render => {
+      attach: (render, reset) => {
         searchInput.addEventListener('input', render);
         sortSelect.addEventListener('change', () => {
           sortPublications();
           render();
         });
         document.getElementById('publication-reset').addEventListener('click', () => {
-          resetPublications();
+          reset();
           searchInput.focus();
-        });
-        document.querySelector('a[href="#mri-classification-paper"]').addEventListener('click', () => {
-          if (document.getElementById('mri-classification-paper').hidden) resetPublications();
         });
       }
     });
